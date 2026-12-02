@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>النعيم · عينة بأسلوب Apple</title>
+<style>
+/*
+VOICE: هادئ وواثق، مساحات واسعة، كل شاشة فكرة واحدة.
+IDEA: صفحة منتج من Apple، والمنتج هو «ذاكرة النعيم».
+PICTURE: رمز السفينة كبيراً في منتصف الغلاف، يكبر ويهدأ مع النزول.
+COLOUR and TYPE: أبيض ورمادي #f5f5f7 وأسود ناعم، والذهبي لمسة للروابط والأزرار؛ خط قُمرة.
+LAYOUT: شريط زجاجي، غلاف لاصق، عبارة تضيء كلمة كلمة، شبكة بطاقات، شريط أفقي للأبواب، شبكة المناطق، خاتمة.
+*/
+@font-face{font-family:Qomra;src:url(fonts/itfQomraArabic-Regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Qomra;src:url(fonts/itfQomraArabic-Medium.ttf);font-weight:500;font-display:swap}
+@font-face{font-family:Qomra;src:url(fonts/itfQomraArabic-Bold.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:Qomra;src:url(fonts/itfQomraArabic-Black.ttf);font-weight:900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#000);--alt:light-dark(#f5f5f7,#101011);--tile:light-dark(#ffffff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);--muted:light-dark(#6e6e73,#a1a1a6);--line:light-dark(#d2d2d7,#38383a);--gold:#B8862B;--goldbg:#CE9C35;--brown:#471C03}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Qomra,"SF Arabic","Noto Kufi Arabic",Tahoma,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:900;letter-spacing:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--goldbg);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1040px;margin-inline:auto;padding-inline:22px}
+.sec{padding:clamp(80px,12vw,140px) 0}
+.alt{background:var(--alt)}
+.eyebrow{color:var(--gold);font-weight:700;font-size:17px;margin-bottom:8px}
+.big{font-size:clamp(36px,6vw,64px);line-height:1.1}
+.sub{color:var(--muted);font-size:clamp(18px,2.2vw,24px);line-height:1.5;margin-top:14px;max-width:680px}
+.center{text-align:center}.center .sub{margin-inline:auto}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--goldbg);color:#fff;font-weight:700;text-decoration:none;border:0;transition:background .2s}
+.pill:hover{background:#b8862b}
+.link{color:var(--gold);font-weight:700;text-decoration:none;font-size:17px}
+.link:hover{text-decoration:underline}
+.ctas{display:flex;gap:22px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:28px}
+.sample{background:var(--alt);color:var(--muted);font-size:13px;text-align:center;padding:6px 10px}
+
+/* glass nav */
+nav.top{position:sticky;top:0;z-index:20;background:light-dark(rgba(255,255,255,.72),rgba(22,22,23,.72));backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid light-dark(rgba(0,0,0,.08),rgba(255,255,255,.1))}
+nav.top .wrap{display:flex;align-items:center;gap:8px;height:52px}
+nav.top img{height:28px}
+nav.top .ln{display:flex;gap:2px;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none}
+nav.top .ln a{flex:none;text-decoration:none;font-size:14px;color:var(--ink);opacity:.8;padding:10px 10px;border-radius:8px}
+nav.top .ln a:hover{opacity:1}
+@media(max-width:700px){nav.top .ln{display:none}}
+
+/* hero */
+.hero{height:190vh;position:relative}
+.hero .stick{position:sticky;top:52px;height:calc(100svh - 52px);display:grid;justify-items:center;align-content:start;padding-top:clamp(40px,10vh,110px);overflow:hidden;text-align:center}
+.hero .txt{position:relative;z-index:2;padding-inline:22px}
+.hero h1{font-size:clamp(44px,8.5vw,96px);line-height:1.05}
+.hero h1 span{color:var(--gold)}
+.hero .sym{position:absolute;width:min(440px,68vw);bottom:-16%;left:50%;transform:translateX(-50%);z-index:1;filter:drop-shadow(0 40px 50px rgba(71,28,3,.18));will-change:transform,opacity}
+.hero .glow{position:absolute;inset:auto 0 0;height:60%;background:radial-gradient(60% 60% at 50% 100%,rgba(206,156,53,.18),transparent 70%)}
+
+/* scroll-lit statement */
+.lit{font-size:clamp(28px,4.4vw,48px);font-weight:900;line-height:1.35}
+.lit span{color:light-dark(#d2d2d7,#3a3a3c);transition:color .25s}
+.lit span.on{color:var(--ink)}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:48px}
+.tile{background:var(--tile);border-radius:28px;padding:34px 30px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;text-align:start;border:0}
+.alt .tile{background:var(--tile)}
+.sec:not(.alt) .tile{background:var(--alt)}
+.tile:hover{transform:scale(1.015);box-shadow:0 24px 50px -28px rgba(0,0,0,.25)}
+.tile h3{font-size:clamp(24px,2.6vw,32px);font-weight:900;line-height:1.2}
+.tile p{color:var(--muted);margin-top:8px}
+.tile .more{color:var(--gold);font-weight:700;margin-top:18px}
+.tile .ic{width:64px;height:64px;color:var(--gold)}
+.t-wide{grid-column:span 6;min-height:360px}
+.t-half{grid-column:span 3}
+.t-third{grid-column:span 2}
+.t-wide .ic{width:120px;height:120px;position:absolute;left:40px;bottom:40px;opacity:.9}
+@media(max-width:820px){.t-half,.t-third{grid-column:span 6}.tile{min-height:220px}}
+.ico *{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* chapters carousel */
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px 22px 30px;scrollbar-width:none;max-width:1240px;margin-inline:auto}
+.rail::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(340px,80vw);scroll-snap-align:center;height:460px;border-radius:28px;padding:32px 28px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1);border:0;text-align:start}
+.card:hover{transform:scale(1.02)}
+.card small{font-size:15px;font-weight:700;opacity:.85}
+.card h3{font-size:30px;font-weight:900;line-height:1.2;margin-top:6px}
+.card p{opacity:.85;font-size:16px}
+.card .n{position:absolute;bottom:-30px;left:10px;font-size:220px;font-weight:900;line-height:1;opacity:.14}
+.card .plus{position:absolute;bottom:24px;left:24px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:24px;line-height:1}
+.c1{background:linear-gradient(160deg,#8a5a2b,#471C03)}
+.c2{background:linear-gradient(160deg,#c79a4a,#8a5a16)}
+.c3{background:linear-gradient(160deg,#a47148,#5e3413)}
+.c4{background:linear-gradient(160deg,#b9935c,#6b4a2e)}
+.c5{background:linear-gradient(160deg,#d6b26b,#9c6b1e)}
+.railnav{display:flex;gap:12px;justify-content:center}
+.railnav button{width:44px;height:44px;border-radius:50%;border:0;background:light-dark(#e8e8ed,#2c2c2e);font-size:18px;transition:background .2s}
+.railnav button:hover{background:light-dark(#d2d2d7,#3a3a3c)}
+
+/* regions */
+.regions{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:48px}
+.reg{grid-column:span 2;background:var(--alt);border-radius:28px;padding:30px;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;border:0;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.reg:nth-child(4),.reg:nth-child(5){grid-column:span 3}
+.reg:hover{transform:scale(1.02);box-shadow:0 24px 50px -28px rgba(0,0,0,.25)}
+.reg .ico{width:84px;height:84px;color:var(--gold)}
+.reg h3{font-size:26px;font-weight:900}
+.reg span{color:var(--gold);font-weight:700;font-size:15px}
+@media(max-width:820px){.reg,.reg:nth-child(4),.reg:nth-child(5){grid-column:span 3}.reg:nth-child(5){grid-column:span 6}}
+@media(max-width:480px){.reg,.reg:nth-child(4){grid-column:span 6}}
+
+/* end + footer */
+.end .sym{width:120px;margin:0 auto 28px;display:block}
+footer{background:var(--alt);color:var(--muted);font-size:13px;padding:22px 0 40px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}.hero{height:auto}.hero .stick{position:relative;height:auto;padding:80px 0 380px}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="sample">عينة تصميم بأسلوب Apple — للمعاينة قبل التنفيذ</div>
+<nav class="top" aria-label="الأقسام">
+  <div class="wrap">
+    <a href="#home" aria-label="الرئيسية"><img src="img/logo-color.webp" alt="مركز النعيم الثقافي والتراثي"></a>
+    <div class="ln"><a href="#intro">المقدمة</a><a href="#geo">التاريخ والجغرافيا</a><a href="#shared">المواضيع المشتركة</a><a href="#regions">المناطق</a><a href="#end">الخاتمة</a></div>
+  </div>
+</nav>
+
+<main>
+<section class="hero" id="home">
+  <div class="stick">
+    <div class="glow"></div>
+    <div class="txt">
+      <div class="eyebrow">ذاكرة حيّة للنعيم</div>
+      <h1>مركز <span>النعيم</span><br>الثقافي والتراثي</h1>
+      <div class="ctas"><a class="pill" href="#intro">ابدأ الرحلة</a><a class="link" href="#regions">استكشف المناطق ‹</a></div>
+    </div>
+    <img class="sym" id="sym" src="img/symbol-color.webp" alt="">
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <p class="lit" id="lit">النعيم ليست مجرد مكان نروي تاريخه، وإنما ذاكرة نعيد اكتشافها، وهوية نصونها، ومستقبل ثقافي نشارك في بنائه.</p>
+  </div>
+</section>
+
+<section class="sec alt" id="intro">
+  <div class="wrap center rv">
+    <div class="eyebrow">مقدمة المشروع</div>
+    <h2 class="big">فكرة واحدة.<br>ثلاث ركائز.</h2>
+  </div>
+  <div class="wrap">
+    <div class="bento">
+      <button class="tile t-wide rv" type="button"><div><h3>مركز النعيم الثقافي والتراثي</h3><p>تعرّف على المركز ونشأته.</p><div class="more">اقرأ المزيد ‹</div></div><img class="ic" src="img/symbol-color.webp" alt=""></button>
+      <button class="tile t-half rv" type="button"><div><h3>الرسالة</h3><p>لماذا نوثّق، ولمن.</p></div><svg class="ico ic" viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4zM8 10h8M8 14h8M8 18h5"/></svg></button>
+      <button class="tile t-half rv" type="button"><div><h3>الرؤية</h3><p>إلى أين نريد أن نصل.</p></div><svg class="ico ic" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="geo">
+  <div class="wrap center rv">
+    <div class="eyebrow">تاريخ النعيم الطبيعي والجغرافي</div>
+    <h2 class="big">الأرض قبل الحكاية.</h2>
+  </div>
+  <div class="wrap">
+    <div class="bento">
+      <button class="tile t-half rv" type="button"><div><h3>التاريخ الطبيعي</h3><p>البحر والعيون والنخيل.</p><div class="more">اقرأ المزيد ‹</div></div><svg class="ico ic" viewBox="0 0 64 64"><path d="M4 50Q12 44 20 50T36 50T52 50T60 48"/><path d="M4 58Q12 52 20 58T36 58T52 58T60 56"/><path d="M32 42C31 34 33 26 32 20"/><path d="M32 20C26 14 18 15 13 20M32 20C38 14 46 15 51 20M32 20C29 11 24 8 19 9M32 20C35 11 40 8 45 9"/><circle cx="50" cy="10" r="4"/></svg></button>
+      <button class="tile t-half rv" type="button"><div><h3>التاريخ الجغرافي</h3><p>الموقع والحدود والتحولات.</p><div class="more">اقرأ المزيد ‹</div></div><svg class="ico ic" viewBox="0 0 64 64"><path d="M6 14L22 8L42 14L58 8V50L42 56L22 50L6 56Z"/><path d="M22 8V50M42 14V56"/><path d="M32 40C26 33 24 29 24 26a8 8 0 0 1 16 0c0 3-2 7-8 14Z"/><circle cx="32" cy="26" r="2.6"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="shared">
+  <div class="wrap center rv">
+    <div class="eyebrow">المواضيع المشتركة بين المناطق الخمس</div>
+    <h2 class="big">خمسة أبواب.<br>ذاكرة واحدة.</h2>
+  </div>
+  <div class="rail" id="rail" aria-label="الأبواب الخمسة"></div>
+  <div class="railnav"><button type="button" id="prev" aria-label="السابق">›</button><button type="button" id="next" aria-label="التالي">‹</button></div>
+</section>
+
+<section class="sec" id="regions">
+  <div class="wrap center rv">
+    <div class="eyebrow">المناطق الخمس</div>
+    <h2 class="big">لكل منطقة حكايتها.</h2>
+    <p class="sub">اختر منطقة لتدخل إلى ملفها.</p>
+  </div>
+  <div class="wrap"><div class="regions" id="regs"></div></div>
+</section>
+
+<section class="sec alt end center" id="end">
+  <div class="wrap rv">
+    <img class="sym" src="img/symbol-color.webp" alt="">
+    <div class="eyebrow">الخاتمة</div>
+    <h2 class="big">والرحلة مستمرة.</h2>
+    <div class="ctas"><button class="pill" type="button">اقرأ الخاتمة</button></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>مركز النعيم الثقافي والتراثي</span><span>عينة تصميم — النعيم، البحرين</span></div></footer>
+
+<script>
+{
+const SV=d=>`<svg class="ico" viewBox="0 0 64 64" aria-hidden="true">${d}</svg>`;
+const ICON={
+ east:SV('<path d="M4 56H60"/><path d="M9 56V22L32 9L55 22V56"/><path d="M9 26H55"/><path d="M20 56V38a12 12 0 0 1 24 0V56"/><path d="M32 26V30"/><circle cx="32" cy="18" r="2.6"/><path d="M14 31V51M50 31V51"/>'),
+ center:SV('<path d="M4 56H60"/><path d="M10 56V40H46V56"/><path d="M13 40a15 15 0 0 1 30 0"/><path d="M28 25V19"/><path d="M30.5 13.5a3.2 3.2 0 1 0 0 4.5a2.6 2.6 0 1 1 0-4.5"/><path d="M23 56V49a5 5 0 0 1 10 0V56"/><path d="M50 56V28L54 20L58 28V56"/><path d="M49 35H59"/><path d="M16 47H19M37 47H40"/>'),
+ south:SV('<path d="M4 56H60"/><path d="M20 22C7 31 7 54 26 54C45 54 45 31 32 22Z"/><path d="M20 22L16 13L23 16L26 11L29 16L36 13L32 22"/><path d="M19 22H33"/><circle cx="26" cy="40" r="6"/><path d="M26 37V43"/><path d="M41 54H59V49H41Z"/><path d="M42 49H58V44H42Z"/><path d="M41 44H59V39H41Z"/><circle cx="50" cy="29" r="5"/>'),
+ west:SV('<path d="M4 56H60"/><path d="M5 27L12 34H52L60 23L50 47H18Z"/><path d="M20 34V47M28 34V47M36 34V47M44 34V47"/><path d="M27 34L23 9"/><path d="M43 34L40 16"/><path d="M14 56L19 47M50 56L45 47"/><path d="M23 9L30 13"/>'),
+ burhama:SV('<path d="M6 56H58"/><path d="M32 56C30.5 46 33.5 36 32 25"/><path d="M30 34H34M30.5 42H34.5M30.5 50H34"/><path d="M32 25C25 17 15 18 8 25"/><path d="M32 25C39 17 49 18 56 25"/><path d="M32 25C27 13 20 10 13 11"/><path d="M32 25C37 13 44 10 51 11"/><path d="M32 25C31 17 32 11 33 6"/><circle cx="28.5" cy="29" r="1.8"/><circle cx="35.5" cy="29" r="1.8"/><path d="M12 51H22M42 51H52"/>')
+};
+const CH=[['رجالات النعيم وأعلامها','الشخصيات والوجوه التي صنعت المكان.'],['الأعمال والمهن والأنشطة الاقتصادية','البحر والقلافة والزراعة والتجارة.'],['العادات والتقاليد والحياة الاجتماعية','دورة الحياة والمجالس والموروث.'],['المؤسسات والمرافق المجتمعية','المآتم والمساجد والمدارس والجمعيات.'],['الحياة التعليمية والثقافية والمعرفية','الكتاتيب والمكتبات والحوزات والفنون.']];
+const ORD=['الباب الأول','الباب الثاني','الباب الثالث','الباب الرابع','الباب الخامس'],NUM=['١','٢','٣','٤','٥'];
+const rail=document.getElementById('rail');
+rail.innerHTML=CH.map(([t,d],k)=>`<button type="button" class="card c${k+1}"><div><small>${ORD[k]}</small><h3>${t}</h3></div><p>${d}</p><span class="n" aria-hidden="true">${NUM[k]}</span><span class="plus" aria-hidden="true">+</span></button>`).join('');
+const step=()=>rail.querySelector('.card').offsetWidth+20;
+document.getElementById('next').addEventListener('click',()=>rail.scrollBy({left:-step(),behavior:'smooth'}));
+document.getElementById('prev').addEventListener('click',()=>rail.scrollBy({left:step(),behavior:'smooth'}));
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')rail.scrollBy({left:-step(),behavior:'smooth'});if(e.key==='ArrowRight')rail.scrollBy({left:step(),behavior:'smooth'})});
+const RG=[['east','نعيم شرق','بوابة الدخول'],['center','نعيم وسط','المسجد والحوزة'],['south','نعيم جنوب','التجارة'],['west','نعيم غرب','بناء السفن'],['burhama','البرهامة','الزراعة']];
+document.getElementById('regs').innerHTML=RG.map(([id,n,s])=>`<button type="button" class="reg rv">${ICON[id]}<h3>${n}</h3><span>${s} ‹</span></button>`).join('');
+
+/* word-by-word light */
+const lit=document.getElementById('lit');
+lit.innerHTML=lit.textContent.split(' ').map(w=>`<span>${w}</span> `).join('');
+const words=[...lit.querySelectorAll('span')];
+/* hero symbol */
+const sym=document.getElementById('sym'),hero=document.getElementById('home');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const onScroll=()=>{
+  if(!reduce){
+    const p=Math.min(Math.max(-hero.getBoundingClientRect().top/(hero.offsetHeight-innerHeight),0),1);
+    sym.style.transform=`translateX(-50%) translateY(${-p*18}%) scale(${1+p*.35})`;
+    sym.style.opacity=String(1-p*.55);
+  }
+  const r=lit.getBoundingClientRect(),q=Math.min(Math.max((innerHeight*.85-r.top)/(r.height+innerHeight*.45),0),1),n=Math.round(q*words.length);
+  words.forEach((w,i)=>w.classList.toggle('on',reduce||i<n));
+};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
+}
+</script>
+</body>
+</html>
