@@ -95,9 +95,18 @@ nav.top .ln a:hover{opacity:1}
 .c3{background:linear-gradient(160deg,#a47148,#5e3413)}
 .c4{background:linear-gradient(160deg,#b9935c,#6b4a2e)}
 .c5{background:linear-gradient(160deg,#d6b26b,#9c6b1e)}
-.railnav{display:flex;gap:12px;justify-content:center}
-.railnav button{width:44px;height:44px;border-radius:50%;border:0;background:light-dark(#e8e8ed,#2c2c2e);font-size:18px;transition:background .2s}
-.railnav button:hover{background:light-dark(#d2d2d7,#3a3a3c)}
+
+/* chapters list (option D) */
+.d-list{display:grid;gap:8px;max-width:820px;margin:40px auto 0}
+.dd{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:16px;min-height:72px;padding:10px 16px;border-radius:16px;background:var(--tile);border:0;text-align:start;transition:background .25s,transform .25s,box-shadow .25s}
+.dd .g{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:20px}
+.g1{background:linear-gradient(160deg,#8a5a2b,#471C03)}.g2{background:linear-gradient(160deg,#c79a4a,#8a5a16)}.g3{background:linear-gradient(160deg,#a47148,#5e3413)}.g4{background:linear-gradient(160deg,#b9935c,#6b4a2e)}.g5{background:linear-gradient(160deg,#d6b26b,#9c6b1e)}
+.dd b{display:block;font-weight:900;font-size:17px;line-height:1.4}
+.dd small{display:block;color:var(--muted);font-size:14px}
+.dd em{font-style:normal;color:var(--gold);font-weight:700;font-size:15px;transition:transform .25s}
+.dd:hover{background:light-dark(#ece6da,#2c2c2e);transform:translateX(-4px)}
+.dd:hover em{transform:translateX(-4px)}
+@media(max-width:600px){.dd em{display:none}.dd small{display:none}}
 
 /* regions */
 .regions{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:48px}
@@ -181,8 +190,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
     <div class="eyebrow">المواضيع المشتركة بين المناطق الخمس</div>
     <h2 class="big">خمسة أبواب.<br>ذاكرة واحدة.</h2>
   </div>
-  <div class="rail" id="rail" aria-label="الأبواب الخمسة"></div>
-  <div class="railnav"><button type="button" id="prev" aria-label="السابق">›</button><button type="button" id="next" aria-label="التالي">‹</button></div>
+  <div class="wrap"><div class="d-list rv" id="rail" aria-label="الأبواب الخمسة"></div></div>
 </section>
 
 <section class="sec" id="regions">
@@ -218,11 +226,7 @@ const ICON={
 const CH=[['رجالات النعيم وأعلامها','الشخصيات والوجوه التي صنعت المكان.'],['الأعمال والمهن والأنشطة الاقتصادية','البحر والقلافة والزراعة والتجارة.'],['العادات والتقاليد والحياة الاجتماعية','دورة الحياة والمجالس والموروث.'],['المؤسسات والمرافق المجتمعية','المآتم والمساجد والمدارس والجمعيات.'],['الحياة التعليمية والثقافية والمعرفية','الكتاتيب والمكتبات والحوزات والفنون.']];
 const ORD=['الباب الأول','الباب الثاني','الباب الثالث','الباب الرابع','الباب الخامس'],NUM=['١','٢','٣','٤','٥'];
 const rail=document.getElementById('rail');
-rail.innerHTML=CH.map(([t,d],k)=>`<button type="button" class="card c${k+1}"><div><small>${ORD[k]}</small><h3>${t}</h3></div><p>${d}</p><span class="n" aria-hidden="true">${NUM[k]}</span><span class="plus" aria-hidden="true">+</span></button>`).join('');
-const step=()=>rail.querySelector('.card').offsetWidth+20;
-document.getElementById('next').addEventListener('click',()=>rail.scrollBy({left:-step(),behavior:'smooth'}));
-document.getElementById('prev').addEventListener('click',()=>rail.scrollBy({left:step(),behavior:'smooth'}));
-rail.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')rail.scrollBy({left:-step(),behavior:'smooth'});if(e.key==='ArrowRight')rail.scrollBy({left:step(),behavior:'smooth'})});
+rail.innerHTML=CH.map(([t,d],k)=>`<button type="button" class="dd"><span class="g g${k+1}">${NUM[k]}</span><span class="tx"><b>${t}</b><small>${d}</small></span><em>ادخل ‹</em></button>`).join('');
 const RG=[['east','نعيم شرق','بوابة الدخول'],['center','نعيم وسط','المسجد والحوزة'],['south','نعيم جنوب','التجارة'],['west','نعيم غرب','بناء السفن'],['burhama','البرهامة','الزراعة']];
 document.getElementById('regs').innerHTML=RG.map(([id,n,s])=>`<button type="button" class="reg rv">${ICON[id]}<h3>${n}</h3><span>${s} ‹</span></button>`).join('');
 
