@@ -150,7 +150,7 @@
     w.innerHTML = `<div class="na-help">اختر منطقة كل شخصية أو مدخل. يظهر بعدها في صفحة منطقته، وبلونها في صفحات الأبواب، ويُحسب في تصنيف المناطق بالصفحة الرئيسية. ثم اضغط «حفظ ونشر».</div>`;
     FILES.filter(([f]) => /^ch\d\.json$/.test(f)).forEach(([f, lab]) => {
       const D = data[f]; if (!D) return;
-      const head = document.createElement('h3'); head.style.cssText = 'margin:18px 4px 4px;font-size:18px'; head.textContent = lab + ' — ' + (((data['content.json'] || {}).chapters || [])[+f[2] - 1] || {}).title; w.appendChild(head);
+      const head = document.createElement('h3'); head.style.cssText = 'margin:18px 4px 4px;font-size:18px'; head.textContent = lab + ' — ' + (((data['content.json'] || {}).chapters || []).find(x => x.page === f.replace('.json', '.html')) || {}).title; w.appendChild(head);
       (D.axes || []).forEach(a => {
         const rows = (a.entries || []).filter(e => 'region' in e); if (!rows.length) return;
         const box = document.createElement('div'); box.className = 'na-f'; box.innerHTML = `<div class="na-lg">${esc(a.title)}</div>`;

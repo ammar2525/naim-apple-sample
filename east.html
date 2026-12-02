@@ -19,7 +19,7 @@ LAYOUT: شريط زجاجي، غلاف، أقسام متتابعة، ورقة م
 :root{color-scheme:light dark;--bg:light-dark(#fff,#000);--alt:light-dark(#f5f5f7,#101011);--tile:light-dark(#fff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);--muted:light-dark(#6e6e73,#a1a1a6);--line:light-dark(#d2d2d7,#38383a);--gold:#B8862B;--goldbg:#CE9C35}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:60px}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Qomra,Tahoma,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p{margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -37,7 +37,7 @@ a{color:inherit}
 .rv{opacity:0;transform:translateY(34px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
 
 nav.top{position:sticky;top:0;z-index:20;background:light-dark(rgba(255,255,255,.72),rgba(22,22,23,.72));backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid light-dark(rgba(0,0,0,.08),rgba(255,255,255,.1))}
-nav.top .wrap{display:flex;align-items:center;gap:14px;height:52px}
+nav.top .wrap{display:flex;align-items:center;gap:14px;height:68px}
 nav.top .back{color:var(--gold);font-weight:700;text-decoration:none;font-size:15px;white-space:nowrap}
 nav.top b{font-weight:900;font-size:17px}
 nav.top .ln{display:flex;gap:2px;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none}
@@ -159,12 +159,16 @@ body.lock{overflow:hidden}
 footer{background:var(--alt);color:var(--muted);font-size:13px;padding:24px 0 40px;border-top:1px solid var(--line)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
 .hero .gate{color:var(--rc)}.hero .tag{color:var(--rc)}nav.top{box-shadow:inset 0 -3px 0 var(--rc)}.core{background:var(--rc)!important;box-shadow:0 0 0 12px color-mix(in srgb,var(--rc) 18%,transparent)!important}.dir[aria-pressed=true],.dir:hover{background:var(--rc)}
+.dir{width:auto!important;height:auto!important;min-width:84px;min-height:58px;margin:0!important;padding:8px 14px!important;border-radius:999px!important;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25;white-space:nowrap}.dir b{font-size:15px;font-weight:900}.dir small{font-size:12px;font-weight:700;opacity:.7}.dir[aria-pressed=true],.dir:hover{transform:translate(-50%,-50%) scale(1.06)!important}
+@media(max-width:600px){.compass{width:calc(100% - 70px)!important}.dir{white-space:normal!important;max-width:100px;min-width:0!important;padding:6px 10px!important}.dir b{font-size:13px}}
+details.x,details.x summary,.sheet .body{overflow-wrap:anywhere}
+.dd .g,.hero .num,.ax i{font-family:"SF Pro Display",system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important}
 </style>
 </head>
 <body data-region="east" style="--rc:#0E7C86">
 <nav class="top" aria-label="أقسام الصفحة">
   <div class="wrap">
-    <a href="index.html" data-admin-logo aria-label="الرئيسية"><img src="img/logo-color.webp" alt="مركز النعيم الثقافي والتراثي" style="height:26px;display:block"></a><a class="back" href="index.html#regions" data-k="east_back">‹ المناطق</a>
+    <a href="index.html" data-admin-logo aria-label="الرئيسية"><img src="img/logo-color.webp" alt="مركز النعيم الثقافي والتراثي" style="height:44px;display:block"></a><a class="back" href="index.html#regions" data-k="east_back">‹ المناطق</a>
     <b>نعيم شرق</b>
     <div class="ln"><a href="#card">بطاقة المنطقة</a><a href="#bounds">الحدود</a><a href="#geo">الملف الجغرافي</a><a href="#taf">مأتم شهداء الطف</a><a href="#doors">في أبواب الملف</a><a href="#research">البحث</a><a href="#letter">الرسالة</a></div>
   </div>
@@ -263,8 +267,9 @@ const f1=part('الملف الأول').a,dirs={};
 f1.forEach(b=>{const m=(b.x||'').match(/^(شمالاً|جنوباً|شرقاً|غرباً)[:：]\s*(.+)$/);if(m)dirs[m[1]]=m[2]});
 const pos={'شمالاً':[50,8],'جنوباً':[50,92],'شرقاً':[92,50],'غرباً':[8,50]};
 const comp=document.getElementById('compass'),bp=document.getElementById('bpanel');
-comp.insertAdjacentHTML('beforeend',Object.keys(pos).filter(k=>dirs[k]).map(k=>`<button type="button" class="dir" data-k="${k}" style="left:${pos[k][0]}%;top:${pos[k][1]}%" aria-pressed="false">${k.replace('اً','')}</button>`).join(''));
-const showDir=k=>{comp.querySelectorAll('.dir').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));bp.innerHTML=`<h3>${esc(k)}</h3><p>${esc(dirs[k]||'')}</p><small>للحدود روايات أخرى في المصادر؛ انظر «تعارض بين المصادر» في بطاقة المنطقة.</small>`};
+const DL={'شمالاً':'dir_n','جنوباً':'dir_s','شرقاً':'dir_e','غرباً':'dir_w'};const dlab=k=>{const u=(E.ui||{})[DL[k]];return u&&u.value?u.value:k.replace('اً','')};
+comp.insertAdjacentHTML('beforeend',Object.keys(pos).filter(k=>dirs[k]).map(k=>`<button type="button" class="dir" data-k="${k}" style="left:${pos[k][0]}%;top:${pos[k][1]}%" aria-pressed="false"><b>${esc(dlab(k))}</b><small>${k.replace('اً','')}</small></button>`).join(''));
+const showDir=k=>{comp.querySelectorAll('.dir').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));bp.innerHTML=`<h3>${esc(k)}: ${esc(dlab(k))}</h3><p>${esc(dirs[k]||'')}</p><small>للحدود روايات أخرى في المصادر؛ انظر «تعارض بين المصادر» في بطاقة المنطقة.</small>`};
 comp.addEventListener('click',e=>{const b=e.target.closest('.dir');if(b)showDir(b.dataset.k)});
 showDir(Object.keys(dirs)[0]||'شمالاً');
 
@@ -281,7 +286,7 @@ document.getElementById('tafList').innerHTML=(tafItem?tafItem.a:[]).filter(b=>b.
 
 /* items list */
 const its=E.items.filter(i=>i!==undefined);
-document.getElementById('items').innerHTML=its.map((it,n)=>`<button type="button" class="dd" data-n="${n}"><span class="g">${(n+1).toLocaleString('ar-EG')}</span><span><b>${esc(it.item)}</b><small>${esc(it.ch)} · ${esc(it.name)}</small></span><em>اقرأ ‹</em></button>`).join('');
+document.getElementById('items').innerHTML=its.map((it,n)=>`<button type="button" class="dd" data-n="${n}"><span class="g">${(n+1)}</span><span><b>${esc(it.item)}</b><small>${esc(it.ch)} · ${esc(it.name)}</small></span><em>اقرأ ‹</em></button>`).join('');
 
 /* research columns */
 const ts=part('التصور البحثي').a;const groups=[];let g=null;
