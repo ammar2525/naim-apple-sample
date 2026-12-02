@@ -163,7 +163,7 @@ footer{background:var(--alt);color:var(--muted);font-size:13px;padding:24px 0 40
 <body>
 <nav class="top" aria-label="أقسام الصفحة">
   <div class="wrap">
-    <a class="back" href="index.html#regions">‹ المناطق</a>
+    <a href="index.html" data-admin-logo aria-label="الرئيسية"><img src="img/logo-color.webp" alt="مركز النعيم الثقافي والتراثي" style="height:26px;display:block"></a><a class="back" href="index.html#regions" data-k="east_back">‹ المناطق</a>
     <b>نعيم شرق</b>
     <div class="ln"><a href="#card">بطاقة المنطقة</a><a href="#bounds">الحدود</a><a href="#geo">الملف الجغرافي</a><a href="#taf">مأتم شهداء الطف</a><a href="#doors">في أبواب الملف</a><a href="#research">البحث</a><a href="#letter">الرسالة</a></div>
   </div>
@@ -171,19 +171,19 @@ footer{background:var(--alt);color:var(--muted);font-size:13px;padding:24px 0 40
 
 <header class="hero">
   <svg class="gate ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 56H60"/><path d="M9 56V22L32 9L55 22V56"/><path d="M9 26H55"/><path d="M20 56V38a12 12 0 0 1 24 0V56"/><path d="M32 26V30"/><circle cx="32" cy="18" r="2.6"/><path d="M14 31V51M50 31V51"/></svg>
-  <div class="eyebrow">المنطقة الأولى من المناطق الخمس</div>
-  <h1>نعيم شرق</h1>
+  <div class="eyebrow" data-k="east_eyebrow">المنطقة الأولى من المناطق الخمس</div>
+  <h1 data-k="east_name">نعيم شرق</h1>
   <div class="tag" id="tag"></div>
   <p id="hero"></p>
 </header>
 
 <section class="sec alt" id="card">
-  <div class="wrap center rv"><div class="eyebrow">بطاقة المنطقة</div><h2 class="big">في سطور.</h2><p class="sub">من الملف الشامل — الباب 2.2.1.</p></div>
+  <div class="wrap center rv"><div class="eyebrow" data-k="east_card_e">بطاقة المنطقة</div><h2 class="big" data-k="east_card_h">في سطور.</h2><p class="sub" data-k="east_card_s">من الملف الشامل — الباب 2.2.1.</p></div>
   <div class="wrap"><div class="facts" id="facts"></div><p class="src" id="factsSrc"></p></div>
 </section>
 
 <section class="sec" id="bounds">
-  <div class="wrap center rv"><div class="eyebrow">الحدود</div><h2 class="big">من كل جهة.</h2><p class="sub">اضغط على أي جهة لتعرف حدّها، كما وردت في «التقسيمات الجغرافية الخمسة — الملف الأول».</p></div>
+  <div class="wrap center rv"><div class="eyebrow" data-k="east_bounds_e">الحدود</div><h2 class="big" data-k="east_bounds_h">من كل جهة.</h2><p class="sub" data-k="east_bounds_s">اضغط على أي جهة لتعرف حدّها، كما وردت في «التقسيمات الجغرافية الخمسة — الملف الأول».</p></div>
   <div class="wrap bounds rv">
     <div class="compass" id="compass">
       <svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="170" fill="none" stroke="#CE9C35" stroke-dasharray="3 9"/><circle cx="200" cy="200" r="120" fill="none" stroke="#CE9C35" opacity=".35"/><path d="M200 40V360M40 200H360" stroke="#CE9C35" opacity=".5"/></svg>
@@ -194,50 +194,52 @@ footer{background:var(--alt);color:var(--muted);font-size:13px;padding:24px 0 40
 </section>
 
 <section class="sec alt" id="geo">
-  <div class="wrap center rv"><div class="eyebrow">الملف الجغرافي</div><h2 class="big">المواصفات الكاملة.</h2><p class="sub">من «السيرة السردية للتاريخ الجغرافي لمنطقة النعيم».</p></div>
+  <div class="wrap center rv"><div class="eyebrow" data-k="east_geo_e">الملف الجغرافي</div><h2 class="big" data-k="east_geo_h">المواصفات الكاملة.</h2><p class="sub" data-k="east_geo_s">من «السيرة السردية للتاريخ الجغرافي لمنطقة النعيم».</p></div>
   <div class="wrap"><div class="spec rv" id="spec"></div><p class="src">انظر أيضاً: <button type="button" class="linkbtn" id="openFile1" style="border:0;background:none;color:var(--gold);font-weight:700;padding:0">الملف الأول: النعيم الشرقي — النص الكامل ‹</button></p></div>
 </section>
 
 <section class="sec">
-  <div class="wrap"><div class="eyebrow">من محاضرة «حبّات سبحة واحدة» — النعيم الشرقي: بوابة المدينة</div><p class="quote" id="quote"></p></div>
+  <div class="wrap"><div class="eyebrow" data-k="east_quote_e">من محاضرة «حبّات سبحة واحدة» — النعيم الشرقي: بوابة المدينة</div><p class="quote" id="quote"></p></div>
 </section>
 
 <section class="sec alt" id="taf">
-  <div class="wrap center rv"><div class="eyebrow">المعلم الأبرز</div><h2 class="big">مأتم شهداء الطف.</h2></div>
+  <div class="wrap center rv"><div class="eyebrow" data-k="east_taf_e">المعلم الأبرز</div><h2 class="big" data-k="east_taf_h">مأتم شهداء الطف.</h2></div>
   <div class="wrap feat rv">
-    <div class="card"><h3>من الملف الشامل</h3><ul id="tafList"></ul><button type="button" class="pill" id="tafBtn">اقرأ الوقفة التاريخية كاملة</button></div>
-    <div class="stat"><div><b>4×4 م</b><span>مساحة المأتم الصغير الذي بناه الأطفال من الأخشاب والأقمشة</span></div><div><b>1969</b><span>سنة النشأة حسب الوقفة التاريخية، مع تاريخ آخر وارد فيها</span></div><div><b>16 يونيو 2026</b><span>الافتتاح بالحلة الجديدة · 1 محرم 1448هـ</span></div></div>
+    <div class="card"><h3>من الملف الشامل</h3><ul id="tafList"></ul><button type="button" class="pill" id="tafBtn" data-k="east_taf_btn">اقرأ الوقفة التاريخية كاملة</button></div>
+    <div class="stat"><div><b data-k="east_stat1_b">4×4 م</b><span data-k="east_stat1_s">مساحة المأتم الصغير الذي بناه الأطفال من الأخشاب والأقمشة</span></div><div><b data-k="east_stat2_b">1969</b><span data-k="east_stat2_s">سنة النشأة حسب الوقفة التاريخية، مع تاريخ آخر وارد فيها</span></div><div><b data-k="east_stat3_b">16 يونيو 2026</b><span data-k="east_stat3_s">الافتتاح بالحلة الجديدة · 1 محرم 1448هـ</span></div></div>
   </div>
 </section>
 
 <section class="sec" id="doors">
-  <div class="wrap center rv"><div class="eyebrow">في أبواب الملف</div><h2 class="big">ما ورد عن النعيم الشرقي.</h2><p class="sub">الفقرات التي تذكر المنطقة بالاسم، موزعة على أبواب الموقع.</p></div>
+  <div class="wrap center rv"><div class="eyebrow" data-k="east_doors_e">في أبواب الملف</div><h2 class="big" data-k="east_doors_h">ما ورد عن النعيم الشرقي.</h2><p class="sub" data-k="east_doors_s">الفقرات التي تذكر المنطقة بالاسم، موزعة على أبواب الموقع.</p></div>
   <div class="wrap"><div class="d-list" id="items"></div></div>
 </section>
 
 <section class="sec alt" id="research">
-  <div class="wrap center rv"><div class="eyebrow">التصور البحثي والتوثيقي</div><h2 class="big">ما زال للبحث بقية.</h2></div>
+  <div class="wrap center rv"><div class="eyebrow" data-k="east_research_e">التصور البحثي والتوثيقي</div><h2 class="big" data-k="east_research_h">ما زال للبحث بقية.</h2></div>
   <div class="wrap cols rv" id="cols"></div>
 </section>
 
 <section class="sec" id="letter">
-  <div class="wrap center rv"><div class="eyebrow">دعوة للمشاركة</div><h2 class="big">رسالة إلى رجالات<br>النعيم الشرقي.</h2></div>
+  <div class="wrap center rv"><div class="eyebrow" data-k="east_letter_e">دعوة للمشاركة</div><h2 class="big" data-k="east_letter_h" style="white-space:pre-line">رسالة إلى رجالات
+النعيم الشرقي.</h2></div>
   <div class="wrap"><div class="letter rv" id="letterBox"></div></div>
 </section>
 
 <section class="sec alt" id="more">
-  <div class="wrap center rv"><div class="eyebrow">إشارات أخرى</div><h2 class="big">حيث يُذكر الشرقي في بقية الملف.</h2></div>
+  <div class="wrap center rv"><div class="eyebrow" data-k="east_more_e">إشارات أخرى</div><h2 class="big" data-k="east_more_h">حيث يُذكر الشرقي في بقية الملف.</h2></div>
   <div class="wrap"><div class="ex" id="extras"></div></div>
 </section>
 
-<footer><div class="wrap">مستخرج من «الملف الشامل عن منطقة النعيم» — إعداد عمار أحمد النشابة. التعارضات بين المصادر مذكورة كما وردت.</div></footer>
+<footer><div class="wrap" data-k="east_footer">مستخرج من «الملف الشامل عن منطقة النعيم» — إعداد عمار أحمد النشابة. التعارضات بين المصادر مذكورة كما وردت.</div></footer>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="قراءة"><div class="panel"><div class="bar"><small id="shKick"></small><button type="button" class="x" id="shX" aria-label="إغلاق">✕</button></div><h2 id="shTitle"></h2><div class="body" id="shBody"></div></div></div>
 
-<script src="east-data.js"></script>
+<script src="admin.js"></script>
 <script>
-{
-const E=window.EAST||{parts:[],items:[],extras:[],taf:[]};
+(async()=>{
+let E,C;try{[E,C]=await Promise.all([NA.load('east.json'),NA.load('content.json')])}catch(e){document.body.insertAdjacentHTML('afterbegin','<p style="text-align:center;padding:8px">تعذر تحميل المحتوى</p>');return}
+NA.apply(C.texts);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RB=a=>(a||[]).map(b=>b.t==='h'?`<h3>${esc(b.x)}</h3>`:b.t==='tbl'?`<div class="scroll"><table>${b.r.map((r,i)=>`<tr>${r.map(c=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</table></div>`:`<p class="b-${b.t}">${esc(b.x)}</p>`).join('');
 const part=s=>E.parts.find(p=>p.label.includes(s))||{a:[]};
@@ -308,7 +310,8 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const onScroll=()=>{const r=q.getBoundingClientRect(),p=Math.min(Math.max((innerHeight*.85-r.top)/(r.height+innerHeight*.45),0),1),n=Math.round(p*words.length);words.forEach((w,i)=>w.classList.toggle('on',reduce||i<n))};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
-}
+NA.init();
+})();
 </script>
 </body>
 </html>

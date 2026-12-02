@@ -131,10 +131,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 </style>
 </head>
 <body>
-<div class="sample">عينة تصميم بأسلوب Apple — للمعاينة قبل التنفيذ</div>
+<div class="sample" data-k="banner">عينة تصميم بأسلوب Apple — للمعاينة قبل التنفيذ</div>
 <nav class="top" aria-label="الأقسام">
   <div class="wrap">
-    <a href="#home" aria-label="الرئيسية"><img src="img/logo-color.webp" alt="مركز النعيم الثقافي والتراثي"></a>
+    <a href="#home" aria-label="الرئيسية" data-admin-logo><img src="img/logo-color.webp" alt="مركز النعيم الثقافي والتراثي"></a>
     <div class="ln"><a href="#intro">المقدمة</a><a href="#geo">التاريخ والجغرافيا</a><a href="#shared">المواضيع المشتركة</a><a href="#regions">المناطق</a><a href="#end">الخاتمة</a></div>
   </div>
 </nav>
@@ -144,9 +144,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   <div class="stick">
     <div class="glow"></div>
     <div class="txt">
-      <div class="eyebrow">ذاكرة حيّة للنعيم</div>
-      <h1>مركز <span>النعيم</span><br>الثقافي والتراثي</h1>
-      <div class="ctas"><a class="pill" href="#intro">ابدأ الرحلة</a><a class="link" href="#regions">استكشف المناطق ‹</a></div>
+      <div class="eyebrow" data-k="hero_eyebrow">ذاكرة حيّة للنعيم</div>
+      <h1><span data-k="hero_t1" style="color:inherit">مركز</span> <span data-k="hero_t2">النعيم</span><br><span data-k="hero_t3" style="color:inherit">الثقافي والتراثي</span></h1>
+      <div class="ctas"><a class="pill" href="#intro" data-k="hero_cta">ابدأ الرحلة</a><a class="link" href="#regions" data-k="hero_link">استكشف المناطق ‹</a></div>
     </div>
     <img class="sym" id="sym" src="img/symbol-color.webp" alt="">
   </div>
@@ -154,50 +154,52 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 
 <section class="sec">
   <div class="wrap">
-    <p class="lit" id="lit">النعيم ليست مجرد مكان نروي تاريخه، وإنما ذاكرة نعيد اكتشافها، وهوية نصونها، ومستقبل ثقافي نشارك في بنائه.</p>
+    <p class="lit" id="lit" data-k="statement">النعيم ليست مجرد مكان نروي تاريخه، وإنما ذاكرة نعيد اكتشافها، وهوية نصونها، ومستقبل ثقافي نشارك في بنائه.</p>
   </div>
 </section>
 
 <section class="sec alt" id="intro">
   <div class="wrap center rv">
-    <div class="eyebrow">مقدمة المشروع</div>
-    <h2 class="big">فكرة واحدة.<br>ثلاث ركائز.</h2>
+    <div class="eyebrow" data-k="intro_eyebrow">مقدمة المشروع</div>
+    <h2 class="big" data-k="intro_h" style="white-space:pre-line">فكرة واحدة.
+ثلاث ركائز.</h2>
   </div>
   <div class="wrap">
     <div class="bento">
-      <button class="tile t-wide rv" type="button"><div><h3>مركز النعيم الثقافي والتراثي</h3><p>تعرّف على المركز ونشأته.</p><div class="more">اقرأ المزيد ‹</div></div><img class="ic" src="img/symbol-color.webp" alt=""></button>
-      <button class="tile t-half rv" type="button"><div><h3>الرسالة</h3><p>لماذا نوثّق، ولمن.</p></div><svg class="ico ic" viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4zM8 10h8M8 14h8M8 18h5"/></svg></button>
-      <button class="tile t-half rv" type="button"><div><h3>الرؤية</h3><p>إلى أين نريد أن نصل.</p></div><svg class="ico ic" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      <button class="tile t-wide rv" type="button"><div><h3 data-k="tile_center_t">مركز النعيم الثقافي والتراثي</h3><p data-k="tile_center_s">تعرّف على المركز ونشأته.</p><div class="more">اقرأ المزيد ‹</div></div><img class="ic" src="img/symbol-color.webp" alt=""></button>
+      <button class="tile t-half rv" type="button"><div><h3 data-k="tile_mission_t">الرسالة</h3><p data-k="tile_mission_s">لماذا نوثّق، ولمن.</p></div><svg class="ico ic" viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4zM8 10h8M8 14h8M8 18h5"/></svg></button>
+      <button class="tile t-half rv" type="button"><div><h3 data-k="tile_vision_t">الرؤية</h3><p data-k="tile_vision_s">إلى أين نريد أن نصل.</p></div><svg class="ico ic" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
     </div>
   </div>
 </section>
 
 <section class="sec" id="geo">
   <div class="wrap center rv">
-    <div class="eyebrow">تاريخ النعيم وجغرافيتها</div>
-    <h2 class="big">الأرض قبل الحكاية.</h2>
+    <div class="eyebrow" data-k="geo_eyebrow">تاريخ النعيم وجغرافيتها</div>
+    <h2 class="big" data-k="geo_h" style="white-space:pre-line">الأرض قبل الحكاية.</h2>
   </div>
   <div class="wrap">
     <div class="bento">
-      <button class="tile t-half rv" type="button"><div><h3>تاريخ النعيم</h3><p>المراحل والأحداث والتحولات.</p><div class="more">اقرأ المزيد ‹</div></div><svg class="ico ic" viewBox="0 0 64 64"><path d="M18 8H46M18 56H46"/><path d="M20 8C20 22 44 24 44 32C44 40 20 42 20 56"/><path d="M44 8C44 22 20 24 20 32C20 40 44 42 44 56"/><path d="M26 50H38L32 44Z"/></svg></button>
-      <button class="tile t-half rv" type="button"><div><h3>جغرافية النعيم</h3><p>الموقع والحدود والبحر والعيون.</p><div class="more">اقرأ المزيد ‹</div></div><svg class="ico ic" viewBox="0 0 64 64"><path d="M6 14L22 8L42 14L58 8V50L42 56L22 50L6 56Z"/><path d="M22 8V50M42 14V56"/><path d="M32 40C26 33 24 29 24 26a8 8 0 0 1 16 0c0 3-2 7-8 14Z"/><circle cx="32" cy="26" r="2.6"/></svg></button>
+      <button class="tile t-half rv" type="button"><div><h3 data-k="tile_history_t">تاريخ النعيم</h3><p data-k="tile_history_s">المراحل والأحداث والتحولات.</p><div class="more">اقرأ المزيد ‹</div></div><svg class="ico ic" viewBox="0 0 64 64"><path d="M18 8H46M18 56H46"/><path d="M20 8C20 22 44 24 44 32C44 40 20 42 20 56"/><path d="M44 8C44 22 20 24 20 32C20 40 44 42 44 56"/><path d="M26 50H38L32 44Z"/></svg></button>
+      <button class="tile t-half rv" type="button"><div><h3 data-k="tile_geo_t">جغرافية النعيم</h3><p data-k="tile_geo_s">الموقع والحدود والبحر والعيون.</p><div class="more">اقرأ المزيد ‹</div></div><svg class="ico ic" viewBox="0 0 64 64"><path d="M6 14L22 8L42 14L58 8V50L42 56L22 50L6 56Z"/><path d="M22 8V50M42 14V56"/><path d="M32 40C26 33 24 29 24 26a8 8 0 0 1 16 0c0 3-2 7-8 14Z"/><circle cx="32" cy="26" r="2.6"/></svg></button>
     </div>
   </div>
 </section>
 
 <section class="sec alt" id="shared">
   <div class="wrap center rv">
-    <div class="eyebrow">المواضيع المشتركة بين المناطق الخمس</div>
-    <h2 class="big">خمسة أبواب.<br>ذاكرة واحدة.</h2>
+    <div class="eyebrow" data-k="shared_eyebrow">المواضيع المشتركة بين المناطق الخمس</div>
+    <h2 class="big" data-k="shared_h" style="white-space:pre-line">خمسة أبواب.
+ذاكرة واحدة.</h2>
   </div>
   <div class="wrap"><div class="d-list rv" id="rail" aria-label="الأبواب الخمسة"></div></div>
 </section>
 
 <section class="sec" id="regions">
   <div class="wrap center rv">
-    <div class="eyebrow">المناطق الخمس</div>
-    <h2 class="big">لكل منطقة حكايتها.</h2>
-    <p class="sub">اختر منطقة لتدخل إلى ملفها.</p>
+    <div class="eyebrow" data-k="regions_eyebrow">المناطق الخمس</div>
+    <h2 class="big" data-k="regions_h" style="white-space:pre-line">لكل منطقة حكايتها.</h2>
+    <p class="sub" data-k="regions_sub">اختر منطقة لتدخل إلى ملفها.</p>
   </div>
   <div class="wrap"><div class="regions" id="regs"></div></div>
 </section>
@@ -205,16 +207,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 <section class="sec alt end center" id="end">
   <div class="wrap rv">
     <img class="sym" src="img/symbol-color.webp" alt="">
-    <div class="eyebrow">الخاتمة</div>
-    <h2 class="big">والرحلة مستمرة.</h2>
-    <div class="ctas"><button class="pill" type="button">اقرأ الخاتمة</button></div>
+    <div class="eyebrow" data-k="end_eyebrow">الخاتمة</div>
+    <h2 class="big" data-k="end_h" style="white-space:pre-line">والرحلة مستمرة.</h2>
+    <div class="ctas"><button class="pill" type="button" data-k="end_btn">اقرأ الخاتمة</button></div>
   </div>
 </section>
 </main>
-<footer><div class="wrap"><span>مركز النعيم الثقافي والتراثي</span><span>عينة تصميم — النعيم، البحرين</span></div></footer>
+<footer><div class="wrap"><span data-k="foot_1">مركز النعيم الثقافي والتراثي</span><span data-k="foot_2">عينة تصميم — النعيم، البحرين</span></div></footer>
 
+<script src="admin.js"></script>
 <script>
-{
+(async()=>{
+let C;try{C=await NA.load('content.json')}catch(e){C=null}
+if(!C){document.body.insertAdjacentHTML('afterbegin','<p style="text-align:center;padding:8px">تعذر تحميل المحتوى</p>');return}
+NA.apply(C.texts);
 const SV=d=>`<svg class="ico" viewBox="0 0 64 64" aria-hidden="true">${d}</svg>`;
 const ICON={
  east:SV('<path d="M4 56H60"/><path d="M9 56V22L32 9L55 22V56"/><path d="M9 26H55"/><path d="M20 56V38a12 12 0 0 1 24 0V56"/><path d="M32 26V30"/><circle cx="32" cy="18" r="2.6"/><path d="M14 31V51M50 31V51"/>'),
@@ -223,16 +229,16 @@ const ICON={
  west:SV('<path d="M4 56H60"/><path d="M5 27L12 34H52L60 23L50 47H18Z"/><path d="M20 34V47M28 34V47M36 34V47M44 34V47"/><path d="M27 34L23 9"/><path d="M43 34L40 16"/><path d="M14 56L19 47M50 56L45 47"/><path d="M23 9L30 13"/>'),
  burhama:SV('<path d="M6 56H58"/><path d="M32 56C30.5 46 33.5 36 32 25"/><path d="M30 34H34M30.5 42H34.5M30.5 50H34"/><path d="M32 25C25 17 15 18 8 25"/><path d="M32 25C39 17 49 18 56 25"/><path d="M32 25C27 13 20 10 13 11"/><path d="M32 25C37 13 44 10 51 11"/><path d="M32 25C31 17 32 11 33 6"/><circle cx="28.5" cy="29" r="1.8"/><circle cx="35.5" cy="29" r="1.8"/><path d="M12 51H22M42 51H52"/>')
 };
-const CH=[['رجالات النعيم وأعلامها','الشخصيات والوجوه التي صنعت المكان.'],['الأعمال والمهن والأنشطة الاقتصادية','البحر والقلافة والزراعة والتجارة.'],['العادات والتقاليد والحياة الاجتماعية','دورة الحياة والمجالس والموروث.'],['المؤسسات والمرافق المجتمعية','المآتم والمساجد والمدارس والجمعيات.'],['الحياة التعليمية والثقافية والمعرفية','الكتاتيب والمكتبات والحوزات والفنون.']];
+const CH=C.chapters.map(c=>[c.title,c.desc]);
 const ORD=['الباب الأول','الباب الثاني','الباب الثالث','الباب الرابع','الباب الخامس'],NUM=['١','٢','٣','٤','٥'];
 const rail=document.getElementById('rail');
 rail.innerHTML=CH.map(([t,d],k)=>`<button type="button" class="dd"><span class="g g${k+1}">${NUM[k]}</span><span class="tx"><b>${t}</b><small>${d}</small></span><em>ادخل ‹</em></button>`).join('');
-const RG=[['east','نعيم شرق','بوابة الدخول'],['center','نعيم وسط','المسجد والحوزة'],['south','نعيم جنوب','التجارة'],['west','نعيم غرب','بناء السفن'],['burhama','البرهامة','الزراعة']];
-document.getElementById('regs').innerHTML=RG.map(([id,n,s])=>id==='east'?`<a class="reg rv" href="east.html" style="text-decoration:none;color:inherit">${ICON[id]}<h3>${n}</h3><span>${s} ‹</span></a>`:`<button type="button" class="reg rv">${ICON[id]}<h3>${n}</h3><span>${s} ‹</span></button>`).join('');
+const RG=C.regions.map(r=>[r.id,r.name,r.tag,r.page]);
+document.getElementById('regs').innerHTML=RG.map(([id,n,s,pg])=>pg?`<a class="reg rv" href="${pg}" style="text-decoration:none;color:inherit">${ICON[id]}<h3>${n}</h3><span>${s} ‹</span></a>`:`<button type="button" class="reg rv">${ICON[id]}<h3>${n}</h3><span>${s} ‹</span></button>`).join('');
 
 /* word-by-word light */
 const lit=document.getElementById('lit');
-lit.innerHTML=lit.textContent.split(' ').map(w=>`<span>${w}</span> `).join('');
+lit.innerHTML=lit.textContent.split(' ').map(w=>`<span>${w.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</span> `).join('');
 const words=[...lit.querySelectorAll('span')];
 /* hero symbol */
 const sym=document.getElementById('sym'),hero=document.getElementById('home');
@@ -249,7 +255,8 @@ const onScroll=()=>{
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
-}
+NA.init();
+})();
 </script>
 </body>
 </html>
