@@ -4,7 +4,7 @@
 (function () {
   const REPO = 'ammar2525/naim-apple-sample', BRANCH = 'main';
   const PASS_HASH = 'd931a74fe3bb28deee7f370e404c97740113e325b75c41335fe7798fbbbb67cc';
-  const FILES = [['content.json', 'نصوص الموقع والأقسام'], ['east.json', 'نعيم شرق'], ['center.json', 'نعيم وسط'], ['south.json', 'نعيم جنوب'], ['west.json', 'نعيم غرب'], ['burhama.json', 'البرهامة'], ['ch1.json', 'الباب 1'], ['ch2.json', 'الباب 2'], ['ch3.json', 'الباب 3'], ['ch4.json', 'الباب 4'], ['ch5.json', 'الباب 5'], ['ch6.json', 'الباب 6 · العوائل'], ['families.json', 'صفحات العوائل']];
+  const FILES = [['content.json', 'نصوص الموقع والأقسام'], ['east.json', 'نعيم شرق'], ['center.json', 'نعيم وسط'], ['south.json', 'نعيم جنوب'], ['west.json', 'نعيم غرب'], ['burhama.json', 'البرهامة'], ['ch1.json', 'الباب 1'], ['ch2.json', 'الباب 2'], ['ch3.json', 'الباب 3'], ['ch4.json', 'الباب 4'], ['ch5.json', 'الباب 5'], ['ch6.json', 'الباب 6 · العوائل'], ['families.json', 'صفحات العوائل'], ['roles.json', 'المساعدون والصلاحيات']];
   const LBL = { album: 'ألبوم الصور', end: 'الخاتمة', end_geo: 'خاتمة الدراسة الجغرافية', texts: 'النصوص الثابتة', chapters: 'الأبواب الخمسة', regions: 'المناطق الخمس', title: 'العنوان', desc: 'الوصف', name: 'الاسم', tag: 'العبارة القصيرة', page: 'رابط الصفحة', id: 'الرمز', label: 'عنوان القسم', value: 'النص',
     hero: 'التعريف في رأس الصفحة', ui: 'نصوص الصفحة', reads: 'قراءات المقدمة والرسالة والرؤية', center: 'المقدمة', mission: 'الرسالة', vision: 'الرؤية', qalafa: 'القلافة', lecture: 'محاضرة حبّات سبحة واحدة', ships: 'السفن', tools: 'معدات القلافة', zeraa_img: 'صور الزراعة', zeraa: 'الزراعة', history: 'تاريخ النعيم', geo: 'جغرافية النعيم', box: 'الصندوق التعريفي', region: 'المنطقة', axes: 'المحاور', entries: 'المداخل', sub: 'النبذة', feature: 'المعلم الأبرز', list: 'النقاط', kick: 'العبارة فوق عنوان القراءة', sheetTitle: 'عنوان القراءة الكاملة', sheet: 'نص القراءة الكاملة', parts: 'الملفات والأقسام', items: 'في أبواب الملف', extras: 'إشارات أخرى', taf: 'وقفة مأتم شهداء الطف', a: 'المحتوى', x: 'النص', t: 'النوع', r: 'صفوف الجدول', path: 'الموضع في الملف', ch: 'الباب', item: 'المحور', ref: 'المرجع' };
   const TYPES = [['p', 'فقرة'], ['h', 'عنوان فرعي'], ['src', 'مصادر'], ['note', 'ملاحظة'], ['conf', 'تعارض بين المصادر'], ['tbl', 'جدول'], ['img', 'صورة مع تعليق']];
@@ -106,6 +106,7 @@
   .na-ins button{border:1px dashed #B8862B;background:#fff;color:#B8862B;border-radius:999px;font:inherit;font-size:12px;padding:2px 10px;cursor:pointer}
   .na-addimg{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 18px;margin:8px 0;border-radius:999px;border:0;background:#3F8F3A;color:#fff;font:inherit;font-weight:700;cursor:pointer}.na-addimg:hover{background:#2f7a2b}
   .na-ins{opacity:.6!important}
+  .na-who{font-size:13px;color:#6e6e73;background:#f5f5f7;border-radius:999px;padding:3px 10px;margin-inline-start:8px}
   .na-more>summary{cursor:pointer;color:#B8862B;font-weight:700;margin-top:8px}
   @media(max-width:800px){.na-main{grid-template-columns:minmax(0,1fr)}.na-side{max-height:38vh;border-inline-end:0;border-bottom:1px solid #d2d2d7}}
   `;
@@ -168,13 +169,13 @@
     return w;
   }
   function edImg(b) {
-    const w = document.createElement('div'); w.style.cssText = 'display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px;align-items:start';
+    const w = document.createElement('div'); w.className = 'na-imgbox'; w.style.cssText = 'display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px;align-items:start';
     const pv = document.createElement('div'); pv.style.cssText = 'width:140px;aspect-ratio:4/3;border-radius:10px;background:#f3eadb;border:2px dashed #d9c7a6;display:flex;align-items:center;justify-content:center;font-size:12px;color:#8a6a3a;overflow:hidden;text-align:center';
     const show = u => { pv.innerHTML = u ? `<img src="${esc(u)}" style="width:100%;height:100%;object-fit:cover">` : 'لا توجد صورة'; };
     show(b._pv || b.src);
     const right = document.createElement('div');
     const lab = document.createElement('div'); lab.className = 'na-lg'; lab.textContent = 'تعليق الصورة';
-    const up = document.createElement('label'); up.className = 'na-add'; up.style.cssText = 'display:inline-flex;align-items:center;margin:8px 0 0'; up.textContent = b.src ? 'تغيير الصورة' : 'رفع صورة';
+    const up = document.createElement('label'); up.className = 'na-add'; up.dataset.img = '1'; up.style.cssText = 'display:inline-flex;align-items:center;margin:8px 0 0'; up.textContent = b.src ? 'تغيير الصورة' : 'رفع صورة';
     const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.hidden = true; up.appendChild(inp);
     const st = document.createElement('small'); st.style.cssText = 'display:block;color:#6e6e73;margin-top:6px'; st.textContent = b.src ? 'الملف: ' + b.src : '';
     inp.onchange = () => { const f = inp.files[0]; if (!f) return; if (f.size > 8e6) { toast('الصورة أكبر من 8 ميغابايت'); return; }
@@ -182,7 +183,7 @@
         const data = String(rd.result); b._pv = data; show(data);
         const ext = (f.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
         const path = 'img/up/' + Date.now() + '.' + ext;
-        try { const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, { method: 'PUT', headers: { Authorization: 'Bearer ' + ls.get('na-token'), Accept: 'application/vnd.github+json' }, body: JSON.stringify({ message: 'صورة من لوحة الأدمن', content: data.split(',')[1], branch: BRANCH }) });
+        try { const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, { method: 'PUT', headers: { Authorization: 'Bearer ' + ls.get('na-token'), Accept: 'application/vnd.github+json' }, body: JSON.stringify({ message: 'صورة من لوحة الأدمن', content: data.split(',')[1], branch: await workBranch() }) });
           if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.message || r.status); }
           b.src = path; st.textContent = 'رُفعت: ' + path + ' — اضغط «حفظ ونشر» لحفظ مكانها وتعليقها'; up.firstChild.textContent = 'تغيير الصورة'; dirty();
         } catch (e) { st.textContent = 'تعذر رفع الصورة: ' + e.message; }
@@ -279,7 +280,7 @@
     const data = await new Promise(r => { const rd = new FileReader(); rd.onload = () => r(String(rd.result)); rd.readAsDataURL(f); });
     const ext = (f.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
     const path = 'img/up/' + Date.now() + '.' + ext;
-    const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, { method: 'PUT', headers: { Authorization: 'Bearer ' + ls.get('na-token'), Accept: 'application/vnd.github+json' }, body: JSON.stringify({ message: 'صورة من لوحة الأدمن', content: data.split(',')[1], branch: BRANCH }) });
+    const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, { method: 'PUT', headers: { Authorization: 'Bearer ' + ls.get('na-token'), Accept: 'application/vnd.github+json' }, body: JSON.stringify({ message: 'صورة من لوحة الأدمن', content: data.split(',')[1], branch: await workBranch() }) });
     if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.message || r.status); }
     return { path, data };
   }
@@ -377,6 +378,16 @@
       add('صفحات العوائل', 'الملاحظة أسفل الصفحات', 'families.json', () => { const c = card('ملاحظة أسفل صفحة العائلة'); c.appendChild(uiForm(FD.ui)); return c; }); } }
     add('أدوات', 'الصور', 'content.json', () => imgsView());
     add('أدوات', 'توزيع على المناطق', null, () => peopleView());
+    if (ME.role === 'admin') {
+      add('الإدارة', 'طلبات التعديل', null, () => requestsView());
+      add('الإدارة', 'المساعدون والصلاحيات', 'roles.json', () => assistantsView());
+      add('الإدارة', 'سجل التعديلات', null, () => logView());
+      add('الإدارة', 'الحماية', null, () => protectView());
+    } else if (ME.role === 'assistant') {
+      const P = ME.perm || {};
+      NAV = NAV.filter(n => P.imagesOnly ? n.id === 'أدوات|الصور' : (P.sections || []).includes(n.group));
+      add('حسابي', 'صلاحياتي', null, () => myPermView());
+    }
   }
   function show(id) {
     navSel = id; const it = NAV.find(n => n.id === id) || NAV[0]; if (!it) return; navSel = it.id;
@@ -385,18 +396,21 @@
     const ed = panel.querySelector('.na-ed'); const body = panel.querySelector('.na-body'); const keep = ed.dataset.id === it.id ? body.scrollTop : 0;
     ed.innerHTML = ''; ed.dataset.id = it.id;
     const crumb = document.createElement('div'); crumb.className = 'na-crumb'; crumb.textContent = it.group + ' ‹ ' + it.label; ed.appendChild(crumb);
-    ed.appendChild(it.render()); body.scrollTop = keep;
+    ed.appendChild(it.render()); body.scrollTop = keep; applyPerm(ed);
   }
   function rerender() { show(navSel); }
   function navHTML(q) {
     const g = {}; NAV.forEach(n => { if (q && !(n.label + ' ' + n.group).includes(q)) return; (g[n.group] = g[n.group] || []).push(n); });
-    return Object.entries(g).map(([k, list]) => `<details${q || k === 'الصفحة الرئيسية' || k === 'أدوات' ? ' open' : ''}><summary>${esc(k)}</summary>${list.map(n => `<a href="#" data-id="${esc(n.id)}">${esc(n.label)}</a>`).join('')}</details>`).join('') || '<p style="padding:10px;color:#6e6e73">لا نتائج</p>';
+    return Object.entries(g).map(([k, list]) => `<details${q || Object.keys(g).length <= 3 || k === 'الصفحة الرئيسية' || k === 'أدوات' || k === 'الإدارة' || k === 'حسابي' ? ' open' : ''}><summary>${esc(k)}</summary>${list.map(n => `<a href="#" data-id="${esc(n.id)}">${esc(n.label)}</a>`).join('')}</details>`).join('') || '<p style="padding:10px;color:#6e6e73">لا نتائج</p>';
   }
   async function openPanel() {
     if (panel) return;
+    if (!ls.get('na-token')) return askToken(openPanel);
+    try { await whoami(); } catch (e) { toast('تعذر التحقق من حسابك على GitHub: ' + e.message, 7000); return; }
+    if (ME.role === 'none') { toast(`حسابك (${ME.login}) غير مضاف كمساعد. اطلب من المدير إضافتك.`, 8000); return; }
     for (const [f] of FILES) { try { data[f] = JSON.parse(JSON.stringify(await load(f))); } catch (e) { data[f] = null; } }
     panel = document.createElement('div'); panel.className = 'na-panel na-v2';
-    panel.innerHTML = `<div class="na-top"><b>لوحة الأدمن</b><small data-state style="color:#6e6e73"></small><button class="na-btn ghost" data-prev>معاينة في الصفحة</button><button class="na-btn" data-pub>حفظ ونشر</button><button class="na-btn ghost" data-key>مفتاح GitHub</button><button class="na-btn dark" data-close>إغلاق</button></div>
+    panel.innerHTML = `<div class="na-top"><b>${ME.role === 'admin' ? 'لوحة التحكم' : 'لوحة المساعد'}</b><span class="na-who">${esc(ME.name || ME.login)} · ${ME.role === 'admin' ? 'مدير' : 'مساعد'}</span><small data-state style="color:#6e6e73"></small><button class="na-btn ghost" data-prev>معاينة في الصفحة</button><button class="na-btn" data-pub>${ME.role === 'admin' ? 'حفظ ونشر' : 'إرسال للموافقة'}</button><button class="na-btn ghost" data-key>مفتاح GitHub</button><button class="na-btn dark" data-close>إغلاق</button></div>
     <div class="na-main"><aside class="na-side"><input class="na-q" type="search" placeholder="ابحث عن قسم…" aria-label="بحث"><nav class="na-nav"></nav></aside><div class="na-body"><div class="na-ed"></div></div></div>`;
     document.body.appendChild(panel); document.body.style.overflow = 'hidden';
     buildNav();
@@ -414,17 +428,18 @@
 
   function askToken(then) {
     const ov = document.createElement('div'); ov.className = 'na-ov';
-    ov.innerHTML = `<form class="na-box" style="width:min(520px,100%)"><h2>مفتاح GitHub</h2><div class="na-help">يُحفظ المفتاح في هذا المتصفح فقط، ولا يُرسل إلا إلى GitHub. لإنشائه:<ol><li>GitHub ← Settings ← Developer settings ← Personal access tokens ← Fine-grained tokens ← Generate new token.</li><li>في Repository access اختر Only select repositories ثم <b>naim-apple-sample</b>.</li><li>في Permissions اجعل <b>Contents</b> على Read and write.</li><li>انسخ المفتاح والصقه هنا.</li></ol></div><input class="na-in" style="letter-spacing:0;font-size:15px" type="password" autocomplete="off" placeholder="github_pat_…" aria-label="مفتاح GitHub"><div class="na-err"></div><div class="na-row"><button class="na-btn" type="submit">حفظ المفتاح</button><button class="na-btn ghost" type="button" data-del>حذف المفتاح المحفوظ</button><button class="na-btn ghost" type="button" data-x>إلغاء</button></div></form>`;
+    ov.innerHTML = `<form class="na-box" style="width:min(520px,100%)"><h2>مفتاح GitHub</h2><div class="na-help">يُحفظ المفتاح في هذا المتصفح فقط، ولا يُرسل إلا إلى GitHub. لإنشائه:<ol><li>GitHub ← Settings ← Developer settings ← Personal access tokens ← Fine-grained tokens ← Generate new token.</li><li>في Repository access اختر Only select repositories ثم <b>naim-apple-sample</b>.</li><li>في Permissions اجعل <b>Contents</b> و<b>Pull requests</b> على Read and write، و<b>Administration</b> على Read and write (لإضافة المساعدين والحماية).</li><li>انسخ المفتاح والصقه هنا.</li></ol><b>للمساعد:</b> مفتاح من نوع <b>Tokens (classic)</b> بصلاحية <b>public_repo</b> فقط، بعد قبول دعوة المشاركة في المستودع.</div><input class="na-in" style="letter-spacing:0;font-size:15px" type="password" autocomplete="off" placeholder="github_pat_…" aria-label="مفتاح GitHub"><div class="na-err"></div><div class="na-row"><button class="na-btn" type="submit">حفظ المفتاح</button><button class="na-btn ghost" type="button" data-del>حذف المفتاح المحفوظ</button><button class="na-btn ghost" type="button" data-x>إلغاء</button></div></form>`;
     document.body.appendChild(ov);
     const inp = ov.querySelector('input'); inp.focus();
     ov.querySelector('[data-x]').onclick = () => ov.remove();
-    ov.querySelector('[data-del]').onclick = () => { ls.del('na-token'); ov.remove(); toast('حُذف المفتاح من هذا المتصفح'); };
-    ov.querySelector('form').onsubmit = e => { e.preventDefault(); const v = inp.value.trim(); if (!v) return; ls.set('na-token', v); ov.remove(); toast('حُفظ المفتاح في هذا المتصفح'); if (typeof then === 'function') then(); };
+    ov.querySelector('[data-del]').onclick = () => { ls.del('na-token'); ss.del('na-role'); ss.del('na-me'); ov.remove(); toast('حُذف المفتاح من هذا المتصفح'); };
+    ov.querySelector('form').onsubmit = e => { e.preventDefault(); const v = inp.value.trim(); if (!v) return; ls.set('na-token', v); ss.del('na-role'); ss.del('na-me'); ov.remove(); toast('حُفظ المفتاح في هذا المتصفح'); if (typeof then === 'function') then(); };
   }
 
   const b64 = s => { const bytes = new TextEncoder().encode(s); let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b)); return btoa(bin); };
   async function publish() {
     const tok = ls.get('na-token'); if (!tok) return askToken(publish);
+    if (ME.role === 'assistant') return submitRequest();
     const files = [...changed].filter(f => data[f] || cache[f]); if (!files.length) return toast('لا توجد تعديلات للنشر');
     const st = (panel && panel.querySelector('[data-state]')) || { set textContent(v) {} }; st.textContent = 'جارٍ النشر…';
     try {
@@ -446,6 +461,7 @@
 
   function quickUpload(readKey, label, done) {
     if (!ss.get('na-ok')) return toast('هذا الزر للأدمن فقط');
+    if (ss.get('na-role') === 'assistant') return toast('المساعد يرفع الصور من لوحة التعديل، وتصل للمدير للموافقة', 6000);
     const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.multiple = true;
     inp.onchange = async () => {
       const fs = [...inp.files]; if (!fs.length) return;
@@ -496,6 +512,157 @@
     paint(); wrap.appendChild(b);
     const st = document.createElement('style'); st.textContent = `.na-theme{flex:none;width:44px;height:44px;margin-inline-start:10px;border-radius:13px;display:grid;place-items:center;cursor:pointer;background:light-dark(#fff,#1c1c1e);color:light-dark(#1d1d1f,#f5d58a);border:1.5px solid light-dark(#e3dccd,#3a3a3c);box-shadow:0 4px 0 light-dark(#e3dccd,#3a3a3c);transition:transform .12s,box-shadow .12s}.na-theme:hover{transform:translateY(2px);box-shadow:0 2px 0 light-dark(#e3dccd,#3a3a3c)}.na-theme svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}nav.top .ln{margin-inline-start:auto}:root[data-theme=dark] nav.top img,:root[data-theme=dark] .hero .logo-big{filter:brightness(0) invert(86%) sepia(38%) saturate(520%) hue-rotate(358deg)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav.top img{filter:brightness(0) invert(86%) sepia(38%) saturate(520%) hue-rotate(358deg)}}`;
     document.head.appendChild(st);
+  }
+
+  /* ---------- control panel: identity, roles, requests, log, protection ---------- */
+  let ME = { role: 'admin', login: '', name: '', perm: null };
+  const SECTIONS_ALL = () => [...new Set(NAV.map(n => n.group))].filter(g => g !== 'الإدارة' && g !== 'حسابي');
+  const gh = async (path, opt = {}) => {
+    const r = await fetch('https://api.github.com' + path, { ...opt, headers: { Authorization: 'Bearer ' + ls.get('na-token'), Accept: 'application/vnd.github+json', ...(opt.headers || {}) } });
+    if (r.status === 401) throw new Error('المفتاح غير صالح أو انتهت صلاحيته');
+    const j = r.status === 204 ? {} : await r.json().catch(() => ({}));
+    if (!r.ok) { const e = new Error(j.message || String(r.status)); e.status = r.status; throw e; }
+    return j;
+  };
+  async function whoami() {
+    const cached = ss.get('na-me'); if (cached) { try { ME = JSON.parse(cached); return ME; } catch (_) {} }
+    const u = await gh('/user'); const repo = await gh('/repos/' + REPO);
+    ME = { login: u.login, name: u.name || u.login, role: 'none', perm: null };
+    if (repo.permissions && repo.permissions.admin) ME.role = 'admin';
+    else {
+      let R = null; try { R = await load('roles.json'); } catch (_) {}
+      const a = ((R && R.assistants) || []).find(x => String(x.login).toLowerCase() === u.login.toLowerCase());
+      if (a) { ME.role = 'assistant'; ME.name = a.name || u.login; ME.perm = a; }
+    }
+    ss.set('na-me', JSON.stringify(ME)); ss.set('na-role', ME.role); return ME;
+  }
+  async function workBranch() {
+    if (ME.role !== 'assistant') return BRANCH;
+    let b = ss.get('na-branch'); if (b) return b;
+    b = 'edit/' + ME.login + '-' + Date.now();
+    const ref = await gh(`/repos/${REPO}/git/ref/heads/${BRANCH}`);
+    await gh(`/repos/${REPO}/git/refs`, { method: 'POST', body: JSON.stringify({ ref: 'refs/heads/' + b, sha: ref.object.sha }) });
+    ss.set('na-branch', b); return b;
+  }
+  function applyPerm(root) {
+    if (ME.role !== 'assistant') return; const P = ME.perm || {};
+    if (!P.add) root.querySelectorAll('.na-ins,.na-add:not([data-img])').forEach(x => x.remove());
+    if (!P.images) root.querySelectorAll('.na-addimg,[data-img]').forEach(x => x.remove());
+    if (!P.del) root.querySelectorAll('.del').forEach(x => x.remove());
+    if (!P.edit) root.querySelectorAll('textarea,input:not([type=file]),select').forEach(x => { if (P.images && x.closest('.na-imgbox')) return; x.readOnly = true; if (x.tagName === 'SELECT') x.disabled = true; });
+  }
+  async function submitRequest() {
+    const files = [...changed].filter(f => data[f] && f !== 'roles.json'); if (!files.length) return toast('لا توجد تعديلات لإرسالها');
+    const st = panel.querySelector('[data-state]'); st.textContent = 'جارٍ إرسال الطلب…';
+    try {
+      const br = await workBranch();
+      for (const f of files) {
+        let s; try { s = (await gh(`/repos/${REPO}/contents/${f}?ref=${encodeURIComponent(br)}`)).sha; } catch (_) {}
+        await gh(`/repos/${REPO}/contents/${f}`, { method: 'PUT', body: JSON.stringify({ message: 'طلب تعديل: ' + f, content: b64(JSON.stringify(data[f], (k, v) => k === '_pv' ? undefined : v, 1)), sha: s, branch: br }) });
+        ss.del('draft:' + f);
+      }
+      const open = await gh(`/repos/${REPO}/pulls?state=open&head=${encodeURIComponent(REPO.split('/')[0] + ':' + br)}`);
+      if (!open.length) await gh(`/repos/${REPO}/pulls`, { method: 'POST', body: JSON.stringify({ title: 'طلب تعديل من ' + (ME.name || ME.login), head: br, base: BRANCH, body: 'أُرسل من لوحة المساعد.\nالملفات: ' + files.join('، ') }) });
+      changed.clear(); st.textContent = 'أُرسل للموافقة ✓'; toast('أُرسل طلب التعديل للمدير. يظهر في الموقع بعد موافقته.', 7000);
+    } catch (e) { st.textContent = 'لم يُرسل'; toast('تعذر الإرسال: ' + e.message, 8000); }
+  }
+  const fmtD = d => new Date(d).toLocaleString('ar-BH-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short' });
+  const later = (fn) => { const w = document.createElement('div'); w.innerHTML = '<p style="color:#6e6e73">جارٍ التحميل…</p>'; Promise.resolve().then(() => fn(w)).catch(e => { w.innerHTML = `<div class="na-help" style="background:#fdecea">تعذر التحميل: ${esc(e.message)}${e.status === 403 || e.status === 404 ? '<br>قد يحتاج مفتاحك صلاحيات إضافية (انظر «مفتاح GitHub»).' : ''}</div>`; }); return w; };
+  function filesOf(sections) { const s = new Set(); NAV.forEach(n => { if (n.file && (sections || []).includes(n.group)) s.add(n.file); }); return s; }
+  function requestsView() {
+    return later(async w => {
+      const prs = (await gh(`/repos/${REPO}/pulls?state=open&per_page=50`)).filter(p => p.head && /^edit\//.test(p.head.ref));
+      w.innerHTML = `<div class="na-help">طلبات المساعدين تنتظر موافقتك. لا يظهر شيء منها في الموقع قبل أن تضغط «موافقة ونشر». الملفات المعلَّمة بالأحمر خارج صلاحيات المساعد.</div>` + (prs.length ? '' : '<p style="color:#6e6e73">لا توجد طلبات حالياً.</p>');
+      const R = data['roles.json'] || {};
+      for (const p of prs) {
+        const c = card(p.title, `${p.user.login} · ${fmtD(p.created_at)}`); w.appendChild(c);
+        const fs = await gh(`/repos/${REPO}/pulls/${p.number}/files?per_page=100`);
+        const a = (R.assistants || []).find(x => String(x.login).toLowerCase() === p.user.login.toLowerCase());
+        const ok = a ? filesOf(a.sections) : new Set();
+        const bad = f => !a || (/^img\/up\//.test(f) ? !a.images : (a.imagesOnly ? f !== 'content.json' : !ok.has(f)));
+        const ul = document.createElement('ul'); ul.style.cssText = 'margin:6px 0 12px;padding-inline-start:18px';
+        ul.innerHTML = fs.map(f => `<li style="${bad(f.filename) ? 'color:#c0392b;font-weight:700' : ''}">${esc(f.filename)} <small style="color:#6e6e73">(${f.status === 'added' ? 'جديد' : f.status === 'removed' ? 'محذوف' : '+' + f.additions + ' / −' + f.deletions})</small>${bad(f.filename) ? ' — خارج صلاحياته' : ''}</li>`).join('');
+        if (!a) ul.insertAdjacentHTML('beforebegin', '<p style="color:#c0392b;font-weight:700">هذا الحساب غير موجود في قائمة المساعدين.</p>');
+        const row = document.createElement('div'); row.className = 'na-row';
+        const view = document.createElement('a'); view.className = 'na-btn ghost'; view.href = p.html_url + '/files'; view.target = '_blank'; view.rel = 'noopener'; view.textContent = 'عرض التغييرات على GitHub'; view.style.textDecoration = 'none';
+        const yes = document.createElement('button'); yes.className = 'na-btn'; yes.textContent = 'موافقة ونشر';
+        const no = document.createElement('button'); no.className = 'na-btn ghost'; no.style.color = '#c0392b'; no.textContent = 'رفض';
+        yes.onclick = async () => { if (!confirm('نشر هذا الطلب في الموقع؟')) return; yes.disabled = true; try { await gh(`/repos/${REPO}/pulls/${p.number}/merge`, { method: 'PUT', body: JSON.stringify({ merge_method: 'squash', commit_title: p.title + ' (موافقة المدير)' }) }); await gh(`/repos/${REPO}/git/refs/heads/${encodeURIComponent(p.head.ref)}`, { method: 'DELETE' }).catch(() => {}); FILES.forEach(([f]) => delete cache[f]); toast('نُشر الطلب. يظهر للزوار خلال دقيقة.', 6000); rerender(); } catch (e) { yes.disabled = false; toast(e.status === 405 ? 'تعذر الدمج: الطلب يتعارض مع تعديلات أحدث. اطلب من المساعد إعادة الإرسال.' : 'تعذر النشر: ' + e.message, 9000); } };
+        no.onclick = async () => { const why = prompt('سبب الرفض (اختياري، يصل للمساعد):', ''); if (why === null) return; try { if (why.trim()) await gh(`/repos/${REPO}/issues/${p.number}/comments`, { method: 'POST', body: JSON.stringify({ body: 'رفض المدير: ' + why.trim() }) }); await gh(`/repos/${REPO}/pulls/${p.number}`, { method: 'PATCH', body: JSON.stringify({ state: 'closed' }) }); await gh(`/repos/${REPO}/git/refs/heads/${encodeURIComponent(p.head.ref)}`, { method: 'DELETE' }).catch(() => {}); toast('رُفض الطلب'); rerender(); } catch (e) { toast('تعذر الرفض: ' + e.message, 7000); } };
+        row.append(yes, no, view); c.append(ul, row);
+      }
+    });
+  }
+  function assistantsView() {
+    const R = data['roles.json'] || (data['roles.json'] = { assistants: [] }); R.assistants = R.assistants || [];
+    const w = document.createElement('div');
+    w.innerHTML = `<div class="na-help">أضف مساعداً باسم حسابه في GitHub، وحدد الأقسام والعمليات المسموحة له، ثم اضغط «حفظ ونشر». بعدها اضغط «إرسال دعوة» ليقبلها من بريده. كل تعديلات المساعد تصلك في «طلبات التعديل» للموافقة قبل النشر.<br><small>تنبيه: قائمة المساعدين محفوظة في ملف عام في المستودع (أسماء الحسابات وصلاحياتها فقط، بلا كلمات مرور).</small></div>`;
+    const secs = SECTIONS_ALL();
+    let status = {};
+    (async () => { try { const [col, inv] = await Promise.all([gh(`/repos/${REPO}/collaborators?per_page=100`), gh(`/repos/${REPO}/invitations?per_page=100`)]); col.forEach(c => status[c.login.toLowerCase()] = 'متعاون ✓'); inv.forEach(i => { if (i.invitee) status[i.invitee.login.toLowerCase()] = 'دعوة لم تُقبل بعد'; }); w.querySelectorAll('[data-st]').forEach(s => s.textContent = status[s.dataset.st] || 'لم يُدعَ بعد'); } catch (_) { w.querySelectorAll('[data-st]').forEach(s => s.textContent = 'تعذر معرفة الحالة'); } })();
+    R.assistants.forEach((a, i) => {
+      a.sections = a.sections || [];
+      const c = card(a.name || a.login || 'مساعد جديد'); w.appendChild(c);
+      c.appendChild(field('اسم الحساب في GitHub', () => a.login || '', v => a.login = v.trim().replace(/^@/, ''), { input: true }));
+      c.appendChild(field('الاسم الظاهر', () => a.name || '', v => a.name = v, { input: true }));
+      const stt = document.createElement('p'); stt.style.cssText = 'margin:4px 0;font-size:14px'; stt.innerHTML = `الحالة: <b data-st="${esc(String(a.login || '').toLowerCase())}">…</b>`; c.appendChild(stt);
+      const chk = (lab, get, set) => { const l = document.createElement('label'); l.style.cssText = 'display:inline-flex;align-items:center;gap:6px;margin:4px 12px 4px 0;font-size:15px'; const x = document.createElement('input'); x.type = 'checkbox'; x.checked = !!get(); x.onchange = () => { set(x.checked); dirty(); }; l.append(x, lab); return l; };
+      const h1 = document.createElement('h4'); h1.textContent = 'العمليات المسموحة'; c.appendChild(h1);
+      c.append(chk('إضافة', () => a.add, v => a.add = v), chk('تعديل', () => a.edit, v => a.edit = v), chk('حذف', () => a.del, v => a.del = v), chk('رفع الصور', () => a.images, v => a.images = v), chk('رفع الصور فقط (بدون أي تعديل على النصوص)', () => a.imagesOnly, v => { a.imagesOnly = v; if (v) a.images = true; }));
+      const h2 = document.createElement('h4'); h2.textContent = 'الأقسام المسموحة'; c.appendChild(h2);
+      secs.forEach(s => c.appendChild(chk(s, () => a.sections.includes(s), v => { a.sections = v ? [...new Set([...a.sections, s])] : a.sections.filter(x => x !== s); })));
+      const row = document.createElement('div'); row.className = 'na-row'; row.style.marginTop = '12px';
+      const inv = document.createElement('button'); inv.type = 'button'; inv.className = 'na-btn'; inv.textContent = 'إرسال دعوة';
+      inv.onclick = async () => { if (!a.login) return toast('اكتب اسم الحساب أولاً'); try { await gh(`/repos/${REPO}/collaborators/${encodeURIComponent(a.login)}`, { method: 'PUT', body: JSON.stringify({ permission: 'push' }) }); toast('أُرسلت الدعوة إلى ' + a.login + '. يقبلها من بريده أو من github.com/notifications', 7000); } catch (e) { toast('تعذر إرسال الدعوة: ' + e.message + ' — يمكنك إضافته يدوياً: GitHub ← المستودع ← Settings ← Collaborators', 10000); } };
+      const del = document.createElement('button'); del.type = 'button'; del.className = 'na-btn ghost del'; del.style.color = '#c0392b'; del.textContent = 'حذف المساعد';
+      del.onclick = async () => { if (!confirm('حذف ' + (a.name || a.login) + ' وسحب صلاحيته من المستودع؟')) return; R.assistants.splice(i, 1); dirty(); if (a.login) { await gh(`/repos/${REPO}/collaborators/${encodeURIComponent(a.login)}`, { method: 'DELETE' }).catch(e => toast('احذفه يدوياً من Collaborators: ' + e.message, 8000)); } rerender(); toast('اضغط «حفظ ونشر» لتثبيت الحذف'); };
+      row.append(inv, del); c.appendChild(row);
+    });
+    const addb = document.createElement('button'); addb.type = 'button'; addb.className = 'na-add'; addb.textContent = '+ إضافة مساعد';
+    addb.onclick = () => { R.assistants.push({ login: '', name: '', add: true, edit: true, del: false, images: true, imagesOnly: false, sections: [] }); dirty(); rerender(); };
+    w.appendChild(addb); return w;
+  }
+  function myPermView() {
+    const P = ME.perm || {}; const c = card('صلاحياتي', ME.name);
+    c.insertAdjacentHTML('beforeend', `<p>العمليات: ${[P.add && 'إضافة', P.edit && 'تعديل', P.del && 'حذف', P.images && 'رفع الصور'].filter(Boolean).join('، ') || '—'}${P.imagesOnly ? ' (رفع الصور فقط)' : ''}</p><p>الأقسام: ${esc((P.sections || []).join('، ') || '—')}</p><div class="na-help">تعديلاتك لا تُنشر مباشرة؛ اضغط «إرسال للموافقة» وتصل للمدير، وتظهر في الموقع بعد موافقته.</div>`);
+    return c;
+  }
+  function logView() {
+    return later(async w => {
+      const cs = await gh(`/repos/${REPO}/commits?sha=${BRANCH}&per_page=40`);
+      w.innerHTML = '<div class="na-help">آخر التعديلات على الموقع. «تراجع» يعيد ملفات هذا التعديل إلى ما كانت عليه قبله (ويُلغي أي تعديل لاحق على نفس الملفات، وستُنبَّه لذلك).</div>';
+      cs.forEach(cm => {
+        const r = document.createElement('div'); r.className = 'na-card'; r.style.padding = '12px 16px';
+        const who = (cm.author && cm.author.login) || cm.commit.author.name;
+        r.innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><div><b style="font-size:15px">${esc(cm.commit.message.split('\n')[0])}</b><div style="color:#6e6e73;font-size:13px">${esc(who)} · ${fmtD(cm.commit.author.date)} · <a href="${esc(cm.html_url)}" target="_blank" rel="noopener">التفاصيل</a></div></div></div>`;
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'na-btn ghost'; b.style.color = '#c0392b'; b.textContent = 'تراجع';
+        b.onclick = () => revertCommit(cm.sha, b); r.firstChild.appendChild(b); w.appendChild(r);
+      });
+    });
+  }
+  async function revertCommit(shaC, btn) {
+    try {
+      const c = await gh(`/repos/${REPO}/commits/${shaC}`); const parent = c.parents[0] && c.parents[0].sha; if (!parent) return toast('لا يمكن التراجع عن أول تعديل');
+      const files = c.files || []; const later = [];
+      for (const f of files) { const h = await gh(`/repos/${REPO}/commits?sha=${BRANCH}&path=${encodeURIComponent(f.filename)}&per_page=1`); if (h[0] && h[0].sha !== shaC) later.push(f.filename); }
+      if (!confirm(`التراجع عن «${c.commit.message.split('\n')[0]}»؟\nالملفات: ${files.map(f => f.filename).join('، ')}` + (later.length ? `\n\nتنبيه: هذه الملفات عُدّلت بعده، وستُلغى تلك التعديلات أيضاً: ${later.join('، ')}` : ''))) return;
+      btn.disabled = true;
+      for (const f of files) {
+        let curSha; try { curSha = (await gh(`/repos/${REPO}/contents/${f.filename}?ref=${BRANCH}`)).sha; } catch (_) {}
+        if (f.status === 'added') { if (curSha) await gh(`/repos/${REPO}/contents/${f.filename}`, { method: 'DELETE', body: JSON.stringify({ message: 'تراجع: حذف ' + f.filename, sha: curSha, branch: BRANCH }) }); continue; }
+        const old = await gh(`/repos/${REPO}/contents/${f.filename}?ref=${parent}`);
+        await gh(`/repos/${REPO}/contents/${f.filename}`, { method: 'PUT', body: JSON.stringify({ message: 'تراجع عن: ' + c.commit.message.split('\n')[0], content: String(old.content || '').replace(/\n/g, ''), sha: curSha, branch: BRANCH }) });
+      }
+      FILES.forEach(([f]) => delete cache[f]); toast('تم التراجع. يظهر في الموقع خلال دقيقة. أغلق اللوحة وافتحها لتحميل المحتوى الجديد.', 8000); rerender();
+    } catch (e) { btn.disabled = false; toast('تعذر التراجع: ' + e.message, 8000); }
+  }
+  function protectView() {
+    return later(async w => {
+      let rs = []; let can = true; try { rs = await gh(`/repos/${REPO}/rulesets`); } catch (e) { can = false; }
+      const on = rs.some(r => r.enforcement === 'active' && /مساعد|naim-assistants/.test(r.name));
+      w.innerHTML = `<div class="na-card"><h3>حماية الفرع الرئيسي</h3><p class="na-sub">تمنع المساعدين من النشر المباشر، فتمر كل تعديلاتهم عليك كطلبات. أنت (المدير) تبقى قادراً على النشر المباشر.</p><p style="font-size:17px">الحالة: <b style="color:${on ? '#2e7d32' : '#c0392b'}">${on ? 'مفعّلة ✓' : can ? 'غير مفعّلة' : 'غير معروفة'}</b></p><div data-act></div><details class="na-more"><summary>التفعيل يدوياً من GitHub</summary><ol><li>افتح المستودع ← Settings ← Rules ← Rulesets ← New ruleset ← New branch ruleset.</li><li>الاسم: naim-assistants، وEnforcement: Active.</li><li>Bypass list: أضف Repository admin.</li><li>Target branches: Include default branch.</li><li>فعّل Require a pull request before merging (والموافقات المطلوبة 0)، وBlock force pushes، ثم Create.</li></ol></details></div>`;
+      if (!on) { const b = document.createElement('button'); b.className = 'na-btn'; b.textContent = 'فعّل الحماية الآن'; b.onclick = async () => { try { await gh(`/repos/${REPO}/rulesets`, { method: 'POST', body: JSON.stringify({ name: 'naim-assistants', target: 'branch', enforcement: 'active', bypass_actors: [{ actor_id: 5, actor_type: 'RepositoryRole', bypass_mode: 'always' }], conditions: { ref_name: { include: ['~DEFAULT_BRANCH'], exclude: [] } }, rules: [{ type: 'deletion' }, { type: 'non_fast_forward' }, { type: 'pull_request', parameters: { required_approving_review_count: 0, dismiss_stale_reviews_on_push: false, require_code_owner_review: false, require_last_push_approval: false, required_review_thread_resolution: false } }] }) }); toast('فُعّلت الحماية ✓'); rerender(); } catch (e) { toast('تعذر التفعيل تلقائياً (' + e.message + '). فعّلها يدوياً بالخطوات تحت.', 9000); } }; w.querySelector('[data-act]').appendChild(b); }
+    });
   }
 
   window.NA = { load, apply, isAdmin: () => !!ss.get('na-ok'), quickUpload, init: () => { bindLogo(); themeBtn(); if (ss.get('na-ok') && FILES.some(([f]) => ss.get('draft:' + f))) { const d = document.createElement('div'); d.className = 'na-msg'; d.style.cssText = 'display:flex;align-items:center;gap:12px'; d.innerHTML = '<span>تعرض الصفحة تعديلاتك غير المنشورة — للمعاينة فقط</span><button type="button" style="border:0;border-radius:999px;padding:6px 14px;background:#CE9C35;color:#fff;font:inherit;font-weight:700;cursor:pointer">اعرض المنشور</button>'; d.querySelector('button').onclick = () => { if (!confirm('سيُلغى عرض التعديلات غير المنشورة في هذا المتصفح وتعود الصفحة للنسخة المنشورة. التعديلات غير المنشورة ستضيع. متابعة؟')) return; FILES.forEach(([f]) => ss.del('draft:' + f)); location.reload(); }; document.body.appendChild(d); setTimeout(() => d.remove(), 12000); } } };
