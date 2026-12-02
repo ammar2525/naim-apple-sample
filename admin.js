@@ -25,7 +25,17 @@
   }
   function apply(texts) {
     if (!texts) return;
-    document.querySelectorAll('[data-k]').forEach(el => { const t = texts[el.dataset.k]; if (t && typeof t.value === 'string') el.textContent = t.value; });    stats(texts);
+    document.querySelectorAll('[data-k]').forEach(el => { const t = texts[el.dataset.k]; if (t && typeof t.value === 'string') el.textContent = t.value; });    stats(texts); social(texts);
+  }
+  function social(texts) {
+    const url = String(((texts.insta_url || {}).value) || '').trim(); if (!/^https:\/\/(www\.)?instagram\.com\//.test(url)) return;
+    const f = document.querySelector('[data-insta]'); if (!f || f.querySelector('.na-insta')) return;
+    const h = (url.match(/instagram\.com\/([^/?#]+)/) || [])[1] || '';
+    const a = document.createElement('a'); a.className = 'na-insta'; a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', 'إنستغرام ' + h);
+    a.innerHTML = '<span class="ig"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="#fff" stroke="none"/></svg></span><small dir="ltr">@' + esc(h) + '</small>';
+    f.appendChild(a);
+    const st = document.createElement('style'); st.textContent = '.na-insta{display:inline-flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:inherit}.na-insta .ig{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%);box-shadow:0 6px 14px -8px rgba(214,36,159,.8);transition:transform .2s}.na-insta:hover .ig{transform:translateY(-3px) scale(1.05)}.na-insta svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2}.na-insta small{font-family:system-ui,Arial,sans-serif;font-size:12px;font-weight:600}[data-insta]{display:flex;justify-content:center;margin-top:28px}.na-insta .ig{width:56px;height:56px;border-radius:16px}.na-insta svg{width:32px;height:32px}.na-insta small{font-size:14px}';
+    document.head.appendChild(st);
   }
   let statsDone = false;
   function stats(texts) {
@@ -488,5 +498,5 @@
     document.head.appendChild(st);
   }
 
-  window.NA = { load, apply, isAdmin: () => !!ss.get('na-ok'), quickUpload, init: () => { bindLogo(); themeBtn(); if (ss.get('na-ok') && FILES.some(([f]) => ss.get('draft:' + f))) toast('تعرض الصفحة تعديلاتك غير المنشورة — للمعاينة فقط', 5000); } };
+  window.NA = { load, apply, isAdmin: () => !!ss.get('na-ok'), quickUpload, init: () => { bindLogo(); themeBtn(); if (ss.get('na-ok') && FILES.some(([f]) => ss.get('draft:' + f))) { const d = document.createElement('div'); d.className = 'na-msg'; d.style.cssText = 'display:flex;align-items:center;gap:12px'; d.innerHTML = '<span>تعرض الصفحة تعديلاتك غير المنشورة — للمعاينة فقط</span><button type="button" style="border:0;border-radius:999px;padding:6px 14px;background:#CE9C35;color:#fff;font:inherit;font-weight:700;cursor:pointer">اعرض المنشور</button>'; d.querySelector('button').onclick = () => { if (!confirm('سيُلغى عرض التعديلات غير المنشورة في هذا المتصفح وتعود الصفحة للنسخة المنشورة. التعديلات غير المنشورة ستضيع. متابعة؟')) return; FILES.forEach(([f]) => ss.del('draft:' + f)); location.reload(); }; document.body.appendChild(d); setTimeout(() => d.remove(), 12000); } } };
 })();
