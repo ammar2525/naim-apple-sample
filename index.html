@@ -173,14 +173,18 @@ body.lock{overflow:hidden}
 .reg2 .tg{color:var(--muted);font-size:14px;font-weight:700}
 @media(max-width:700px){.regs2{justify-content:center;gap:22px 10px}.reg2{flex:0 0 30%}.reg2 .cir{width:96px;height:96px}.reg2 .cir svg{width:54px;height:54px}.reg2 h3{font-size:17px}}
 .lect{border:0;background:none;color:var(--gold);font:inherit;font-weight:700;font-size:17px;cursor:pointer;padding:6px 0}.lect:hover{text-decoration:underline}
+.b-img{display:inline-block;vertical-align:top;width:calc(50% - 10px);margin:0 0 18px;margin-inline-end:16px}.b-img:nth-of-type(2n){margin-inline-end:0}.b-img img,.b-img .ph{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block;background:#f3eadb}.b-img .ph{display:flex;align-items:center;justify-content:center;color:#8a6a3a;font-size:14px;border:2px dashed #d9c7a6}.b-img figcaption{font-size:14px;color:#6e6e73;margin-top:6px;line-height:1.6}@media(max-width:600px){.b-img{width:100%;margin-inline-end:0}}
+.rsheet h2.tabh{font-size:24px;margin:28px 0 10px;padding-top:16px;border-top:2px solid var(--line)}.rsheet h2.tabh:first-child{border-top:0;margin-top:0;padding-top:0}
+#rsTabs[hidden]{display:none}
+#rsTabs .upb{background:#3F8F3A;color:#fff;border-color:#3F8F3A}#rsTabs .upb:hover{background:#2f7a2b}
+.upm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%;background:var(--alt);border-radius:16px;padding:10px 12px}.upm b{font-size:14px}.upm button{background:var(--c);color:#fff;border-color:var(--c)}
 </style>
 </head>
 <body>
-<div class="sample" data-k="banner">عينة تصميم بأسلوب Apple — للمعاينة قبل التنفيذ</div>
 <nav class="top" aria-label="الأقسام">
   <div class="wrap">
     <a href="#home" aria-label="الرئيسية" data-admin-logo><img src="img/logo-color.webp" alt="مركز النعيم الثقافي والتراثي"></a>
-    <div class="ln"><a href="#intro">المقدمة</a><a href="#geo">التاريخ والجغرافيا</a><a href="#regions">المناطق</a><a href="#shared">المواضيع المشتركة</a><a href="#end">الخاتمة</a></div>
+    <div class="ln"><a href="#intro">المقدمة</a><a href="#geo">التاريخ والجغرافيا</a><a href="#regions">المناطق</a><a href="#shared">المواضيع المشتركة</a><a href="#end">الخاتمة</a><a href="album.html">ألبوم الصور</a></div>
   </div>
 </nav>
 
@@ -255,7 +259,7 @@ body.lock{overflow:hidden}
 </main>
 <footer><div class="wrap"><span data-k="foot_1">مركز النعيم الثقافي والتراثي</span><span data-k="foot_2">عينة تصميم — النعيم، البحرين</span></div></footer>
 
-<div class="rsheet" id="rsheet" role="dialog" aria-modal="true" aria-label="قراءة"><div class="panel"><div class="bar"><small id="rsK"></small><button type="button" class="x" id="rsX" aria-label="إغلاق">✕</button></div><h2 id="rsT"></h2><div class="body" id="rsB"></div></div></div>
+<div class="rsheet" id="rsheet" role="dialog" aria-modal="true" aria-label="قراءة"><div class="panel"><div class="bar"><small id="rsK"></small><button type="button" class="x" id="rsX" aria-label="إغلاق">✕</button></div><h2 id="rsT"></h2><div class="rchips" id="rsTabs" hidden role="group" aria-label="أقسام القراءة" style="justify-content:flex-start;margin:0 0 18px"></div><div class="body" id="rsB"></div></div></div>
 <script src="admin.js"></script>
 <script>
 (async()=>{
@@ -263,10 +267,10 @@ let C;try{C=await NA.load('content.json')}catch(e){C=null}
 if(!C){document.body.insertAdjacentHTML('afterbegin','<p style="text-align:center;padding:8px">تعذر تحميل المحتوى</p>');return}
 NA.apply(C.texts);
 {const rs=document.getElementById('rsheet');let rf=null;const E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const RB=a=>(a||[]).map(b=>b.t==='h'?`<h3>${E(b.x)}</h3>`:b.t==='tbl'?`<div style="overflow-x:auto"><table>${(b.r||[]).map((r,i)=>`<tr>${r.map(c=>i?`<td>${E(c)}</td>`:`<th>${E(c)}</th>`).join('')}</tr>`).join('')}</table></div>`:`<p class="b-${b.t}">${E(b.x)}</p>`).join('');
+const RB=a=>(a||[]).map(b=>b.t==='img'?`<figure class="b-img">${b.src?`<img src="${E(b.src)}" alt="${E(b.x)}" loading="lazy">`:`<div class="ph">صورة لم تُضف بعد</div>`}<figcaption>${E(b.x)}</figcaption></figure>`:b.t==='h'?`<h3>${E(b.x)}</h3>`:b.t==='tbl'?`<div style="overflow-x:auto"><table>${(b.r||[]).map((r,i)=>`<tr>${r.map(c=>i?`<td>${E(c)}</td>`:`<th>${E(c)}</th>`).join('')}</tr>`).join('')}</table></div>`:`<p class="b-${b.t}">${E(b.x)}</p>`).join('');
 const close=()=>{rs.classList.remove('open');document.body.classList.remove('lock');if(rf)rf.focus({preventScroll:true})};
 document.getElementById('rsX').onclick=close;rs.addEventListener('click',e=>{if(e.target===rs)close()});addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-document.querySelectorAll('[data-read]').forEach(t=>t.addEventListener('click',()=>{const r=(C.reads||{})[t.dataset.read];if(!r)return;rf=t;document.getElementById('rsK').textContent=r.title||'';document.getElementById('rsT').textContent=t.dataset.title||(t.querySelector('h3')||t).textContent;document.getElementById('rsB').innerHTML=RB(r.a);rs.querySelector('.panel').scrollTop=0;rs.classList.add('open');document.body.classList.add('lock');setTimeout(()=>document.getElementById('rsX').focus(),300)}))}
+document.querySelectorAll('[data-read]').forEach(t=>t.addEventListener('click',()=>{const r=(C.reads||{})[t.dataset.read];if(!r)return;rf=t;document.getElementById('rsK').textContent=r.title||'';document.getElementById('rsT').textContent=t.dataset.title||(t.querySelector('h3')||t).textContent;document.getElementById('rsB').innerHTML=RB(r.a);{const tb=document.getElementById('rsTabs');const tabs=r.tabs||[];tb.hidden=!tabs.length;if(tabs.length){const all=[['*','الكل','']].concat(tabs.map(x=>[x.read,x.label,x.color||'']));tb.innerHTML=all.map(([v,l,c],i)=>`<button type="button" data-v="${v}" aria-pressed="${i===0}" style="${c?'--c:'+c:''}"><i></i>${E(l)}</button>`).join('');const show=v=>{const rd=C.reads||{};document.getElementById('rsB').innerHTML=v==='*'?tabs.map(x=>`<h2 class="tabh">${E(x.label)}</h2>`+RB((rd[x.read]||{}).a)).join(''):RB((rd[v]||{}).a);rs.querySelector('.panel').scrollTop=0};show('*');if(window.NA&&NA.isAdmin()){const gal=tabs.filter(x=>x.read!==t.dataset.read);if(gal.length)tb.insertAdjacentHTML('beforeend','<button type="button" class="upb" data-up>＋ رفع صور</button>')}tb.onclick=ev=>{const up=ev.target.closest('[data-up]');if(up){const cur=(tb.querySelector('[aria-pressed=true]')||{}).dataset||{};const gal=tabs.filter(x=>x.read!==t.dataset.read);const done=()=>show(cur.v||'*');const pick=gal.find(x=>x.read===cur.v);if(pick||gal.length===1){const g=pick||gal[0];return NA.quickUpload(g.read,g.label,done)}const m=document.createElement('div');m.className='upm';m.innerHTML='<b>إلى أي قسم؟</b>'+gal.map(x=>`<button type="button" data-r="${x.read}" style="--c:${x.color||'#8A5A16'}">${E(x.label)}</button>`).join('');up.after(m);m.onclick=e2=>{const b2=e2.target.closest('[data-r]');if(!b2)return;const g=gal.find(x=>x.read===b2.dataset.r);m.remove();NA.quickUpload(g.read,g.label,done)};return}if(ev.target.closest('.upm'))return;const b=ev.target.closest('button');if(!b)return;tb.querySelectorAll('button[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));show(b.dataset.v)}}}rs.querySelector('.panel').scrollTop=0;rs.classList.add('open');document.body.classList.add('lock');setTimeout(()=>document.getElementById('rsX').focus(),300)}))}
 const SV=d=>`<svg class="ico" viewBox="0 0 64 64" aria-hidden="true">${d}</svg>`;
 const ICON={
  east:SV('<path d="M4 56H60"/><path d="M9 56V22L32 9L55 22V56"/><path d="M9 26H55"/><path d="M20 56V38a12 12 0 0 1 24 0V56"/><path d="M32 26V30"/><circle cx="32" cy="18" r="2.6"/><path d="M14 31V51M50 31V51"/>'),

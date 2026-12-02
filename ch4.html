@@ -188,6 +188,7 @@ nav.top b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
 .pn a:last-child{text-align:end}
 @media(max-width:600px){.pn{grid-template-columns:1fr}.pn a:last-child{text-align:start}}
 .dd .g,.hero .num,.ax i{font-family:"SF Pro Display",system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important}
+.b-img{display:inline-block;vertical-align:top;width:calc(50% - 10px);margin:0 0 18px;margin-inline-end:16px}.b-img:nth-of-type(2n){margin-inline-end:0}.b-img img,.b-img .ph{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block;background:#f3eadb}.b-img .ph{display:flex;align-items:center;justify-content:center;color:#8a6a3a;font-size:14px;border:2px dashed #d9c7a6}.b-img figcaption{font-size:14px;color:#6e6e73;margin-top:6px;line-height:1.6}@media(max-width:600px){.b-img{width:100%;margin-inline-end:0}}
 </style>
 </head>
 <body style="--c1:#a07a50;--c2:#6b4a28">
@@ -228,7 +229,7 @@ document.getElementById('title').textContent=ch.title||'';document.getElementByI
 const AX=D.axes||[];const total=AX.reduce((s,a)=>s+(a.entries||[]).length,0);
 document.getElementById('meta').innerHTML=`<span>${AR(AX.length)} محاور</span><span>${AR(total)} مدخلاً</span>`+(AX.filter(a=>!(a.entries||[]).length).length?`<span>${AR(AX.filter(a=>!(a.entries||[]).length).length)} بانتظار التوثيق</span>`:'');
 document.getElementById('axes').innerHTML=AX.map((a,i)=>{const n=(a.entries||[]).length;return `<a class="ax${n?'':' empty'}" href="#ax${i+1}"><i>${AR(i+1)}</i><span><b>${esc(a.title)}</b><small>${n?AR(n)+' مدخل':'لم يُوثَّق بعد'}</small></span></a>`}).join('');
-const RB=a=>(a||[]).map(b=>b.t==='h'?`<h3>${esc(b.x)}</h3>`:b.t==='tbl'?`<div class="scroll"><table>${(b.r||[]).map((r,i)=>`<tr>${r.map(c=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</table></div>`:`<p class="b-${b.t}">${esc(b.x)}</p>`).join('');
+const RB=a=>(a||[]).map(b=>b.t==='img'?`<figure class="b-img">${b.src?`<img src="${esc(b.src)}" alt="${esc(b.x)}" loading="lazy">`:`<div class="ph">صورة لم تُضف بعد</div>`}<figcaption>${esc(b.x)}</figcaption></figure>`:b.t==='h'?`<h3>${esc(b.x)}</h3>`:b.t==='tbl'?`<div class="scroll"><table>${(b.r||[]).map((r,i)=>`<tr>${r.map(c=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</table></div>`:`<p class="b-${b.t}">${esc(b.x)}</p>`).join('');
 const empty=(D.ui.empty||{}).value||'';
 document.getElementById('list').innerHTML=AX.map((a,i)=>`<section class="sec${i%2?' alt':''}" id="ax${i+1}"><div class="wrap"><div class="rv"><div class="eyebrow">المحور ${AR(i+1)}</div><div class="axh"><h2 class="big">${esc(a.title)}</h2></div></div>
 <div class="cards">${(a.entries||[]).length?a.entries.map((e,j)=>`<button type="button" class="ec rv" data-i="${i}" data-j="${j}" style="${'region' in e?'--c:'+RC[e.region||'']:''}">${'region' in e?`<em class="rg">${esc(e.region?RN[e.region]:'منطقة غير محددة')}</em>`:''}<b>${esc(e.name)}</b><span>${esc(e.sub)}</span><small>${esc(e.ref)}</small></button>`).join(''):`<div class="ec none"><span>${esc(empty)}</span></div>`}</div>

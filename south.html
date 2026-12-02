@@ -163,6 +163,7 @@ footer{background:var(--alt);color:var(--muted);font-size:13px;padding:24px 0 40
 @media(max-width:600px){.compass{width:calc(100% - 70px)!important}.dir{white-space:normal!important;max-width:100px;min-width:0!important;padding:6px 10px!important}.dir b{font-size:13px}}
 details.x,details.x summary,.sheet .body{overflow-wrap:anywhere}
 .dd .g,.hero .num,.ax i{font-family:"SF Pro Display",system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important}
+.b-img{display:inline-block;vertical-align:top;width:calc(50% - 10px);margin:0 0 18px;margin-inline-end:16px}.b-img:nth-of-type(2n){margin-inline-end:0}.b-img img,.b-img .ph{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block;background:#f3eadb}.b-img .ph{display:flex;align-items:center;justify-content:center;color:#8a6a3a;font-size:14px;border:2px dashed #d9c7a6}.b-img figcaption{font-size:14px;color:#6e6e73;margin-top:6px;line-height:1.6}@media(max-width:600px){.b-img{width:100%;margin-inline-end:0}}
 </style>
 </head>
 <body data-region="south" style="--rc:#D35400">
@@ -246,7 +247,7 @@ details.x,details.x summary,.sheet .body{overflow-wrap:anywhere}
 let E,C;try{[E,C]=await Promise.all([NA.load('south.json'),NA.load('content.json')])}catch(e){document.body.insertAdjacentHTML('afterbegin','<p style="text-align:center;padding:8px">تعذر تحميل المحتوى</p>');return}
 NA.apply(C.texts);document.querySelectorAll('[data-u]').forEach(el=>{const t=E.ui&&E.ui[el.dataset.u];if(t)el.textContent=t.value});
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const RB=a=>(a||[]).map(b=>b.t==='h'?`<h3>${esc(b.x)}</h3>`:b.t==='tbl'?`<div class="scroll"><table>${b.r.map((r,i)=>`<tr>${r.map(c=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</table></div>`:`<p class="b-${b.t}">${esc(b.x)}</p>`).join('');
+const RB=a=>(a||[]).map(b=>b.t==='img'?`<figure class="b-img">${b.src?`<img src="${esc(b.src)}" alt="${esc(b.x)}" loading="lazy">`:`<div class="ph">صورة لم تُضف بعد</div>`}<figcaption>${esc(b.x)}</figcaption></figure>`:b.t==='h'?`<h3>${esc(b.x)}</h3>`:b.t==='tbl'?`<div class="scroll"><table>${b.r.map((r,i)=>`<tr>${r.map(c=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</table></div>`:`<p class="b-${b.t}">${esc(b.x)}</p>`).join('');
 const part=s=>E.parts.find(p=>p.label.includes(s))||{a:[]};
 const split=x=>{const m=x.match(/^([^:：]{2,40})[:：.]\s*(.+)$/s);return m?[m[1].trim(),m[2].trim()]:[null,x]};
 

@@ -5,15 +5,17 @@
   const REPO = 'ammar2525/naim-apple-sample', BRANCH = 'main';
   const PASS_HASH = 'd931a74fe3bb28deee7f370e404c97740113e325b75c41335fe7798fbbbb67cc';
   const FILES = [['content.json', 'نصوص الموقع والأقسام'], ['east.json', 'نعيم شرق'], ['center.json', 'نعيم وسط'], ['south.json', 'نعيم جنوب'], ['west.json', 'نعيم غرب'], ['burhama.json', 'البرهامة'], ['ch1.json', 'الباب 1'], ['ch2.json', 'الباب 2'], ['ch3.json', 'الباب 3'], ['ch4.json', 'الباب 4'], ['ch5.json', 'الباب 5'], ['ch6.json', 'الباب 6 · العوائل']];
-  const LBL = { texts: 'النصوص الثابتة', chapters: 'الأبواب الخمسة', regions: 'المناطق الخمس', title: 'العنوان', desc: 'الوصف', name: 'الاسم', tag: 'العبارة القصيرة', page: 'رابط الصفحة', id: 'الرمز', label: 'عنوان القسم', value: 'النص',
-    hero: 'التعريف في رأس الصفحة', ui: 'نصوص الصفحة', reads: 'قراءات المقدمة والرسالة والرؤية', center: 'المقدمة', mission: 'الرسالة', vision: 'الرؤية', qalafa: 'القلافة', lecture: 'محاضرة حبّات سبحة واحدة', zeraa: 'الزراعة', history: 'تاريخ النعيم', geo: 'جغرافية النعيم', box: 'الصندوق التعريفي', region: 'المنطقة', axes: 'المحاور', entries: 'المداخل', sub: 'النبذة', feature: 'المعلم الأبرز', list: 'النقاط', kick: 'العبارة فوق عنوان القراءة', sheetTitle: 'عنوان القراءة الكاملة', sheet: 'نص القراءة الكاملة', parts: 'الملفات والأقسام', items: 'في أبواب الملف', extras: 'إشارات أخرى', taf: 'وقفة مأتم شهداء الطف', a: 'المحتوى', x: 'النص', t: 'النوع', r: 'صفوف الجدول', path: 'الموضع في الملف', ch: 'الباب', item: 'المحور', ref: 'المرجع' };
-  const TYPES = [['p', 'فقرة'], ['h', 'عنوان فرعي'], ['src', 'مصادر'], ['note', 'ملاحظة'], ['conf', 'تعارض بين المصادر'], ['tbl', 'جدول']];
+  const LBL = { album: 'ألبوم الصور', texts: 'النصوص الثابتة', chapters: 'الأبواب الخمسة', regions: 'المناطق الخمس', title: 'العنوان', desc: 'الوصف', name: 'الاسم', tag: 'العبارة القصيرة', page: 'رابط الصفحة', id: 'الرمز', label: 'عنوان القسم', value: 'النص',
+    hero: 'التعريف في رأس الصفحة', ui: 'نصوص الصفحة', reads: 'قراءات المقدمة والرسالة والرؤية', center: 'المقدمة', mission: 'الرسالة', vision: 'الرؤية', qalafa: 'القلافة', lecture: 'محاضرة حبّات سبحة واحدة', ships: 'السفن', tools: 'معدات القلافة', zeraa_img: 'صور الزراعة', zeraa: 'الزراعة', history: 'تاريخ النعيم', geo: 'جغرافية النعيم', box: 'الصندوق التعريفي', region: 'المنطقة', axes: 'المحاور', entries: 'المداخل', sub: 'النبذة', feature: 'المعلم الأبرز', list: 'النقاط', kick: 'العبارة فوق عنوان القراءة', sheetTitle: 'عنوان القراءة الكاملة', sheet: 'نص القراءة الكاملة', parts: 'الملفات والأقسام', items: 'في أبواب الملف', extras: 'إشارات أخرى', taf: 'وقفة مأتم شهداء الطف', a: 'المحتوى', x: 'النص', t: 'النوع', r: 'صفوف الجدول', path: 'الموضع في الملف', ch: 'الباب', item: 'المحور', ref: 'المرجع' };
+  const TYPES = [['p', 'فقرة'], ['h', 'عنوان فرعي'], ['src', 'مصادر'], ['note', 'ملاحظة'], ['conf', 'تعارض بين المصادر'], ['tbl', 'جدول'], ['img', 'صورة مع تعليق']];
   const ss = { get: k => { try { return sessionStorage.getItem(k) } catch (_) { return null } }, set: (k, v) => { try { sessionStorage.setItem(k, v) } catch (_) {} }, del: k => { try { sessionStorage.removeItem(k) } catch (_) {} } };
   const ls = { get: k => { try { return localStorage.getItem(k) } catch (_) { return null } }, set: (k, v) => { try { localStorage.setItem(k, v) } catch (_) {} }, del: k => { try { localStorage.removeItem(k) } catch (_) {} } };
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const cache = {};
 
+  let pageFile = null;
   async function load(file) {
+    if (file !== 'content.json' && !pageFile) pageFile = file;
     const draft = ss.get('draft:' + file);
     if (draft) { try { return cache[file] = JSON.parse(draft) } catch (_) {} }
     if (cache[file]) return cache[file];
@@ -62,6 +64,30 @@
   .na-msg{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:101;background:#1d1d1f;color:#fff;padding:10px 18px;border-radius:999px;font-family:Qomra,Tahoma,sans-serif;font-size:15px;max-width:92vw;text-align:center}
   .na-help{font-size:14px;color:#3a3a3c;text-align:start;line-height:1.8;background:#f5f5f7;border-radius:12px;padding:12px 14px;margin:0 0 12px}
   .na-help ol{margin:0;padding-inline-start:20px}
+
+  .na-v2{grid-template-rows:auto minmax(0,1fr)}
+  .na-main{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:0}
+  .na-side{border-inline-end:1px solid #d2d2d7;background:#fff;overflow-y:auto;padding:12px}
+  .na-q{width:100%;min-height:40px;border-radius:10px;border:1px solid #d2d2d7;padding:0 12px;font:inherit;margin-bottom:8px}
+  .na-nav details{margin-bottom:6px}.na-nav summary{cursor:pointer;font-weight:900;font-size:14px;padding:8px 6px;color:#1d1d1f}
+  .na-nav a{display:block;padding:8px 12px;border-radius:10px;text-decoration:none;color:#3a3a3c;font-size:14px;line-height:1.4}
+  .na-nav a:hover{background:#f5f5f7}.na-nav a[aria-current=true]{background:#1d1d1f;color:#fff}
+  .na-nav a,.na-nav summary,.na-crumb{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+  .na-crumb{font-size:13px;color:#B8862B;font-weight:700;margin:4px 0 10px}
+  .na-card{background:#fff;border:1px solid #e5e5ea;border-radius:18px;padding:18px 20px;margin:0 0 14px}
+  .na-card h3{margin:0 0 4px;font-size:19px;font-weight:900}.na-card h4{margin:16px 0 6px;font-size:15px}.na-sub{margin:0 0 12px;color:#6e6e73;font-size:14px}
+  .na-fd{display:block;margin:10px 0}.na-fd>span{display:block;font-size:13px;font-weight:700;color:#6e6e73;margin-bottom:4px}
+  .na-in2{width:100%;min-height:42px;border-radius:10px;border:1px solid #d2d2d7;padding:0 12px;font:inherit;font-size:16px;background:#fbfbfd}
+  .na-ta{overflow:hidden}.na-h{font-weight:900;font-size:18px}
+  .na-doc{margin-top:8px}.na-blk{position:relative;border-inline-start:4px solid var(--tc);padding:6px 10px 6px 6px;margin:2px 0;border-radius:6px;background:#fff}
+  .na-bt{display:flex;gap:4px;justify-content:flex-end;margin-bottom:4px;opacity:.55}.na-blk:hover .na-bt,.na-blk:focus-within .na-bt{opacity:1}
+  .na-bt select,.na-bt button{min-height:28px;border-radius:7px;border:1px solid #d2d2d7;background:#fff;font:inherit;font-size:12px;cursor:pointer;padding:0 8px}.na-bt .del{color:#c0392b}
+  .na-ins{display:flex;gap:6px;justify-content:center;opacity:0;transition:opacity .2s;height:26px;align-items:center}.na-doc:hover .na-ins,.na-ins:focus-within{opacity:.9}
+  .na-ins button{border:1px dashed #B8862B;background:#fff;color:#B8862B;border-radius:999px;font:inherit;font-size:12px;padding:2px 10px;cursor:pointer}
+  .na-addimg{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 18px;margin:8px 0;border-radius:999px;border:0;background:#3F8F3A;color:#fff;font:inherit;font-weight:700;cursor:pointer}.na-addimg:hover{background:#2f7a2b}
+  .na-ins{opacity:.6!important}
+  .na-more>summary{cursor:pointer;color:#B8862B;font-weight:700;margin-top:8px}
+  @media(max-width:800px){.na-main{grid-template-columns:minmax(0,1fr)}.na-side{max-height:38vh;border-inline-end:0;border-bottom:1px solid #d2d2d7}}
   `;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   const toast = (m, ms = 4000) => { const d = document.createElement('div'); d.className = 'na-msg'; d.textContent = m; document.body.appendChild(d); setTimeout(() => d.remove(), ms); };
@@ -115,12 +141,38 @@
   function edBlock(b, onSet) {
     const w = document.createElement('div');
     const sel = document.createElement('select'); sel.className = 'na-sel'; sel.innerHTML = TYPES.map(([v, l]) => `<option value="${v}"${b.t === v ? ' selected' : ''}>${l}</option>`).join('');
-    sel.onchange = () => { b.t = sel.value; if (b.t === 'tbl' && !b.r) { b.r = [['', ''], ['', '']]; delete b.x; } if (b.t !== 'tbl' && !('x' in b)) { b.x = ''; delete b.r; } dirty(); rerender(); };
+    sel.onchange = () => { b.t = sel.value; if (b.t === 'img' && !('src' in b)) b.src = ''; if (b.t === 'tbl' && !b.r) { b.r = [['', ''], ['', '']]; delete b.x; } if (b.t !== 'tbl' && !('x' in b)) { b.x = ''; delete b.r; } dirty(); rerender(); };
     w.appendChild(sel);
+    if (b.t === 'img') { w.appendChild(edImg(b)); return w; }
     if (b.t === 'tbl') w.appendChild(edArray(b.r, 'r')); else w.appendChild(ta(b.x || '', v => b.x = v));
     return w;
   }
-  function blank(x) { if (Array.isArray(x)) return x.length ? [blank(x[0])] : []; if (x && typeof x === 'object') { const o = {}; Object.keys(x).forEach(k => o[k] = blank(x[k])); if ('t' in o) o.t = x.t === 'tbl' ? 'p' : x.t; if ('t' in o && !('x' in o)) { o.x = ''; delete o.r; } return o; } return typeof x === 'string' ? '' : x; }
+  function edImg(b) {
+    const w = document.createElement('div'); w.style.cssText = 'display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px;align-items:start';
+    const pv = document.createElement('div'); pv.style.cssText = 'width:140px;aspect-ratio:4/3;border-radius:10px;background:#f3eadb;border:2px dashed #d9c7a6;display:flex;align-items:center;justify-content:center;font-size:12px;color:#8a6a3a;overflow:hidden;text-align:center';
+    const show = u => { pv.innerHTML = u ? `<img src="${esc(u)}" style="width:100%;height:100%;object-fit:cover">` : 'لا توجد صورة'; };
+    show(b._pv || b.src);
+    const right = document.createElement('div');
+    const lab = document.createElement('div'); lab.className = 'na-lg'; lab.textContent = 'تعليق الصورة';
+    const up = document.createElement('label'); up.className = 'na-add'; up.style.cssText = 'display:inline-flex;align-items:center;margin:8px 0 0'; up.textContent = b.src ? 'تغيير الصورة' : 'رفع صورة';
+    const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.hidden = true; up.appendChild(inp);
+    const st = document.createElement('small'); st.style.cssText = 'display:block;color:#6e6e73;margin-top:6px'; st.textContent = b.src ? 'الملف: ' + b.src : '';
+    inp.onchange = () => { const f = inp.files[0]; if (!f) return; if (f.size > 8e6) { toast('الصورة أكبر من 8 ميغابايت'); return; }
+      const go = () => { st.textContent = 'جارٍ رفع الصورة…'; const rd = new FileReader(); rd.onload = async () => {
+        const data = String(rd.result); b._pv = data; show(data);
+        const ext = (f.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+        const path = 'img/up/' + Date.now() + '.' + ext;
+        try { const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, { method: 'PUT', headers: { Authorization: 'Bearer ' + ls.get('na-token'), Accept: 'application/vnd.github+json' }, body: JSON.stringify({ message: 'صورة من لوحة الأدمن', content: data.split(',')[1], branch: BRANCH }) });
+          if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.message || r.status); }
+          b.src = path; st.textContent = 'رُفعت: ' + path + ' — اضغط «حفظ ونشر» لحفظ مكانها وتعليقها'; up.firstChild.textContent = 'تغيير الصورة'; dirty();
+        } catch (e) { st.textContent = 'تعذر رفع الصورة: ' + e.message; }
+      }; rd.readAsDataURL(f); };
+      ls.get('na-token') ? go() : askToken(go); };
+    right.append(lab, ta(b.x || '', v => b.x = v), up, st);
+    if (b.src) { const rm = document.createElement('button'); rm.type = 'button'; rm.className = 'na-s del'; rm.style.cssText = 'margin-inline-start:8px;padding:0 10px'; rm.textContent = 'إزالة الصورة'; rm.onclick = () => { b.src = ''; delete b._pv; dirty(); rerender(); }; right.appendChild(rm); }
+    w.append(pv, right); return w;
+  }
+  function blank(x) { if (Array.isArray(x)) return x.length ? [blank(x[0])] : []; if (x && typeof x === 'object') { const o = {}; Object.keys(x).forEach(k => o[k] = blank(x[k])); if ('t' in o) o.t = x.t === 'tbl' ? 'p' : x.t; if ('t' in o && !('x' in o)) { o.x = ''; delete o.r; } if (o.t === 'img') o.src = ''; return o; } return typeof x === 'string' ? '' : x; }
   function edArray(arr, key) {
     const w = document.createElement('div'); w.className = 'na-f';
     const d = document.createElement('details'); d.open = arr.length < 8;
@@ -143,8 +195,25 @@
 
   /* ---------- panel ---------- */
   let panel, cur = FILES[0][0], data = {}, changed = new Set();
-  const dirty = () => { changed.add(cur); const s = panel && panel.querySelector('[data-state]'); if (s) s.textContent = 'تعديلات غير منشورة'; };
+  let curFile = 'content.json';
+  const dirty = () => { changed.add(curFile); const s = panel && panel.querySelector('[data-state]'); if (s) s.textContent = 'تعديلات غير منشورة'; };
   const RCOL = { '': '#8E8E93', east: '#0E7C86', center: '#6D4C9F', south: '#D35400', west: '#1F5FAD', burhama: '#3F8F3A' };
+  function imgsView() {
+    const w = document.createElement('div'); const C = data['content.json'] || {};
+    w.innerHTML = '<div class="na-help">اضغط «＋ إضافة صور هنا» تحت أي مجموعة واختر صورة أو أكثر من جهازك، ثم اكتب تعليق كل صورة واضغط «حفظ ونشر». ولإضافة صور إلى قراءة ليس فيها صور: افتح القراءة من القائمة واضغط «＋ إضافة صور إلى هذا القسم».</div>';
+    Object.entries(C.reads || {}).forEach(([k, r]) => {
+      let head = null, box = null;
+      (r.a || []).forEach(b => {
+        if (b.t === 'h') { head = b.x; return; }
+        if (b.t !== 'img') return;
+        if (!box || box.dataset.h !== String(head)) { box = document.createElement('div'); box.className = 'na-f'; box.dataset.h = String(head); box.innerHTML = `<div class="na-lg">${esc(LBL[k] || k)} — ${esc(head || '')}</div>`; w.appendChild(box); }
+        const it = document.createElement('div'); it.className = 'na-item'; it.appendChild(edImg(b)); box.appendChild(it);
+        box.querySelectorAll(':scope > .na-addimg').forEach(x => x.remove()); box.appendChild(addImgBtn(r.a, r.a.indexOf(b) + 1, '＋ إضافة صور هنا'));
+      });
+    });
+    const al = (C.reads || {}).album; if (al && !(al.a || []).some(b => b.t === 'img')) { al.a = al.a || []; const box = document.createElement('div'); box.className = 'na-f'; box.innerHTML = '<div class="na-lg">ألبوم الصور — صور متنوعة</div><p style="color:#888;margin:6px 0">لا توجد صور بعد. الصور هنا تظهر في صفحة «ألبوم الصور» فقط.</p>'; box.appendChild(addImgBtn(al.a, null, '＋ إضافة صور هنا')); w.appendChild(box); }
+    const c0 = cur; return w;
+  }
   function peopleView() {
     const w = document.createElement('div');
     w.innerHTML = `<div class="na-help">اختر منطقة كل شخصية أو مدخل. يظهر بعدها في صفحة منطقته، وبلونها في صفحات الأبواب، ويُحسب في تصنيف المناطق بالصفحة الرئيسية. ثم اضغط «حفظ ونشر».</div>`;
@@ -158,7 +227,7 @@
           const r = document.createElement('div'); r.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 0;border-top:1px solid #eee';
           const paint = () => r.querySelectorAll('[data-r]').forEach(x => { const on = (e.region || '') === x.dataset.r; x.setAttribute('aria-pressed', on); x.style.background = on ? RCOL[x.dataset.r] : '#fff'; x.style.color = on ? '#fff' : RCOL[x.dataset.r]; x.style.borderColor = RCOL[x.dataset.r]; });
           r.innerHTML = `<b style="flex:1 1 220px;font-size:15px">${esc(e.name)}</b>` + RN.map(([k, l]) => `<button type="button" class="na-tab" data-r="${k}" style="min-height:34px;font-size:13px">${l}</button>`).join('');
-          r.addEventListener('click', ev => { const b = ev.target.closest('[data-r]'); if (!b) return; e.region = b.dataset.r; paint(); const c = cur; cur = f; dirty(); cur = c; });
+          r.addEventListener('click', ev => { const b = ev.target.closest('[data-r]'); if (!b) return; e.region = b.dataset.r; paint(); const c = curFile; curFile = f; dirty(); curFile = c; });
           paint(); box.appendChild(r);
         });
         w.appendChild(box);
@@ -166,20 +235,157 @@
     });
     return w;
   }
-  function rerender() { const ed = panel.querySelector('.na-ed'); const y = panel.querySelector('.na-body').scrollTop; ed.innerHTML = ''; ed.appendChild(cur === '__people' ? peopleView() : edNode(data[cur], FILES.find(f => f[0] === cur)[1], v => data[cur] = v)); panel.querySelector('.na-body').scrollTop = y; }
+  /* ---------- easier admin: sidebar + clear forms ---------- */
+  const RNAME = { east: 'نعيم شرق', center: 'نعيم وسط', south: 'نعيم جنوب', west: 'نعيم غرب', burhama: 'البرهامة' };
+  const TCOL = { h: '#1d1d1f', p: '#d2d2d7', note: '#CE9C35', src: '#8E8E93', conf: '#D35400', tbl: '#1F5FAD', img: '#3F8F3A' };
+  let navSel = null, NAV = [];
+  function grow(t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }
+  function field(label, get, set, opts = {}) {
+    const w = document.createElement('label'); w.className = 'na-fd';
+    w.innerHTML = `<span>${esc(label)}</span>`;
+    const t = document.createElement(opts.input ? 'input' : 'textarea'); t.className = opts.input ? 'na-in2' : 'na-ta'; t.value = get() || '';
+    t.oninput = () => { set(t.value); dirty(); if (!opts.input) grow(t); };
+    w.appendChild(t); if (!opts.input) requestAnimationFrame(() => grow(t)); return w;
+  }
+  function card(title, sub) { const c = document.createElement('section'); c.className = 'na-card'; if (title) c.innerHTML = `<h3>${esc(title)}</h3>${sub ? `<p class="na-sub">${esc(sub)}</p>` : ''}`; return c; }
+  function regionSel(e) { const w = document.createElement('label'); w.className = 'na-fd'; w.innerHTML = '<span>المنطقة</span>'; w.appendChild(regSel(e.region || '', v => e.region = v)); return w; }
+  function insertBar(arr, i) {
+    const bar = document.createElement('div'); bar.className = 'na-ins';
+    [['p', '+ فقرة'], ['h', '+ عنوان'], ['img', '+ صورة']].forEach(([t, l]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = l; b.onclick = () => { if (t === 'img') return addImages(arr, i); arr.splice(i, 0, { t, x: '' }); dirty(); show(navSel); }; bar.appendChild(b); });
+    return bar;
+  }
+  async function uploadFile(f) {
+    if (!ls.get('na-token')) await new Promise(r => askToken(r));
+    const data = await new Promise(r => { const rd = new FileReader(); rd.onload = () => r(String(rd.result)); rd.readAsDataURL(f); });
+    const ext = (f.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+    const path = 'img/up/' + Date.now() + '.' + ext;
+    const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, { method: 'PUT', headers: { Authorization: 'Bearer ' + ls.get('na-token'), Accept: 'application/vnd.github+json' }, body: JSON.stringify({ message: 'صورة من لوحة الأدمن', content: data.split(',')[1], branch: BRANCH }) });
+    if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.message || r.status); }
+    return { path, data };
+  }
+  function addImages(arr, at) {
+    const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.multiple = true;
+    inp.onchange = async () => {
+      const fs = [...inp.files]; if (!fs.length) return; const st = panel && panel.querySelector('[data-state]');
+      let pos = at == null ? arr.length : at, n = 0;
+      for (const f of fs) {
+        if (f.size > 8e6) { toast('تخطّيت صورة أكبر من 8 ميغابايت: ' + f.name); continue; }
+        if (st) st.textContent = `جارٍ رفع الصور… (${n + 1} من ${fs.length})`;
+        try { const { path, data } = await uploadFile(f); arr.splice(pos++, 0, { t: 'img', x: '', src: path, _pv: data }); n++; }
+        catch (e) { toast('تعذر رفع ' + f.name + ': ' + e.message, 6000); }
+      }
+      if (n) { dirty(); show(navSel); setTimeout(() => { const ims = [...panel.querySelectorAll('.na-ed img')].filter(im => im.src.startsWith('data:')); const t = ims[ims.length - 1]; if (t) t.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 80); toast(`أُضيفت ${n} صورة — اكتب تعليقاتها ثم اضغط «حفظ ونشر»`, 5000); }
+    };
+    inp.click();
+  }
+  function addImgBtn(arr, at, label) { const b = document.createElement('button'); b.type = 'button'; b.className = 'na-addimg'; b.textContent = label || '＋ إضافة صور'; b.onclick = () => addImages(arr, at); return b; }
+  function docEd(arr) {
+    const w = document.createElement('div'); w.className = 'na-doc';
+    w.appendChild(addImgBtn(arr, null, '＋ إضافة صور إلى هذا القسم'));
+    w.appendChild(insertBar(arr, 0));
+    arr.forEach((b, i) => {
+      const row = document.createElement('div'); row.className = 'na-blk'; row.style.setProperty('--tc', TCOL[b.t] || '#d2d2d7');
+      const tools = document.createElement('div'); tools.className = 'na-bt';
+      const sel = document.createElement('select'); sel.innerHTML = TYPES.map(([v, l]) => `<option value="${v}"${b.t === v ? ' selected' : ''}>${l}</option>`).join('');
+      sel.onchange = () => { b.t = sel.value; if (b.t === 'img' && !('src' in b)) b.src = ''; if (b.t === 'tbl' && !b.r) { b.r = [['', ''], ['', '']]; delete b.x; } if (b.t !== 'tbl' && !('x' in b)) { b.x = ''; delete b.r; } dirty(); show(navSel); };
+      const mk = (txt, title, fn, cls) => { const x = document.createElement('button'); x.type = 'button'; x.textContent = txt; x.title = title; if (cls) x.className = cls; x.onclick = fn; return x; };
+      tools.append(sel,
+        mk('↑', 'لأعلى', () => { if (i > 0) { [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]]; dirty(); show(navSel); } }),
+        mk('↓', 'لأسفل', () => { if (i < arr.length - 1) { [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]]; dirty(); show(navSel); } }),
+        mk('حذف', 'حذف', () => { if (confirm('حذف هذا الجزء؟')) { arr.splice(i, 1); dirty(); show(navSel); } }, 'del'));
+      row.appendChild(tools);
+      if (b.t === 'img') row.appendChild(edImg(b));
+      else if (b.t === 'tbl') row.appendChild(edArray(b.r, 'r'));
+      else { const t = document.createElement('textarea'); t.className = 'na-ta' + (b.t === 'h' ? ' na-h' : ''); t.value = b.x || ''; t.oninput = () => { b.x = t.value; dirty(); grow(t); }; row.appendChild(t); requestAnimationFrame(() => grow(t)); }
+      w.appendChild(row); w.appendChild(insertBar(arr, i + 1));
+    });
+    return w;
+  }
+  function textsForm(keys) {
+    const C = data['content.json']; const w = document.createElement('div');
+    keys.forEach(k => { const t = C.texts[k]; if (!t) return; const lab = t.label.includes(':') ? t.label.split(':').slice(1).join(':').trim() : t.label; w.appendChild(field(lab, () => t.value, v => t.value = v)); });
+    return w;
+  }
+  function uiForm(ui) { const w = document.createElement('div'); Object.values(ui || {}).forEach(t => w.appendChild(field(t.label, () => t.value, v => t.value = v))); return w; }
+  function entryCard(e, extra) {
+    const c = card(e.name || e.item || e.title || '');
+    if ('name' in e) c.appendChild(field('العنوان', () => e.name, v => { e.name = v; c.querySelector('h3').textContent = v; }, { input: true }));
+    if ('sub' in e) c.appendChild(field('النبذة القصيرة', () => e.sub, v => e.sub = v));
+    if ('ref' in e) c.appendChild(field('المرجع', () => e.ref, v => e.ref = v, { input: true }));
+    if ('region' in e) c.appendChild(regionSel(e));
+    if (extra) extra(c);
+    const d = document.createElement('details'); d.className = 'na-more'; d.innerHTML = '<summary>النص الكامل</summary>'; d.appendChild(docEd(e.a || (e.a = []))); c.appendChild(d);
+    return c;
+  }
+  function buildNav() {
+    const C = data['content.json'] || {}; NAV = [];
+    const add = (group, label, file, render) => NAV.push({ id: group + '|' + label, group, label, file, render });
+    // home texts grouped by label prefix (region east_* go to East page)
+    const groups = {};
+    Object.entries(C.texts || {}).forEach(([k, t]) => { const g = k.startsWith('east_') ? null : (t.label.split(':')[0] || 'نصوص').trim(); if (g) (groups[g] = groups[g] || []).push(k); });
+    Object.entries(groups).forEach(([g, keys]) => add('الصفحة الرئيسية', g, 'content.json', () => { const c = card(g); c.appendChild(textsForm(keys)); return c; }));
+    add('الصفحة الرئيسية', 'قائمة الأبواب', 'content.json', () => { const w = document.createElement('div'); (C.chapters || []).forEach((ch, i) => { const c = card(`الباب ${i + 1}`); c.appendChild(field('العنوان', () => ch.title, v => ch.title = v, { input: true })); c.appendChild(field('الوصف', () => ch.desc, v => ch.desc = v)); w.appendChild(c); }); return w; });
+    add('الصفحة الرئيسية', 'دوائر المناطق', 'content.json', () => { const w = document.createElement('div'); (C.regions || []).forEach(r => { const c = card(r.name); c.appendChild(field('الاسم', () => r.name, v => r.name = v, { input: true })); c.appendChild(field('العبارة', () => r.tag, v => r.tag = v, { input: true })); w.appendChild(c); }); return w; });
+    Object.entries(C.reads || {}).forEach(([k, r]) => add('القراءات (اقرأ المزيد)', LBL[k] || r.title || k, 'content.json', () => { const c = card(LBL[k] || k, 'اكتب في المربعات مباشرة. استعمل «+ فقرة / + عنوان / + صورة» للإضافة بين الأجزاء.'); c.appendChild(field('العبارة فوق العنوان', () => r.title, v => r.title = v, { input: true })); c.appendChild(docEd(r.a || (r.a = []))); return c; }));
+    // regions
+    ['east', 'center', 'south', 'west', 'burhama'].forEach(id => {
+      const f = id + '.json', D = data[f]; if (!D) return; const G = 'صفحة ' + RNAME[id];
+      if (id === 'east') add(G, 'نصوص الصفحة', 'content.json', () => { const c = card('نصوص صفحة نعيم شرق'); c.appendChild(textsForm(Object.keys(C.texts).filter(k => k.startsWith('east_')))); return c; });
+      else add(G, 'نصوص الصفحة', f, () => { const c = card('نصوص الصفحة'); c.appendChild(uiForm(D.ui)); return c; });
+      add(G, 'التعريف', f, () => { const c = card('التعريف في رأس الصفحة'); c.appendChild(field('العبارة', () => D.tag, v => D.tag = v, { input: true })); c.appendChild(field('النبذة', () => D.hero, v => D.hero = v)); return c; });
+      (D.parts || []).forEach(p => add(G, p.label, f, () => { const c = card(p.label); c.appendChild(field('عنوان القسم', () => p.label, v => p.label = v, { input: true })); c.appendChild(docEd(p.a)); return c; }));
+      if (D.items) add(G, 'في أبواب الملف', f, () => { const w = document.createElement('div'); D.items.forEach(it => w.appendChild(entryCard(it, c => { c.appendChild(field('الباب', () => it.ch, v => it.ch = v, { input: true })); c.appendChild(field('المحور', () => it.item, v => it.item = v, { input: true })); }))); return w; });
+      if (D.feature) add(G, 'المعلم الأبرز', f, () => { const c = card('المعلم الأبرز'); c.appendChild(field('العبارة فوق عنوان القراءة', () => D.feature.kick, v => D.feature.kick = v, { input: true })); c.appendChild(field('عنوان القراءة الكاملة', () => D.feature.sheetTitle, v => D.feature.sheetTitle = v, { input: true })); const h1 = document.createElement('h4'); h1.textContent = 'النقاط'; c.append(h1, docEd(D.feature.list)); const h2 = document.createElement('h4'); h2.textContent = 'نص القراءة الكاملة'; c.append(h2, docEd(D.feature.sheet)); return c; });
+      if (D.taf) add(G, 'وقفة مأتم شهداء الطف', f, () => { const c = card('وقفة مأتم شهداء الطف'); c.appendChild(docEd(D.taf)); return c; });
+      if (D.extras) add(G, 'إشارات أخرى', f, () => { const c = card('إشارات أخرى'); c.appendChild(edArray(D.extras, 'extras')); return c; });
+    });
+    // chapters in site order
+    (C.chapters || []).forEach((ch, i) => {
+      const f = (ch.page || '').replace('.html', '.json'), D = data[f]; if (!D) return; const G = `الباب ${i + 1}: ${ch.title}`;
+      add(G, 'نصوص الصفحة', f, () => { const c = card('نصوص الصفحة'); c.appendChild(uiForm(D.ui)); return c; });
+      if (D.box) add(G, 'الصندوق التعريفي', f, () => { const c = card('الصندوق التعريفي'); c.appendChild(field('العنوان', () => D.box.title, v => D.box.title = v, { input: true })); c.appendChild(docEd(D.box.a)); return c; });
+      (D.axes || []).forEach((ax, j) => add(G, `${j + 1}. ${ax.title}`, f, () => {
+        const w = document.createElement('div'); const head = card(ax.title, `${(ax.entries || []).length} مدخل`); head.appendChild(field('عنوان المحور', () => ax.title, v => ax.title = v, { input: true })); w.appendChild(head);
+        (ax.entries || []).forEach((e, k) => { const c = entryCard(e); const del = document.createElement('button'); del.type = 'button'; del.className = 'na-s del'; del.style.padding = '0 12px'; del.textContent = 'حذف المدخل'; del.onclick = () => { if (confirm('حذف هذا المدخل؟')) { ax.entries.splice(k, 1); dirty(); show(navSel); } }; c.appendChild(del); w.appendChild(c); });
+        const addb = document.createElement('button'); addb.type = 'button'; addb.className = 'na-add'; addb.textContent = '+ إضافة مدخل جديد';
+        addb.onclick = () => { const n = { name: 'مدخل جديد', sub: '', ref: '', a: [{ t: 'p', x: '' }] }; if ((ax.entries || []).some(e => 'region' in e)) n.region = ''; (ax.entries = ax.entries || []).push(n); dirty(); show(navSel); };
+        w.appendChild(addb); return w; }));
+    });
+    add('أدوات', 'الصور', 'content.json', () => imgsView());
+    add('أدوات', 'توزيع على المناطق', null, () => peopleView());
+  }
+  function show(id) {
+    navSel = id; const it = NAV.find(n => n.id === id) || NAV[0]; if (!it) return; navSel = it.id;
+    if (it.file) curFile = it.file;
+    panel.querySelectorAll('.na-nav a').forEach(a => a.setAttribute('aria-current', a.dataset.id === it.id));
+    const ed = panel.querySelector('.na-ed'); const body = panel.querySelector('.na-body'); const keep = ed.dataset.id === it.id ? body.scrollTop : 0;
+    ed.innerHTML = ''; ed.dataset.id = it.id;
+    const crumb = document.createElement('div'); crumb.className = 'na-crumb'; crumb.textContent = it.group + ' ‹ ' + it.label; ed.appendChild(crumb);
+    ed.appendChild(it.render()); body.scrollTop = keep;
+  }
+  function rerender() { show(navSel); }
+  function navHTML(q) {
+    const g = {}; NAV.forEach(n => { if (q && !(n.label + ' ' + n.group).includes(q)) return; (g[n.group] = g[n.group] || []).push(n); });
+    return Object.entries(g).map(([k, list]) => `<details${q || k === 'الصفحة الرئيسية' || k === 'أدوات' ? ' open' : ''}><summary>${esc(k)}</summary>${list.map(n => `<a href="#" data-id="${esc(n.id)}">${esc(n.label)}</a>`).join('')}</details>`).join('') || '<p style="padding:10px;color:#6e6e73">لا نتائج</p>';
+  }
   async function openPanel() {
     if (panel) return;
     for (const [f] of FILES) { try { data[f] = JSON.parse(JSON.stringify(await load(f))); } catch (e) { data[f] = null; } }
-    panel = document.createElement('div'); panel.className = 'na-panel';
-    panel.innerHTML = `<div><div class="na-top"><b>لوحة الأدمن</b><small data-state style="color:#6e6e73"></small><button class="na-btn ghost" data-prev>معاينة في الصفحة</button><button class="na-btn" data-pub>حفظ ونشر</button><button class="na-btn ghost" data-key>مفتاح GitHub</button><button class="na-btn dark" data-close>إغلاق</button></div><div class="na-tabs"><button class="na-tab" data-f="__people" aria-pressed="${cur === '__people'}" style="border-color:#CE9C35">توزيع على المناطق</button>${FILES.map(([f, l]) => `<button class="na-tab" data-f="${f}" aria-pressed="${f === cur}">${l}</button>`).join('')}</div></div><div class="na-body"><div class="na-ed"></div></div>`;
+    panel = document.createElement('div'); panel.className = 'na-panel na-v2';
+    panel.innerHTML = `<div class="na-top"><b>لوحة الأدمن</b><small data-state style="color:#6e6e73"></small><button class="na-btn ghost" data-prev>معاينة في الصفحة</button><button class="na-btn" data-pub>حفظ ونشر</button><button class="na-btn ghost" data-key>مفتاح GitHub</button><button class="na-btn dark" data-close>إغلاق</button></div>
+    <div class="na-main"><aside class="na-side"><input class="na-q" type="search" placeholder="ابحث عن قسم…" aria-label="بحث"><nav class="na-nav"></nav></aside><div class="na-body"><div class="na-ed"></div></div></div>`;
     document.body.appendChild(panel); document.body.style.overflow = 'hidden';
-    panel.querySelectorAll('.na-tab').forEach(b => b.onclick = () => { cur = b.dataset.f; panel.querySelectorAll('.na-tab').forEach(x => x.setAttribute('aria-pressed', x === b)); rerender(); });
+    buildNav();
+    const nav = panel.querySelector('.na-nav'); const paint = q => { nav.innerHTML = navHTML(q); };
+    paint('');
+    nav.addEventListener('click', e => { const a = e.target.closest('a[data-id]'); if (!a) return; e.preventDefault(); show(a.dataset.id); if (innerWidth < 800) panel.querySelector('.na-side').classList.remove('open'); });
+    panel.querySelector('.na-q').oninput = e => paint(e.target.value.trim());
     panel.querySelector('[data-close]').onclick = () => { panel.remove(); panel = null; document.body.style.overflow = ''; };
-    panel.querySelector('[data-prev]').onclick = () => { FILES.forEach(([f]) => { if (data[f]) ss.set('draft:' + f, JSON.stringify(data[f])); }); location.reload(); };
+    panel.querySelector('[data-prev]').onclick = () => { FILES.forEach(([f]) => { if (data[f]) ss.set('draft:' + f, JSON.stringify(data[f], (k, v) => k === '_pv' ? undefined : v)); }); location.reload(); };
     panel.querySelector('[data-key]').onclick = askToken;
     panel.querySelector('[data-pub]').onclick = publish;
-    if (FILES.some(([f]) => ss.get('draft:' + f))) { FILES.forEach(([f]) => { if (ss.get('draft:' + f)) changed.add(f); }); dirty(); }
-    rerender();
+    if (FILES.some(([f]) => ss.get('draft:' + f))) { FILES.forEach(([f]) => { if (ss.get('draft:' + f)) changed.add(f); }); const s = panel.querySelector('[data-state]'); s.textContent = 'تعديلات غير منشورة'; }
+    show(NAV[0] && NAV[0].id);
   }
 
   function askToken(then) {
@@ -195,8 +401,8 @@
   const b64 = s => { const bytes = new TextEncoder().encode(s); let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b)); return btoa(bin); };
   async function publish() {
     const tok = ls.get('na-token'); if (!tok) return askToken(publish);
-    const files = [...changed].filter(f => data[f]); if (!files.length) return toast('لا توجد تعديلات للنشر');
-    const st = panel.querySelector('[data-state]'); st.textContent = 'جارٍ النشر…';
+    const files = [...changed].filter(f => data[f] || cache[f]); if (!files.length) return toast('لا توجد تعديلات للنشر');
+    const st = (panel && panel.querySelector('[data-state]')) || { set textContent(v) {} }; st.textContent = 'جارٍ النشر…';
     try {
       for (const f of files) {
         const api = `https://api.github.com/repos/${REPO}/contents/${f}`;
@@ -204,14 +410,57 @@
         const g = await fetch(api + '?ref=' + BRANCH, { headers: h });
         if (g.status === 401) throw new Error('المفتاح غير صالح أو انتهت صلاحيته');
         const sha = g.ok ? (await g.json()).sha : undefined;
-        const p = await fetch(api, { method: 'PUT', headers: h, body: JSON.stringify({ message: 'تعديل من لوحة الأدمن: ' + f, content: b64(JSON.stringify(data[f], null, 1)), sha, branch: BRANCH }) });
+        const p = await fetch(api, { method: 'PUT', headers: h, body: JSON.stringify({ message: 'تعديل من لوحة الأدمن: ' + f, content: b64(JSON.stringify(data[f] || cache[f], (k, v) => k === '_pv' ? undefined : v, 1)), sha, branch: BRANCH }) });
         if (!p.ok) { const j = await p.json().catch(() => ({})); throw new Error((j.message || p.status) + ''); }
-        ss.del('draft:' + f); cache[f] = data[f];
+        ss.del('draft:' + f); if (data[f]) cache[f] = data[f];
       }
       changed.clear(); st.textContent = 'نُشر ✓';
       toast('نُشرت التعديلات. تظهر للزوار خلال دقيقة تقريباً.', 6000);
     } catch (e) { st.textContent = 'لم يُنشر'; toast('تعذر النشر: ' + e.message, 7000); }
   }
 
-  window.NA = { load, apply, init: () => { bindLogo(); if (ss.get('na-ok') && FILES.some(([f]) => ss.get('draft:' + f))) toast('تعرض الصفحة تعديلاتك غير المنشورة — للمعاينة فقط', 5000); } };
+
+  function quickUpload(readKey, label, done) {
+    if (!ss.get('na-ok')) return toast('هذا الزر للأدمن فقط');
+    const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.multiple = true;
+    inp.onchange = async () => {
+      const fs = [...inp.files]; if (!fs.length) return;
+      const ov = document.createElement('div'); ov.className = 'na-ov';
+      ov.innerHTML = `<form class="na-box" style="width:min(640px,100%);max-height:90vh;overflow:auto"><h2>رفع صور إلى «${esc(label)}»</h2><p class="na-help" data-st>جارٍ رفع الصور…</p><div data-list style="display:grid;gap:12px"></div><div style="display:flex;gap:8px;margin-top:14px"><button class="na-btn" type="submit" disabled>نشر</button><button class="na-btn ghost" type="button" data-x>إلغاء</button></div></form>`;
+      document.body.appendChild(ov);
+      const list = ov.querySelector('[data-list]'), st = ov.querySelector('[data-st]'), go = ov.querySelector('[type=submit]');
+      ov.querySelector('[data-x]').onclick = () => ov.remove();
+      const got = [];
+      for (const [i, f] of fs.entries()) {
+        if (f.size > 8e6) { toast('تخطّيت صورة أكبر من 8 ميغابايت: ' + f.name); continue; }
+        st.textContent = `جارٍ رفع الصور… (${i + 1} من ${fs.length})`;
+        try {
+          const { path, data: pv } = await uploadFile(f);
+          const row = document.createElement('div'); row.style.cssText = 'display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:start';
+          row.innerHTML = `<img src="${pv}" alt="" style="width:110px;aspect-ratio:4/3;object-fit:cover;border-radius:10px"><textarea class="na-ta" rows="3" placeholder="اكتب تعليق الصورة (اختياري)"></textarea>`;
+          list.appendChild(row); got.push({ path, ta: row.querySelector('textarea') });
+        } catch (e) { toast('تعذر رفع ' + f.name + ': ' + e.message, 6000); }
+      }
+      if (!got.length) { st.textContent = 'لم تُرفع أي صورة.'; return; }
+      st.textContent = `رُفعت ${got.length} صورة. اكتب التعليقات ثم اضغط «نشر».`; go.disabled = false;
+      ov.querySelector('form').onsubmit = async e => {
+        e.preventDefault(); go.disabled = true; st.textContent = 'جارٍ النشر…';
+        try {
+          const C = await load('content.json'); const r = (C.reads || {})[readKey]; if (!r) throw new Error('القسم غير موجود');
+          r.a = r.a || []; got.forEach(g => r.a.push({ t: 'img', x: g.ta.value.trim(), src: g.path }));
+          const tok = ls.get('na-token'), api = `https://api.github.com/repos/${REPO}/contents/content.json`, h = { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json' };
+          const g0 = await fetch(api + '?ref=' + BRANCH, { headers: h }); if (g0.status === 401) throw new Error('المفتاح غير صالح أو انتهت صلاحيته');
+          let base = C;
+          if (g0.ok) { const j = await g0.json(); try { const remote = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g, '')), c => c.charCodeAt(0)))); const rr = (remote.reads || {})[readKey]; if (rr) { rr.a = rr.a || []; got.forEach(g => rr.a.push({ t: 'img', x: g.ta.value.trim(), src: g.path })); base = remote; } } catch (_) {} var sh = j.sha; }
+          const p = await fetch(api, { method: 'PUT', headers: h, body: JSON.stringify({ message: 'صور جديدة: ' + label, content: b64(JSON.stringify(base, (k, v) => k === '_pv' ? undefined : v, 1)), sha: sh, branch: BRANCH }) });
+          if (!p.ok) { const j = await p.json().catch(() => ({})); throw new Error((j.message || p.status) + ''); }
+          if (ss.get('draft:content.json')) ss.set('draft:content.json', JSON.stringify(C));
+          ov.remove(); toast('نُشرت الصور. تظهر للزوار خلال دقيقة تقريباً.', 6000); if (done) done();
+        } catch (err) { go.disabled = false; st.textContent = 'تعذر النشر: ' + err.message; }
+      };
+    };
+    inp.click();
+  }
+
+  window.NA = { load, apply, isAdmin: () => !!ss.get('na-ok'), quickUpload, init: () => { bindLogo(); if (ss.get('na-ok') && FILES.some(([f]) => ss.get('draft:' + f))) toast('تعرض الصفحة تعديلاتك غير المنشورة — للمعاينة فقط', 5000); } };
 })();
