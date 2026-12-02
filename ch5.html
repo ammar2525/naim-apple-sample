@@ -193,7 +193,7 @@ nav.top b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
 <body style="--c1:#d9b46a;--c2:#a57a2c">
 <nav class="top" aria-label="التنقل">
   <div class="wrap">
-    <a href="index.html" data-admin-logo aria-label="الرئيسية"><img src="img/logo-color.webp" alt="مركز النعيم الثقافي والتراثي" style="height:44px;display:block"></a><a class="back" href="index.html">‹ الرئيسية</a>
+    <a href="index.html" data-admin-logo aria-label="الرئيسية"><img src="img/logo-color.webp" alt="مركز النعيم الثقافي والتراثي" style="height:44px;display:block"></a><a class="back" href="index.html">‹ رجوع</a>
     <b id="navT"></b>
   </div>
 </nav>
@@ -249,5 +249,6 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 NA.init();
 })();
 </script>
+<script>document.querySelectorAll('a.back').forEach(a=>a.addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}}))</script>
 </body>
 </html>

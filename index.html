@@ -195,11 +195,6 @@ body.lock{overflow:hidden}
   </div>
 </section>
 
-<section class="sec">
-  <div class="wrap">
-    <p class="lit" id="lit" data-k="statement">النعيم ليست مجرد مكان نروي تاريخه، وإنما ذاكرة نعيد اكتشافها، وهوية نصونها، ومستقبل ثقافي نشارك في بنائه.</p>
-  </div>
-</section>
 
 <section class="sec alt" id="intro">
   <div class="wrap center rv">
@@ -294,18 +289,6 @@ const RG=C.regions.map(r=>[r.id,r.name,r.tag,r.page]);
 const RCOL={east:'#0E7C86',center:'#6D4C9F',south:'#D35400',west:'#1F5FAD',burhama:'#3F8F3A'};
 document.getElementById('regs').innerHTML=RG.map(([id,n,s,pg])=>pg?`<a class="reg2 rv" href="${pg}" style="--rc:${RCOL[id]||''}"><span class="cir">${ICON[id]}</span><h3>${n}</h3><span class="tg">${s}</span></a>`:`<button type="button" class="reg rv">${ICON[id]}<h3>${n}</h3><span>${s} ‹</span></button>`).join('');
 
-/* word-by-word light */
-const lit=document.getElementById('lit');
-lit.innerHTML=lit.textContent.split(' ').map(w=>`<span>${w.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</span> `).join('');
-const words=[...lit.querySelectorAll('span')];
-/* hero symbol */
-const sym=document.getElementById('sym'),hero=document.getElementById('home');
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const onScroll=()=>{
-  const r=lit.getBoundingClientRect(),q=Math.min(Math.max((innerHeight*.85-r.top)/(r.height+innerHeight*.45),0),1),n=Math.round(q*words.length);
-  words.forEach((w,i)=>w.classList.toggle('on',reduce||i<n));
-};
-addEventListener('scroll',onScroll,{passive:true});onScroll();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
 NA.init();

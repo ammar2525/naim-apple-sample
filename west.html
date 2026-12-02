@@ -168,7 +168,7 @@ details.x,details.x summary,.sheet .body{overflow-wrap:anywhere}
 <body data-region="west" style="--rc:#1F5FAD">
 <nav class="top" aria-label="أقسام الصفحة">
   <div class="wrap">
-    <a href="index.html" data-admin-logo aria-label="الرئيسية"><img src="img/logo-color.webp" alt="مركز النعيم الثقافي والتراثي" style="height:44px;display:block"></a><a class="back" href="index.html#regions" data-u="back">‹ المناطق</a>
+    <a href="index.html" data-admin-logo aria-label="الرئيسية"><img src="img/logo-color.webp" alt="مركز النعيم الثقافي والتراثي" style="height:44px;display:block"></a><a class="back" href="index.html#regions" data-u="back">‹ رجوع</a>
     <b>نعيم غرب</b>
     <div class="ln"><a href="#card">بطاقة المنطقة</a><a href="#bounds">الحدود</a><a href="#geo">الملف الجغرافي</a><a href="#taf">القلافة</a><a href="#doors">في أبواب الملف</a><a href="#research">البحث</a><a href="#letter">الرسالة</a></div>
   </div>
@@ -319,5 +319,6 @@ NA.init();
 })();
 </script>
 <script src="people.js" defer></script>
+<script>document.querySelectorAll('a.back').forEach(a=>a.addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}}))</script>
 </body>
 </html>
