@@ -4,9 +4,9 @@
 (function () {
   const REPO = 'ammar2525/naim-apple-sample', BRANCH = 'main';
   const PASS_HASH = 'd931a74fe3bb28deee7f370e404c97740113e325b75c41335fe7798fbbbb67cc';
-  const FILES = [['content.json', 'نصوص الموقع والأقسام'], ['east.json', 'نعيم شرق'], ['center.json', 'نعيم وسط'], ['south.json', 'نعيم جنوب'], ['west.json', 'نعيم غرب'], ['burhama.json', 'البرهامة']];
+  const FILES = [['content.json', 'نصوص الموقع والأقسام'], ['east.json', 'نعيم شرق'], ['center.json', 'نعيم وسط'], ['south.json', 'نعيم جنوب'], ['west.json', 'نعيم غرب'], ['burhama.json', 'البرهامة'], ['ch1.json', 'الباب ١'], ['ch2.json', 'الباب ٢'], ['ch3.json', 'الباب ٣'], ['ch4.json', 'الباب ٤'], ['ch5.json', 'الباب ٥']];
   const LBL = { texts: 'النصوص الثابتة', chapters: 'الأبواب الخمسة', regions: 'المناطق الخمس', title: 'العنوان', desc: 'الوصف', name: 'الاسم', tag: 'العبارة القصيرة', page: 'رابط الصفحة', id: 'الرمز', label: 'عنوان القسم', value: 'النص',
-    hero: 'التعريف في رأس الصفحة', ui: 'نصوص الصفحة', feature: 'المعلم الأبرز', list: 'النقاط', kick: 'العبارة فوق عنوان القراءة', sheetTitle: 'عنوان القراءة الكاملة', sheet: 'نص القراءة الكاملة', parts: 'الملفات والأقسام', items: 'في أبواب الملف', extras: 'إشارات أخرى', taf: 'وقفة مأتم شهداء الطف', a: 'المحتوى', x: 'النص', t: 'النوع', r: 'صفوف الجدول', path: 'الموضع في الملف', ch: 'الباب', item: 'المحور', ref: 'المرجع' };
+    hero: 'التعريف في رأس الصفحة', ui: 'نصوص الصفحة', region: 'المنطقة', axes: 'المحاور', entries: 'المداخل', sub: 'النبذة', feature: 'المعلم الأبرز', list: 'النقاط', kick: 'العبارة فوق عنوان القراءة', sheetTitle: 'عنوان القراءة الكاملة', sheet: 'نص القراءة الكاملة', parts: 'الملفات والأقسام', items: 'في أبواب الملف', extras: 'إشارات أخرى', taf: 'وقفة مأتم شهداء الطف', a: 'المحتوى', x: 'النص', t: 'النوع', r: 'صفوف الجدول', path: 'الموضع في الملف', ch: 'الباب', item: 'المحور', ref: 'المرجع' };
   const TYPES = [['p', 'فقرة'], ['h', 'عنوان فرعي'], ['src', 'مصادر'], ['note', 'ملاحظة'], ['conf', 'تعارض بين المصادر'], ['tbl', 'جدول']];
   const ss = { get: k => { try { return sessionStorage.getItem(k) } catch (_) { return null } }, set: (k, v) => { try { sessionStorage.setItem(k, v) } catch (_) {} }, del: k => { try { sessionStorage.removeItem(k) } catch (_) {} } };
   const ls = { get: k => { try { return localStorage.getItem(k) } catch (_) { return null } }, set: (k, v) => { try { localStorage.setItem(k, v) } catch (_) {} }, del: k => { try { localStorage.removeItem(k) } catch (_) {} } };
@@ -70,10 +70,12 @@
 
   /* ---------- 5 taps on the logo ---------- */
   function bindLogo() {
-    let taps = [];
+    let taps = [], navT;
     document.querySelectorAll('[data-admin-logo]').forEach(el => el.addEventListener('click', e => {
       const now = Date.now(); taps = taps.filter(t => now - t < 3000); taps.push(now);
-      if (taps.length >= 5) { e.preventDefault(); taps = []; ss.get('na-ok') ? openPanel() : askPass(); }
+      const href = el.getAttribute('href') || ''; clearTimeout(navT);
+      if (taps.length >= 5) { e.preventDefault(); taps = []; ss.get('na-ok') ? openPanel() : askPass(); return; }
+      if (href && !href.startsWith('#')) { e.preventDefault(); navT = setTimeout(() => { location.href = href; }, 700); }
       else if (taps.length > 1) e.preventDefault();
     }));
   }
@@ -103,9 +105,12 @@
       Object.keys(val).forEach(k => { if (k === 'id' && 'page' in val) return; const c = edNode(val[k], k, v => val[k] = v); const lab = document.createElement('div'); lab.className = 'na-lg'; lab.textContent = LBL[k] || k; if (typeof val[k] === 'string') { const box = document.createElement('div'); box.style.margin = '8px 0'; box.append(lab, c); d.appendChild(box); } else d.appendChild(c); });
       w.appendChild(d); return w;
     }
+    if (key === 'region' && typeof val === 'string') return regSel(val, onSet);
     if (typeof val === 'string') return ta(val, onSet);
     const s = document.createElement('div'); s.textContent = String(val); return s;
   }
+  const RN = [['', 'غير محددة'], ['east', 'نعيم شرق'], ['center', 'نعيم وسط'], ['south', 'نعيم جنوب'], ['west', 'نعيم غرب'], ['burhama', 'البرهامة']];
+  function regSel(v, set) { const s = document.createElement('select'); s.className = 'na-sel'; s.innerHTML = RN.map(([k, l]) => `<option value="${k}"${k === v ? ' selected' : ''}>${l}</option>`).join(''); s.onchange = () => { set(s.value); dirty(); }; return s; }
   function ta(v, set) { const t = document.createElement('textarea'); t.className = 'na-ta'; t.value = v; t.rows = Math.min(10, Math.max(1, Math.ceil(String(v).length / 70))); t.oninput = () => { set(t.value); dirty(); }; return t; }
   function edBlock(b, onSet) {
     const w = document.createElement('div');
@@ -139,12 +144,34 @@
   /* ---------- panel ---------- */
   let panel, cur = FILES[0][0], data = {}, changed = new Set();
   const dirty = () => { changed.add(cur); const s = panel && panel.querySelector('[data-state]'); if (s) s.textContent = 'تعديلات غير منشورة'; };
-  function rerender() { const ed = panel.querySelector('.na-ed'); const y = panel.querySelector('.na-body').scrollTop; ed.innerHTML = ''; ed.appendChild(edNode(data[cur], FILES.find(f => f[0] === cur)[1], v => data[cur] = v)); panel.querySelector('.na-body').scrollTop = y; }
+  const RCOL = { '': '#8E8E93', east: '#0E7C86', center: '#6D4C9F', south: '#D35400', west: '#1F5FAD', burhama: '#3F8F3A' };
+  function peopleView() {
+    const w = document.createElement('div');
+    w.innerHTML = `<div class="na-help">اختر منطقة كل شخصية أو مدخل. يظهر بعدها في صفحة منطقته، وبلونها في صفحات الأبواب، ويُحسب في تصنيف المناطق بالصفحة الرئيسية. ثم اضغط «حفظ ونشر».</div>`;
+    FILES.filter(([f]) => /^ch\d\.json$/.test(f)).forEach(([f, lab]) => {
+      const D = data[f]; if (!D) return;
+      const head = document.createElement('h3'); head.style.cssText = 'margin:18px 4px 4px;font-size:18px'; head.textContent = lab + ' — ' + (((data['content.json'] || {}).chapters || [])[+f[2] - 1] || {}).title; w.appendChild(head);
+      (D.axes || []).forEach(a => {
+        const rows = (a.entries || []).filter(e => 'region' in e); if (!rows.length) return;
+        const box = document.createElement('div'); box.className = 'na-f'; box.innerHTML = `<div class="na-lg">${esc(a.title)}</div>`;
+        rows.forEach(e => {
+          const r = document.createElement('div'); r.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 0;border-top:1px solid #eee';
+          const paint = () => r.querySelectorAll('[data-r]').forEach(x => { const on = (e.region || '') === x.dataset.r; x.setAttribute('aria-pressed', on); x.style.background = on ? RCOL[x.dataset.r] : '#fff'; x.style.color = on ? '#fff' : RCOL[x.dataset.r]; x.style.borderColor = RCOL[x.dataset.r]; });
+          r.innerHTML = `<b style="flex:1 1 220px;font-size:15px">${esc(e.name)}</b>` + RN.map(([k, l]) => `<button type="button" class="na-tab" data-r="${k}" style="min-height:34px;font-size:13px">${l}</button>`).join('');
+          r.addEventListener('click', ev => { const b = ev.target.closest('[data-r]'); if (!b) return; e.region = b.dataset.r; paint(); const c = cur; cur = f; dirty(); cur = c; });
+          paint(); box.appendChild(r);
+        });
+        w.appendChild(box);
+      });
+    });
+    return w;
+  }
+  function rerender() { const ed = panel.querySelector('.na-ed'); const y = panel.querySelector('.na-body').scrollTop; ed.innerHTML = ''; ed.appendChild(cur === '__people' ? peopleView() : edNode(data[cur], FILES.find(f => f[0] === cur)[1], v => data[cur] = v)); panel.querySelector('.na-body').scrollTop = y; }
   async function openPanel() {
     if (panel) return;
     for (const [f] of FILES) { try { data[f] = JSON.parse(JSON.stringify(await load(f))); } catch (e) { data[f] = null; } }
     panel = document.createElement('div'); panel.className = 'na-panel';
-    panel.innerHTML = `<div><div class="na-top"><b>لوحة الأدمن</b><small data-state style="color:#6e6e73"></small><button class="na-btn ghost" data-prev>معاينة في الصفحة</button><button class="na-btn" data-pub>حفظ ونشر</button><button class="na-btn ghost" data-key>مفتاح GitHub</button><button class="na-btn dark" data-close>إغلاق</button></div><div class="na-tabs">${FILES.map(([f, l]) => `<button class="na-tab" data-f="${f}" aria-pressed="${f === cur}">${l}</button>`).join('')}</div></div><div class="na-body"><div class="na-ed"></div></div>`;
+    panel.innerHTML = `<div><div class="na-top"><b>لوحة الأدمن</b><small data-state style="color:#6e6e73"></small><button class="na-btn ghost" data-prev>معاينة في الصفحة</button><button class="na-btn" data-pub>حفظ ونشر</button><button class="na-btn ghost" data-key>مفتاح GitHub</button><button class="na-btn dark" data-close>إغلاق</button></div><div class="na-tabs"><button class="na-tab" data-f="__people" aria-pressed="${cur === '__people'}" style="border-color:#CE9C35">توزيع على المناطق</button>${FILES.map(([f, l]) => `<button class="na-tab" data-f="${f}" aria-pressed="${f === cur}">${l}</button>`).join('')}</div></div><div class="na-body"><div class="na-ed"></div></div>`;
     document.body.appendChild(panel); document.body.style.overflow = 'hidden';
     panel.querySelectorAll('.na-tab').forEach(b => b.onclick = () => { cur = b.dataset.f; panel.querySelectorAll('.na-tab').forEach(x => x.setAttribute('aria-pressed', x === b)); rerender(); });
     panel.querySelector('[data-close]').onclick = () => { panel.remove(); panel = null; document.body.style.overflow = ''; };

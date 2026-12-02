@@ -158,9 +158,10 @@ body.lock{overflow:hidden}
 
 footer{background:var(--alt);color:var(--muted);font-size:13px;padding:24px 0 40px;border-top:1px solid var(--line)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+.hero .gate{color:var(--rc)}.hero .tag{color:var(--rc)}nav.top{box-shadow:inset 0 -3px 0 var(--rc)}.core{background:var(--rc)!important;box-shadow:0 0 0 12px color-mix(in srgb,var(--rc) 18%,transparent)!important}.dir[aria-pressed=true],.dir:hover{background:var(--rc)}
 </style>
 </head>
-<body>
+<body data-region="south" style="--rc:#D35400">
 <nav class="top" aria-label="أقسام الصفحة">
   <div class="wrap">
     <a href="index.html" data-admin-logo aria-label="الرئيسية"><img src="img/logo-color.webp" alt="مركز النعيم الثقافي والتراثي" style="height:26px;display:block"></a><a class="back" href="index.html#regions" data-u="back">‹ المناطق</a>
@@ -312,5 +313,6 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 NA.init();
 })();
 </script>
+<script src="people.js" defer></script>
 </body>
 </html>
