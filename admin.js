@@ -4,7 +4,7 @@
 (function () {
   const REPO = 'ammar2525/naim-apple-sample', BRANCH = 'main';
   const PASS_HASH = 'd931a74fe3bb28deee7f370e404c97740113e325b75c41335fe7798fbbbb67cc';
-  const FILES = [['content.json', 'نصوص الموقع والأقسام'], ['east.json', 'نعيم شرق'], ['center.json', 'نعيم وسط'], ['south.json', 'نعيم جنوب'], ['west.json', 'نعيم غرب'], ['burhama.json', 'البرهامة'], ['ch1.json', 'الباب 1'], ['ch2.json', 'الباب 2'], ['ch3.json', 'الباب 3'], ['ch4.json', 'الباب 4'], ['ch5.json', 'الباب 5'], ['ch6.json', 'الباب 6 · العوائل']];
+  const FILES = [['content.json', 'نصوص الموقع والأقسام'], ['east.json', 'نعيم شرق'], ['center.json', 'نعيم وسط'], ['south.json', 'نعيم جنوب'], ['west.json', 'نعيم غرب'], ['burhama.json', 'البرهامة'], ['ch1.json', 'الباب 1'], ['ch2.json', 'الباب 2'], ['ch3.json', 'الباب 3'], ['ch4.json', 'الباب 4'], ['ch5.json', 'الباب 5'], ['ch6.json', 'الباب 6 · العوائل'], ['families.json', 'صفحات العوائل']];
   const LBL = { album: 'ألبوم الصور', texts: 'النصوص الثابتة', chapters: 'الأبواب الخمسة', regions: 'المناطق الخمس', title: 'العنوان', desc: 'الوصف', name: 'الاسم', tag: 'العبارة القصيرة', page: 'رابط الصفحة', id: 'الرمز', label: 'عنوان القسم', value: 'النص',
     hero: 'التعريف في رأس الصفحة', ui: 'نصوص الصفحة', reads: 'قراءات المقدمة والرسالة والرؤية', center: 'المقدمة', mission: 'الرسالة', vision: 'الرؤية', qalafa: 'القلافة', lecture: 'محاضرة حبّات سبحة واحدة', ships: 'السفن', tools: 'معدات القلافة', zeraa_img: 'صور الزراعة', zeraa: 'الزراعة', history: 'تاريخ النعيم', geo: 'جغرافية النعيم', box: 'الصندوق التعريفي', region: 'المنطقة', axes: 'المحاور', entries: 'المداخل', sub: 'النبذة', feature: 'المعلم الأبرز', list: 'النقاط', kick: 'العبارة فوق عنوان القراءة', sheetTitle: 'عنوان القراءة الكاملة', sheet: 'نص القراءة الكاملة', parts: 'الملفات والأقسام', items: 'في أبواب الملف', extras: 'إشارات أخرى', taf: 'وقفة مأتم شهداء الطف', a: 'المحتوى', x: 'النص', t: 'النوع', r: 'صفوف الجدول', path: 'الموضع في الملف', ch: 'الباب', item: 'المحور', ref: 'المرجع' };
   const TYPES = [['p', 'فقرة'], ['h', 'عنوان فرعي'], ['src', 'مصادر'], ['note', 'ملاحظة'], ['conf', 'تعارض بين المصادر'], ['tbl', 'جدول'], ['img', 'صورة مع تعليق']];
@@ -351,6 +351,10 @@
         addb.onclick = () => { const n = { name: 'مدخل جديد', sub: '', ref: '', a: [{ t: 'p', x: '' }] }; if ((ax.entries || []).some(e => 'region' in e)) n.region = ''; (ax.entries = ax.entries || []).push(n); dirty(); show(navSel); };
         w.appendChild(addb); return w; }));
     });
+    { const FD = data['families.json'], D6 = data['ch6.json']; if (FD && D6) { const nz = n => String(n || '').replace(/^آل\s+/, '').trim(); const seen = new Set(); FD.items = FD.items || {};
+      (D6.axes || []).slice(0, 2).forEach(ax => (ax.entries || []).forEach(e => { if (!('region' in e)) return; const k = nz(e.name); if (seen.has(k)) return; seen.add(k);
+        add('صفحات العوائل', e.name, 'families.json', () => { const it = FD.items[k] || (FD.items[k] = { a: [] }); it.a = it.a || []; const c = card('صفحة ' + e.name, 'اكتب تاريخ العائلة وأعلامها وبيوتها، وأضف صورها. المنطقة تُحدد من «توزيع على المناطق».'); c.appendChild(docEd(it.a)); return c; }); }));
+      add('صفحات العوائل', 'الملاحظة أسفل الصفحات', 'families.json', () => { const c = card('ملاحظة أسفل صفحة العائلة'); c.appendChild(uiForm(FD.ui)); return c; }); } }
     add('أدوات', 'الصور', 'content.json', () => imgsView());
     add('أدوات', 'توزيع على المناطق', null, () => peopleView());
   }
@@ -446,15 +450,16 @@
       ov.querySelector('form').onsubmit = async e => {
         e.preventDefault(); go.disabled = true; st.textContent = 'جارٍ النشر…';
         try {
-          const C = await load('content.json'); const r = (C.reads || {})[readKey]; if (!r) throw new Error('القسم غير موجود');
+          const T = typeof readKey === 'string' ? { file: 'content.json', get: X => (X.reads || {})[readKey] } : { file: readKey.file, get: X => { X.items = X.items || {}; return X.items[readKey.key] || (X.items[readKey.key] = { a: [] }); } };
+          const C = await load(T.file); const r = T.get(C); if (!r) throw new Error('القسم غير موجود');
           r.a = r.a || []; got.forEach(g => r.a.push({ t: 'img', x: g.ta.value.trim(), src: g.path }));
-          const tok = ls.get('na-token'), api = `https://api.github.com/repos/${REPO}/contents/content.json`, h = { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json' };
+          const tok = ls.get('na-token'), api = `https://api.github.com/repos/${REPO}/contents/${T.file}`, h = { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json' };
           const g0 = await fetch(api + '?ref=' + BRANCH, { headers: h }); if (g0.status === 401) throw new Error('المفتاح غير صالح أو انتهت صلاحيته');
           let base = C;
-          if (g0.ok) { const j = await g0.json(); try { const remote = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g, '')), c => c.charCodeAt(0)))); const rr = (remote.reads || {})[readKey]; if (rr) { rr.a = rr.a || []; got.forEach(g => rr.a.push({ t: 'img', x: g.ta.value.trim(), src: g.path })); base = remote; } } catch (_) {} var sh = j.sha; }
+          if (g0.ok) { const j = await g0.json(); try { const remote = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g, '')), c => c.charCodeAt(0)))); const rr = T.get(remote); if (rr) { rr.a = rr.a || []; got.forEach(g => rr.a.push({ t: 'img', x: g.ta.value.trim(), src: g.path })); base = remote; } } catch (_) {} var sh = j.sha; }
           const p = await fetch(api, { method: 'PUT', headers: h, body: JSON.stringify({ message: 'صور جديدة: ' + label, content: b64(JSON.stringify(base, (k, v) => k === '_pv' ? undefined : v, 1)), sha: sh, branch: BRANCH }) });
           if (!p.ok) { const j = await p.json().catch(() => ({})); throw new Error((j.message || p.status) + ''); }
-          if (ss.get('draft:content.json')) ss.set('draft:content.json', JSON.stringify(C));
+          if (ss.get('draft:' + T.file)) ss.set('draft:' + T.file, JSON.stringify(C)); cache[T.file] = base;
           ov.remove(); toast('نُشرت الصور. تظهر للزوار خلال دقيقة تقريباً.', 6000); if (done) done();
         } catch (err) { go.disabled = false; st.textContent = 'تعذر النشر: ' + err.message; }
       };
