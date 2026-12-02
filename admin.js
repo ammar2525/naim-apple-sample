@@ -4,9 +4,9 @@
 (function () {
   const REPO = 'ammar2525/naim-apple-sample', BRANCH = 'main';
   const PASS_HASH = 'd931a74fe3bb28deee7f370e404c97740113e325b75c41335fe7798fbbbb67cc';
-  const FILES = [['content.json', 'نصوص الموقع والأقسام'], ['east.json', 'نعيم شرق']];
+  const FILES = [['content.json', 'نصوص الموقع والأقسام'], ['east.json', 'نعيم شرق'], ['center.json', 'نعيم وسط'], ['south.json', 'نعيم جنوب'], ['west.json', 'نعيم غرب'], ['burhama.json', 'البرهامة']];
   const LBL = { texts: 'النصوص الثابتة', chapters: 'الأبواب الخمسة', regions: 'المناطق الخمس', title: 'العنوان', desc: 'الوصف', name: 'الاسم', tag: 'العبارة القصيرة', page: 'رابط الصفحة', id: 'الرمز', label: 'عنوان القسم', value: 'النص',
-    hero: 'التعريف في رأس الصفحة', parts: 'الملفات والأقسام', items: 'في أبواب الملف', extras: 'إشارات أخرى', taf: 'وقفة مأتم شهداء الطف', a: 'المحتوى', x: 'النص', t: 'النوع', r: 'صفوف الجدول', path: 'الموضع في الملف', ch: 'الباب', item: 'المحور', ref: 'المرجع' };
+    hero: 'التعريف في رأس الصفحة', ui: 'نصوص الصفحة', feature: 'المعلم الأبرز', list: 'النقاط', kick: 'العبارة فوق عنوان القراءة', sheetTitle: 'عنوان القراءة الكاملة', sheet: 'نص القراءة الكاملة', parts: 'الملفات والأقسام', items: 'في أبواب الملف', extras: 'إشارات أخرى', taf: 'وقفة مأتم شهداء الطف', a: 'المحتوى', x: 'النص', t: 'النوع', r: 'صفوف الجدول', path: 'الموضع في الملف', ch: 'الباب', item: 'المحور', ref: 'المرجع' };
   const TYPES = [['p', 'فقرة'], ['h', 'عنوان فرعي'], ['src', 'مصادر'], ['note', 'ملاحظة'], ['conf', 'تعارض بين المصادر'], ['tbl', 'جدول']];
   const ss = { get: k => { try { return sessionStorage.getItem(k) } catch (_) { return null } }, set: (k, v) => { try { sessionStorage.setItem(k, v) } catch (_) {} }, del: k => { try { sessionStorage.removeItem(k) } catch (_) {} } };
   const ls = { get: k => { try { return localStorage.getItem(k) } catch (_) { return null } }, set: (k, v) => { try { localStorage.setItem(k, v) } catch (_) {} }, del: k => { try { localStorage.removeItem(k) } catch (_) {} } };
@@ -97,7 +97,7 @@
         w.innerHTML = `<div class="na-lg">${esc(val.label)}</div>`; w.appendChild(ta(val.value, v => val.value = v)); return w;
       }
       const w = document.createElement('div'); w.className = 'na-f';
-      const d = document.createElement('details'); d.open = !key || key === FILES[0][1] || key === FILES[1][1] || key === 'texts';
+      const d = document.createElement('details'); d.open = !key || FILES.some(f => f[1] === key) || key === 'texts' || key === 'ui';
       const head = val.title || val.name || val.label || val.item || (val.x ? String(val.x).slice(0, 60) : '');
       d.innerHTML = `<summary>${esc(LBL[key] || key || 'عنصر')}${head && LBL[key] !== head ? ' — ' + esc(String(head).slice(0, 70)) : ''}</summary>`;
       Object.keys(val).forEach(k => { if (k === 'id' && 'page' in val) return; const c = edNode(val[k], k, v => val[k] = v); const lab = document.createElement('div'); lab.className = 'na-lg'; lab.textContent = LBL[k] || k; if (typeof val[k] === 'string') { const box = document.createElement('div'); box.style.margin = '8px 0'; box.append(lab, c); d.appendChild(box); } else d.appendChild(c); });
@@ -151,7 +151,7 @@
     panel.querySelector('[data-prev]').onclick = () => { FILES.forEach(([f]) => { if (data[f]) ss.set('draft:' + f, JSON.stringify(data[f])); }); location.reload(); };
     panel.querySelector('[data-key]').onclick = askToken;
     panel.querySelector('[data-pub]').onclick = publish;
-    if (ss.get('draft:content.json') || ss.get('draft:east.json')) { FILES.forEach(([f]) => { if (ss.get('draft:' + f)) changed.add(f); }); dirty(); }
+    if (FILES.some(([f]) => ss.get('draft:' + f))) { FILES.forEach(([f]) => { if (ss.get('draft:' + f)) changed.add(f); }); dirty(); }
     rerender();
   }
 
@@ -186,5 +186,5 @@
     } catch (e) { st.textContent = 'لم يُنشر'; toast('تعذر النشر: ' + e.message, 7000); }
   }
 
-  window.NA = { load, apply, init: () => { bindLogo(); if (ss.get('na-ok') && (ss.get('draft:content.json') || ss.get('draft:east.json'))) toast('تعرض الصفحة تعديلاتك غير المنشورة — للمعاينة فقط', 5000); } };
+  window.NA = { load, apply, init: () => { bindLogo(); if (ss.get('na-ok') && FILES.some(([f]) => ss.get('draft:' + f))) toast('تعرض الصفحة تعديلاتك غير المنشورة — للمعاينة فقط', 5000); } };
 })();

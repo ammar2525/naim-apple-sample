@@ -290,25 +290,25 @@
    "id": "center",
    "name": "نعيم وسط",
    "tag": "المسجد والحوزة",
-   "page": ""
+   "page": "center.html"
   },
   {
    "id": "south",
    "name": "نعيم جنوب",
    "tag": "التجارة",
-   "page": ""
+   "page": "south.html"
   },
   {
    "id": "west",
    "name": "نعيم غرب",
    "tag": "بناء السفن",
-   "page": ""
+   "page": "west.html"
   },
   {
    "id": "burhama",
    "name": "البرهامة",
    "tag": "الزراعة",
-   "page": ""
+   "page": "burhama.html"
   }
  ]
 }
