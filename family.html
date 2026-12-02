@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>try{var t=localStorage.getItem('na-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>عائلة · مركز النعيم الثقافي والتراثي</title>
 <style>
@@ -178,7 +179,7 @@ nav.top b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
 .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;position:sticky;top:76px;z-index:5}
 .chips button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--tile);font-weight:700;font-size:15px}
 .chips button{display:inline-flex;align-items:center;gap:8px}.chips button i{width:10px;height:10px;border-radius:50%;background:var(--c,var(--ink))}.chips button[data-v="*"] i{display:none}
-.chips button[aria-pressed=true]{background:var(--c,var(--ink));color:#fff;border-color:var(--c,var(--ink))}.chips button[aria-pressed=true] i{background:#fff}
+.chips button[aria-pressed=true]{background:var(--c,#B8862B);color:#fff;border-color:var(--c,#B8862B)}.chips button[aria-pressed=true] i{background:#fff}
 .ec .rg{align-self:flex-start;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);font-weight:700;font-size:12.5px;border-radius:999px;padding:2px 10px}
 .ec{border-top:4px solid var(--c,transparent)}
 .ec[hidden],.sec[hidden]{display:none}
@@ -216,7 +217,7 @@ nav.top b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
 .ftabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 auto 34px;max-width:820px}
 .ftabs button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--tile);font-weight:700;font-size:15px}
 .ftabs button i{width:10px;height:10px;border-radius:50%;background:var(--c)}.ftabs button[data-v="*"] i{display:none}
-.ftabs button[aria-pressed=true]{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff}.ftabs button[aria-pressed=true] i{background:#fff}
+.ftabs button[aria-pressed=true]{background:var(--c,#B8862B);border-color:var(--c,#B8862B);color:#fff}.ftabs button[aria-pressed=true] i{background:#fff}
 .ftabs button span{font-family:system-ui,Arial,sans-serif;font-size:13px;opacity:.7}
 .ftabs .upb{border:0;background:#3F8F3A;color:#fff}
 .tabh{font-size:clamp(26px,3.6vw,36px);font-weight:900;max-width:820px;margin:44px auto 0}
@@ -244,7 +245,7 @@ nav.top b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
 <section class="sec"><div class="wrap center"><div class="eyebrow">عوائل أخرى</div><div class="others" id="others"></div></div></section>
 <footer><div class="wrap" data-k="footer"></div></footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="عرض الصورة"><button type="button" id="lbX" aria-label="إغلاق">✕</button><img id="lbI" alt=""><p id="lbC"></p></div>
-<script src="admin.js?v=20261202c"></script>
+<script src="admin.js?v=20261202e"></script>
 <script>
 (async()=>{
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

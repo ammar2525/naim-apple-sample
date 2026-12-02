@@ -25,7 +25,17 @@
   }
   function apply(texts) {
     if (!texts) return;
-    document.querySelectorAll('[data-k]').forEach(el => { const t = texts[el.dataset.k]; if (t && typeof t.value === 'string') el.textContent = t.value; });
+    document.querySelectorAll('[data-k]').forEach(el => { const t = texts[el.dataset.k]; if (t && typeof t.value === 'string') el.textContent = t.value; });    stats(texts);
+  }
+  let statsDone = false;
+  function stats(texts) {
+    if (statsDone) return; statsDone = true;
+    const code = String(((texts.stats_code || {}).value) || '').trim().toLowerCase();
+    if (!/^[a-z0-9-]{2,40}$/.test(code)) return;
+    const base = 'https://' + code + '.goatcounter.com';
+    if (!ss.get('na-ok') && !/^(localhost|127\.)/.test(location.hostname)) { const s = document.createElement('script'); s.async = true; s.src = 'https://gc.zgo.at/count.js'; s.dataset.goatcounter = base + '/count'; document.head.appendChild(s); }
+    const box = document.querySelector('[data-visits]'); if (!box) return;
+    fetch(base + '/counter/TOTAL.json').then(r => r.ok ? r.json() : null).then(j => { if (!j || !j.count) return; box.innerHTML = `<span class="vc-l">${esc((texts.stats_label || {}).value || 'عدد الزيارات')}</span> <b class="vc-n">${esc(String(j.count).replace(/\u202f|\s/g, ','))}</b>`; box.hidden = false; }).catch(() => {});
   }
 
   /* ---------- styles ---------- */
@@ -467,5 +477,16 @@
     inp.click();
   }
 
-  window.NA = { load, apply, isAdmin: () => !!ss.get('na-ok'), quickUpload, init: () => { bindLogo(); if (ss.get('na-ok') && FILES.some(([f]) => ss.get('draft:' + f))) toast('تعرض الصفحة تعديلاتك غير المنشورة — للمعاينة فقط', 5000); } };
+  function themeBtn() {
+    const wrap = document.querySelector('nav.top .wrap'); if (!wrap || wrap.querySelector('.na-theme')) return;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'na-theme';
+    const cur = () => document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const paint = () => { const d = cur() === 'dark'; b.innerHTML = d ? '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'; b.setAttribute('aria-label', d ? 'الوضع النهاري' : 'التصفح الليلي'); b.title = b.getAttribute('aria-label'); };
+    b.onclick = () => { const n = cur() === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = n; ls.set('na-theme', n); paint(); };
+    paint(); wrap.appendChild(b);
+    const st = document.createElement('style'); st.textContent = `.na-theme{flex:none;width:44px;height:44px;margin-inline-start:10px;border-radius:13px;display:grid;place-items:center;cursor:pointer;background:light-dark(#fff,#1c1c1e);color:light-dark(#1d1d1f,#f5d58a);border:1.5px solid light-dark(#e3dccd,#3a3a3c);box-shadow:0 4px 0 light-dark(#e3dccd,#3a3a3c);transition:transform .12s,box-shadow .12s}.na-theme:hover{transform:translateY(2px);box-shadow:0 2px 0 light-dark(#e3dccd,#3a3a3c)}.na-theme svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}nav.top .ln{margin-inline-start:auto}:root[data-theme=dark] nav.top img,:root[data-theme=dark] .hero .logo-big{filter:brightness(0) invert(86%) sepia(38%) saturate(520%) hue-rotate(358deg)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav.top img{filter:brightness(0) invert(86%) sepia(38%) saturate(520%) hue-rotate(358deg)}}`;
+    document.head.appendChild(st);
+  }
+
+  window.NA = { load, apply, isAdmin: () => !!ss.get('na-ok'), quickUpload, init: () => { bindLogo(); themeBtn(); if (ss.get('na-ok') && FILES.some(([f]) => ss.get('draft:' + f))) toast('تعرض الصفحة تعديلاتك غير المنشورة — للمعاينة فقط', 5000); } };
 })();
