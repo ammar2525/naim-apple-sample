@@ -163,6 +163,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .rsheet .b-note{background:light-dark(#fbf3e2,#2a2316);border-radius:12px;padding:10px 14px;font-size:15.5px}
 .rsheet table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 18px}.rsheet th,.rsheet td{border:1px solid var(--line);padding:7px 9px;text-align:start;vertical-align:top}
 body.lock{overflow:hidden}
+.regs2{display:flex;justify-content:space-between;gap:12px;margin-top:44px;flex-wrap:wrap}
+.reg2{flex:1 1 150px;display:flex;flex-direction:column;align-items:center;gap:12px;text-decoration:none;color:inherit;text-align:center}
+.reg2 .cir{width:150px;height:150px;border-radius:50%;background:var(--rc);display:flex;align-items:center;justify-content:center;box-shadow:0 22px 36px -22px var(--rc);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.reg2 .cir svg{width:82px;height:82px;color:#fff}
+.reg2:hover .cir{transform:translateY(-6px) scale(1.04);box-shadow:0 30px 44px -22px var(--rc)}
+.reg2 h3{font-size:22px;font-weight:900}
+.reg2 .tg{color:var(--muted);font-size:14px;font-weight:700}
+@media(max-width:700px){.regs2{justify-content:center;gap:22px 10px}.reg2{flex:0 0 30%}.reg2 .cir{width:96px;height:96px}.reg2 .cir svg{width:54px;height:54px}.reg2 h3{font-size:17px}}
 </style>
 </head>
 <body>
@@ -233,7 +241,7 @@ body.lock{overflow:hidden}
     <h2 class="big" data-k="regions_h" style="white-space:pre-line">لكل منطقة حكايتها.</h2>
     <p class="sub" data-k="regions_sub">اختر منطقة لتدخل إلى ملفها.</p>
   </div>
-  <div class="wrap"><div class="regions" id="regs"></div></div>
+  <div class="wrap"><div class="regs2" id="regs"></div></div>
 </section>
 
 <section class="sec alt end center" id="end">
@@ -284,7 +292,7 @@ rch.addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!
 });
 const RG=C.regions.map(r=>[r.id,r.name,r.tag,r.page]);
 const RCOL={east:'#0E7C86',center:'#6D4C9F',south:'#D35400',west:'#1F5FAD',burhama:'#3F8F3A'};
-document.getElementById('regs').innerHTML=RG.map(([id,n,s,pg])=>pg?`<a class="reg rv" href="${pg}" style="text-decoration:none;color:inherit;--rc:${RCOL[id]||''}">${ICON[id]}<h3>${n}</h3><span>${s} ‹</span></a>`:`<button type="button" class="reg rv">${ICON[id]}<h3>${n}</h3><span>${s} ‹</span></button>`).join('');
+document.getElementById('regs').innerHTML=RG.map(([id,n,s,pg])=>pg?`<a class="reg2 rv" href="${pg}" style="--rc:${RCOL[id]||''}"><span class="cir">${ICON[id]}</span><h3>${n}</h3><span class="tg">${s}</span></a>`:`<button type="button" class="reg rv">${ICON[id]}<h3>${n}</h3><span>${s} ‹</span></button>`).join('');
 
 /* word-by-word light */
 const lit=document.getElementById('lit');
