@@ -228,7 +228,7 @@ const ORD=['الباب الأول','الباب الثاني','الباب الث�
 const rail=document.getElementById('rail');
 rail.innerHTML=CH.map(([t,d],k)=>`<button type="button" class="dd"><span class="g g${k+1}">${NUM[k]}</span><span class="tx"><b>${t}</b><small>${d}</small></span><em>ادخل ‹</em></button>`).join('');
 const RG=[['east','نعيم شرق','بوابة الدخول'],['center','نعيم وسط','المسجد والحوزة'],['south','نعيم جنوب','التجارة'],['west','نعيم غرب','بناء السفن'],['burhama','البرهامة','الزراعة']];
-document.getElementById('regs').innerHTML=RG.map(([id,n,s])=>`<button type="button" class="reg rv">${ICON[id]}<h3>${n}</h3><span>${s} ‹</span></button>`).join('');
+document.getElementById('regs').innerHTML=RG.map(([id,n,s])=>id==='east'?`<a class="reg rv" href="east.html" style="text-decoration:none;color:inherit">${ICON[id]}<h3>${n}</h3><span>${s} ‹</span></a>`:`<button type="button" class="reg rv">${ICON[id]}<h3>${n}</h3><span>${s} ‹</span></button>`).join('');
 
 /* word-by-word light */
 const lit=document.getElementById('lit');
