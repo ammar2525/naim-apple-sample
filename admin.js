@@ -111,7 +111,7 @@
   .na-acp .na-top{background:#17181c;color:#fff;border:0;padding:12px 18px}
   .na-acp .na-top>b{color:#e2b75a;font-size:19px}.na-acp 
   .na-editmode{position:fixed;bottom:18px;left:18px;z-index:90;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:#1d1d1f;color:#fff;font:700 15px Qomra,Tahoma,sans-serif;box-shadow:0 10px 24px -10px rgba(0,0,0,.6);cursor:pointer}
-  .na-editmode.on{background:#CE9C35}
+  .na-editmode.on{background:#CE9C35}.na-editmode.na-cpbtn{left:auto;right:18px;background:#fff;color:#1d1d1f;border:1px solid #d2d2d7}
   .na-ebar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;grid-column:1/-1;width:100%;direction:rtl}
   .na-ebar button{min-height:34px;padding:0 14px;border-radius:999px;border:1.5px dashed #CE9C35;background:#fff8e8;color:#8a5a16;font:700 13.5px Qomra,Tahoma,sans-serif;cursor:pointer}
   .na-ebar button[data-a=ed]{background:#CE9C35;color:#fff;border-style:solid}
@@ -185,7 +185,7 @@
     document.querySelectorAll('[data-admin-logo]').forEach(el => el.addEventListener('click', e => {
       const now = Date.now(); taps = taps.filter(t => now - t < 3000); taps.push(now);
       const href = el.getAttribute('href') || ''; clearTimeout(navT);
-      if (taps.length >= 5) { e.preventDefault(); taps = []; ss.get('na-ok') ? openPanel() : askPass(); return; }
+      if (taps.length >= 5) { e.preventDefault(); taps = []; ss.get('na-ok') ? goInline() : askPass(); return; }
       if (href && !href.startsWith('#')) { e.preventDefault(); navT = setTimeout(() => { location.href = href; }, 700); }
       else if (taps.length > 1) e.preventDefault();
     }));
@@ -197,7 +197,7 @@
     document.body.appendChild(ov);
     const f = ov.querySelector('form'), inp = ov.querySelector('input'); inp.focus();
     ov.querySelector('[data-x]').onclick = () => ov.remove();
-    f.onsubmit = async e => { e.preventDefault(); if (await sha(inp.value.trim()) === PASS_HASH) { ss.set('na-ok', '1'); ov.remove(); openPanel(); } else { ov.querySelector('.na-err').textContent = 'كلمة المرور غير صحيحة'; inp.select(); } };
+    f.onsubmit = async e => { e.preventDefault(); if (await sha(inp.value.trim()) === PASS_HASH) { ss.set('na-ok', '1'); ov.remove(); document.body.dataset.adminFull != null ? openPanel() : goInline(); } else { ov.querySelector('.na-err').textContent = 'كلمة المرور غير صحيحة'; inp.select(); } };
   }
 
   /* ---------- generic editor ---------- */
@@ -483,7 +483,7 @@
     if (ME.role === 'none') { toast(`حسابك (${ME.login}) غير مضاف كمساعد. اطلب من المدير إضافتك.`, 8000); return; }
     for (const [f] of FILES) { try { data[f] = JSON.parse(JSON.stringify(await load(f))); } catch (e) { data[f] = null; } }
     panel = document.createElement('div'); panel.className = 'na-panel na-v2' + (document.body.dataset.adminFull != null ? ' na-acp' : '');
-    panel.innerHTML = `<div class="na-top"><b>${ME.role === 'admin' ? 'لوحة التحكم' : 'لوحة المساعد'}</b><span class="na-who">${esc(ME.name || ME.login)} · ${ME.role === 'admin' ? 'مدير' : 'مساعد'}</span><small data-state style="color:#6e6e73"></small><button class="na-btn ghost" data-prev>معاينة في الصفحة</button><button class="na-btn" data-pub>${ME.role === 'admin' ? 'حفظ ونشر' : 'إرسال للموافقة'}</button><button class="na-btn ghost" data-key>مفتاح GitHub</button><button class="na-btn dark" data-close>${document.body.dataset.adminFull != null ? 'الموقع ‹' : 'إغلاق'}</button></div>
+    panel.innerHTML = `<div class="na-top"><b>${ME.role === 'admin' ? 'لوحة التحكم' : 'لوحة المساعد'}</b><span class="na-who">${esc(ME.name || ME.login)} · ${ME.role === 'admin' ? 'مدير' : 'مساعد'}</span><small data-state style="color:#6e6e73"></small>${document.body.dataset.adminFull == null ? '<button class="na-btn ghost" data-inline>✎ التعديل داخل الصفحة</button>' : ''}<button class="na-btn ghost" data-prev>معاينة في الصفحة</button><button class="na-btn" data-pub>${ME.role === 'admin' ? 'حفظ ونشر' : 'إرسال للموافقة'}</button><button class="na-btn ghost" data-key>مفتاح GitHub</button><button class="na-btn dark" data-close>${document.body.dataset.adminFull != null ? 'الموقع ‹' : 'إغلاق'}</button></div>
     <div class="na-main"><aside class="na-side"><input class="na-q" type="search" placeholder="ابحث عن قسم…" aria-label="بحث"><nav class="na-nav"></nav></aside><div class="na-body"><div class="na-ed"></div></div></div>`;
     document.body.appendChild(panel); document.body.style.overflow = 'hidden';
     buildNav();
@@ -494,6 +494,7 @@
     panel.querySelector('[data-close]').onclick = () => { if (document.body.dataset.adminFull != null) { location.href = 'index.html'; return; } panel.remove(); panel = null; document.body.style.overflow = ''; };
     panel.querySelector('[data-prev]').onclick = () => { FILES.forEach(([f]) => { if (data[f]) ss.set('draft:' + f, JSON.stringify(data[f], (k, v) => k === '_pv' ? undefined : v)); }); location.reload(); };
     panel.querySelector('[data-key]').onclick = askToken;
+    const inl = panel.querySelector('[data-inline]'); if (inl) inl.onclick = () => { if (changed.size && !confirm('عندك تعديلات لم تُنشر في اللوحة. المتابعة بدونها؟')) return; panel.remove(); panel = null; document.body.style.overflow = ''; ss.set('na-edit', '1'); editToggle(); startEdit(); const b = document.querySelector('.na-editmode'); if (b) { b.innerHTML = '✓ إنهاء التعديل'; b.classList.add('on'); } toast('وضع التعديل: ✎ بجانب النصوص، و✎ ✕ فوق العناصر، و«＋ إضافة» تحت القوائم', 7000); };
     panel.querySelector('[data-pub]').onclick = publish;
     if (FILES.some(([f]) => ss.get('draft:' + f))) { FILES.forEach(([f]) => { if (ss.get('draft:' + f)) changed.add(f); }); const s = panel.querySelector('[data-state]'); s.textContent = 'تعديلات غير منشورة'; }
     show(NAV[0] && NAV[0].id);
@@ -845,10 +846,19 @@
   addEventListener('scroll', repaint, { passive: true, capture: true }); addEventListener('resize', repaint);
   setInterval(repaint, 1500);
   function startEdit() { document.body.classList.add('na-editing'); paintBars(); paintAdds(); paintPens(); }
+
+  async function goInline() {
+    if (!ls.get('na-token')) return askToken(goInline);
+    try { await whoami(); } catch (e) { return toast('تعذر التحقق من حسابك على GitHub: ' + e.message, 7000); }
+    if (ME.role === 'none') return toast(`حسابك (${ME.login}) غير مضاف كمساعد`, 7000);
+    ss.set('na-edit', '1'); editToggle(); startEdit();
+    toast('وضع التعديل مفعّل: ✎ بجانب النصوص، و✎ ✕ فوق العناصر، و«＋ إضافة» تحت القوائم، و«＋ كتابة / عنوان / صور» فوق الأقسام', 8000);
+  }
   function editToggle() {
     if (!ss.get('na-ok')) return;
     let b = document.querySelector('.na-editmode');
     if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'na-editmode'; document.body.appendChild(b);
+      const cp = document.createElement('button'); cp.type = 'button'; cp.className = 'na-editmode na-cpbtn'; cp.textContent = '⚙ لوحة التحكم'; cp.onclick = () => openPanel(); document.body.appendChild(cp);
       b.onclick = async () => { if (ss.get('na-edit')) { ss.del('na-edit'); document.body.classList.remove('na-editing'); clearEdit(); paint(); return; }
         if (!ls.get('na-token')) return askToken(() => b.click());
         try { await whoami(); } catch (e) { return toast('تعذر التحقق من حسابك: ' + e.message, 7000); }
