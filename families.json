@@ -373,6 +373,44 @@
        "src": ""
       }
      ]
+    },
+    {
+     "kind": "شركة",
+     "name": "",
+     "title": "",
+     "born": "",
+     "died": "",
+     "job": "",
+     "place": "",
+     "a": [
+      {
+       "t": "p",
+       "x": ""
+      }
+     ],
+     "activity": "",
+     "founded": "",
+     "founder": "",
+     "status": ""
+    },
+    {
+     "kind": "صندوق خيري",
+     "name": "1",
+     "title": "",
+     "born": "",
+     "died": "",
+     "job": "",
+     "place": "ل",
+     "a": [
+      {
+       "t": "p",
+       "x": ""
+      }
+     ],
+     "activity": "ا",
+     "founded": "لا",
+     "founder": "ل",
+     "status": "ل"
     }
    ]
   },
