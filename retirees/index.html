@@ -252,10 +252,11 @@ footer b{color:#fff;display:block;font-size:18px;margin-bottom:6px}
   <div class="wrap center rv">
     <span class="kick">بنك الخبرات</span>
     <h2 class="h2">خبرات جاهزة للعطاء</h2>
-    <p class="lead">بطاقات توضيحية لشكل البنك بعد التسجيل.</p>
+    <p class="lead">بطاقات توضيحية لشكل البنك بعد التسجيل، حسب المجال والمنطقة.</p>
   </div>
   <div class="wrap">
     <div class="filters" id="filters"></div>
+    <div class="filters" id="areaF" style="margin-top:10px"></div>
     <div class="bgrid" id="bankGrid"></div>
     <div class="note"><b>تنبيه:</b><span>كل البطاقات هنا عينات توضيحية بلا أسماء، وتُستبدل ببيانات المسجلين بعد موافقتهم.</span></div>
   </div>
@@ -284,7 +285,7 @@ footer b{color:#fff;display:block;font-size:18px;margin-bottom:6px}
     <form id="f" autocomplete="off">
       <label>الاسم<input name="n" placeholder="مثال: أبو …"></label>
       <label>المجال<select name="f" id="fSel"></select></label>
-      <label>المنطقة<select name="r"><option>النعيم</option><option>البرهامة</option></select></label>
+      <label>المنطقة<select name="r"><option>النعيم الشرقي</option><option>النعيم الوسطي</option><option>النعيم الجنوبي</option><option>النعيم الغربي</option><option>البرهامة</option></select></label>
       <label>آخر عمل أو تخصص<input name="j" placeholder="مثال: معلم رياضيات"></label>
       <label>سنوات الخبرة<input name="y" type="number" min="1" max="60" placeholder="مثال: 30"></label>
       <label>ماذا تحب أن تقدّم؟</label>
@@ -342,6 +343,7 @@ const IC={
  social:'<circle cx="8" cy="9" r="3" fill="#3f8f3a"/><circle cx="16" cy="9" r="3" fill="#7fb24a"/><path d="M3 19c0-3 2-5 5-5s5 2 5 5M11 19c0-3 2-5 5-5s5 2 5 5" fill="#3f8f3a"/>'};
 const FIELDS=[['edu','التعليم','تدريس، إدارة مدرسية، إرشاد طلابي'],['health','الصحة','تمريض، طب، توعية صحية'],['eng','الهندسة والتقنية','كهرباء، ميكانيك، حاسوب'],['biz','الإدارة والمال','محاسبة، مشاريع، موارد بشرية'],['law','القانون والعمل الحكومي','إجراءات، أنظمة، معاملات'],['craft','الحرف والمهن','نجارة، حدادة، خياطة'],['sea','البحر والتراث','صيد، قلافة، ذاكرة النعيم والبرهامة'],['social','العمل الأهلي والتطوع','جمعيات، لجان، مبادرات']];
 const OFFERS=['إرشاد شاب','ورشة أو محاضرة','استشارة','تطوع في مبادرة','توثيق ذاكرة المنطقة'];
+const AREAS=['النعيم الشرقي','النعيم الوسطي','النعيم الجنوبي','النعيم الغربي','البرهامة'];
 const BANK=[
  ['edu','متقاعد من التعليم','خبرة في تدريس الرياضيات والإدارة المدرسية.',['إرشاد شاب','ورشة أو محاضرة']],
  ['health','متقاعدة من القطاع الصحي','خبرة في التمريض والتوعية الصحية للأسر.',['ورشة أو محاضرة','تطوع في مبادرة']],
@@ -362,10 +364,16 @@ fl.onclick=e=>{const b=e.target.closest('.field');if(!b)return;showBank(b.datase
 /* bank */
 const fi=document.getElementById('filters'),bg=document.getElementById('bankGrid');
 fi.innerHTML=[['all','الكل'],...FIELDS.map(f=>[f[0],f[1]])].map(f=>`<button type="button" data-k="${f[0]}">${E(f[1])}</button>`).join('');
+let curK='all',curA='all';
+const af=document.getElementById('areaF');
+af.innerHTML=['الكل',...AREAS].map((a,i)=>`<button type="button" data-a="${i?E(a):'all'}">${E(a)}</button>`).join('');
+af.onclick=e=>{const b=e.target.closest('button');if(b){curA=b.dataset.a;showBank(curK)}};
 function showBank(k){
- const l=k==='all'?BANK:BANK.filter(b=>b[0]===k);
- bg.innerHTML=l.map((b,i)=>`<div class="xp" style="animation-delay:${i*50}ms"><div class="av">${svg(b[0]).replace('<svg','<svg width="28" height="28"')}</div><h3>${E(b[1])} <span class="tag">عينة</span></h3><p>${E(fname(b[0]))} · ${E(b[2])}</p><div class="offer">${b[3].map(o=>`<span>${E(o)}</span>`).join('')}</div></div>`).join('')||'<p class="center">لا توجد عينات في هذا المجال بعد.</p>';
+ curK=k;
+ const l=BANK.map((b,i)=>[...b,AREAS[i%5]]).filter(b=>(k==='all'||b[0]===k)&&(curA==='all'||b[4]===curA));
+ bg.innerHTML=l.map((b,i)=>`<div class="xp" style="animation-delay:${i*50}ms"><div class="av">${svg(b[0]).replace('<svg','<svg width="28" height="28"')}</div><h3>${E(b[1])} <span class="tag">عينة</span></h3><p>${E(fname(b[0]))} · ${E(b[2])}</p><p style="margin-top:4px;color:var(--amber2)">📍 ${E(b[4])}</p><div class="offer">${b[3].map(o=>`<span>${E(o)}</span>`).join('')}</div></div>`).join('')||'<p class="center">لا توجد عينات في هذا المجال بعد.</p>';
  fi.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===k));
+ af.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.a===curA));
  fl.querySelectorAll('.field').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===k));
 }
 fi.onclick=e=>{const b=e.target.closest('button');if(b)showBank(b.dataset.k)};
