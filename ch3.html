@@ -215,7 +215,7 @@ nav.top b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
 <section class="sec alt"><div class="wrap pn"><a href="ch2.html"><small>‹ الباب السابق</small><b>الأعمال والمهن والأنشطة الاقتصادية</b></a><a href="ch4.html"><small>الباب التالي ›</small><b>المؤسسات والمرافق المجتمعية</b></a></div></section>
 <footer><div class="wrap" data-u="footer"></div></footer>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="قراءة"><div class="panel"><div class="bar"><small id="shKick"></small><button type="button" class="x" id="shX" aria-label="إغلاق">✕</button></div><h2 id="shTitle"></h2><div class="body" id="shBody"></div></div></div>
-<script src="admin.js?v=20261203i"></script>
+<script src="admin.js?v=20261203k"></script>
 <script>
 (async()=>{
 const K=2;
@@ -236,6 +236,7 @@ document.getElementById('list').innerHTML=AX.map((a,i)=>`<section class="sec${i%
 <div class="cards">${(a.entries||[]).length?a.entries.map((e,j)=>`<button type="button" class="ec rv" data-i="${i}" data-j="${j}" style="${'region' in e?'--c:'+RC[e.region||'']:''}">${'region' in e?`<em class="rg">${esc(e.region?RN[e.region]:'منطقة غير محددة')}</em>`:''}<b>${esc(e.name)}</b><span>${esc(e.sub)}</span><small>${esc(e.ref)}</small></button>`).join(''):`<div class="ec none"><span>${esc(empty)}</span></div>`}</div>
 ${(a.regions||[]).length?`<p class="also">ورد أيضاً في صفحات المناطق:${a.regions.map(r=>`<a href="${r}.html#doors">${esc(RN[r]||r)} ‹</a>`).join('')}</p>`:''}</div></section>`).join('');
 window.NA&&NA.list&&document.querySelectorAll('#list .sec').forEach((sec,i)=>{const c=sec.querySelector('.cards');if(c&&AX[i])NA.list(c,'.ec[data-i]',AX[i].entries=AX[i].entries||[],'مدخل',el=>AX[+el.dataset.i].entries[+el.dataset.j])});
+window.NA&&NA.list&&NA.list(document.getElementById('axes'),'.ax',AX,'محور',el=>AX[[...document.querySelectorAll('#axes .ax')].indexOf(el)]);
 const hasR=AX.some(a=>(a.entries||[]).some(e=>'region' in e));
 if(hasR){const fb=document.getElementById('fbar');fb.hidden=false;const opts=[['*','الكل'],...Object.entries(RN),['','غير محددة']];
 const chips=document.getElementById('chips');chips.innerHTML=opts.map(([v,l],i)=>`<button type="button" data-v="${v}" aria-pressed="${i===0}" style="${v!=='*'?'--c:'+RC[v]:''}"><i></i>${esc(l)}</button>`).join('');

@@ -239,13 +239,13 @@ nav.top b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
 </header>
 <section class="sec" style="padding-top:40px"><div class="wrap">
 <div class="ftabs" id="ftabs" role="group" aria-label="أقسام صفحة العائلة"><button type="button" data-v="*" aria-pressed="true"><i></i>الكل</button><button type="button" data-v="t" aria-pressed="false" style="--c:#8A5A16"><i></i>التعريف</button><button type="button" data-v="p" aria-pressed="false" style="--c:#1F5FAD"><i></i>صور العائلة <span id="pn"></span></button></div>
-<div id="tT"><div class="art" id="art"></div><div class="invite" id="note"></div></div>
+<div id="tT"><div class="art" id="art"></div><div class="invite" id="note" data-ek="families.json|ui/note"></div></div>
 <div id="tP"><h2 class="tabh">صور العائلة</h2><div id="gal"></div></div>
 </div></section>
 <section class="sec"><div class="wrap center"><div class="eyebrow">عوائل أخرى</div><div class="others" id="others"></div></div></section>
 <footer><div class="wrap" data-k="footer"></div></footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="عرض الصورة"><button type="button" id="lbX" aria-label="إغلاق">✕</button><img id="lbI" alt=""><p id="lbC"></p></div>
-<script src="admin.js?v=20261203i"></script>
+<script src="admin.js?v=20261203k"></script>
 <script>
 (async()=>{
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

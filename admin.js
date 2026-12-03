@@ -120,7 +120,7 @@
   .na-pen{position:fixed;pointer-events:auto;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:#CE9C35;color:#fff;font:700 14px/1 system-ui,Arial;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.35);padding:0}
   .na-pen.na-sm{width:20px;height:20px;font-size:10px;border-width:1.5px}.na-pen.na-pdel{background:#c0392b}.na-addrow{margin:10px 0;grid-column:1/-1}.na-addrow button{min-height:38px;padding:0 18px;border-radius:999px;border:1.5px dashed #3F8F3A;background:#eef7ed;color:#2f7a2b;font:700 14px Qomra,Tahoma,sans-serif;cursor:pointer}
   .na-pen:hover{transform:scale(1.15);background:#8a5a16}
-  body.na-editing [data-k],body.na-editing [data-u]{outline:1.5px dashed rgba(206,156,53,.6);outline-offset:3px;border-radius:4px}
+  body.na-editing [data-k],body.na-editing [data-u],body.na-editing [data-ek]{outline:1.5px dashed rgba(206,156,53,.6);outline-offset:3px;border-radius:4px}
   .na-drawer{position:fixed;top:0;bottom:0;right:0;width:min(560px,100%);z-index:120;background:#f5f5f7;color:#1d1d1f;font-family:Qomra,Tahoma,sans-serif;direction:rtl;display:grid;grid-template-rows:auto minmax(0,1fr) auto;box-shadow:-20px 0 50px -20px rgba(0,0,0,.5);animation:naIn .25s ease}
   @keyframes naIn{from{transform:translateX(30px);opacity:0}}
   .na-drawer header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;background:#17181c;color:#fff}.na-drawer header b{display:block;color:#e2b75a;font-size:17px}.na-drawer header small{color:#9a9ba3;font-family:system-ui,Arial;font-size:12px}
@@ -821,7 +821,7 @@
   async function targetIn(file, path) { if (!data[file]) data[file] = JSON.parse(JSON.stringify(pageObjs[file] || await load(file))); let o = data[file]; for (const k of path) o = o[k]; return o; }
   function edit(el, arr, title) {
     if (!el || !Array.isArray(arr)) return; EDITS.set(el, { arr, title: title || '' });
-    if (ss.get('na-edit')) paintBars();
+    if (ss.get('na-edit') === '1') paintBars();
   }
   function isBlocks(arr) { return !arr.length || arr.every(b => b && typeof b === 'object' && 't' in b); }
   function paintBars() {
@@ -837,12 +837,12 @@
   function paintPens() {
     let box = document.querySelector('.na-pens'); if (!box) { box = document.createElement('div'); box.className = 'na-pens'; document.body.appendChild(box); }
     const T = ((pageObjs['content.json'] || {}).texts) || {}; const U = ((pageObjs[pageFile] || {}).ui) || {};
-    const els = [...document.querySelectorAll('[data-k],[data-u]')].filter(el => !el.closest('.na-panel,.na-drawer,.na-ov') && (el.dataset.k ? T[el.dataset.k] : U[el.dataset.u]));
+    const els = [...document.querySelectorAll('[data-k],[data-u],[data-ek]')].filter(el => !el.closest('.na-panel,.na-drawer,.na-ov') && (el.dataset.ek || (el.dataset.k ? T[el.dataset.k] : U[el.dataset.u])));
     box.innerHTML = ''; itemPens(box);
     els.forEach(el => { const r = el.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > innerHeight) return; const top = document.elementFromPoint(Math.min(innerWidth - 1, Math.max(0, r.left + r.width / 2)), Math.min(innerHeight - 1, Math.max(0, r.top + Math.min(r.height / 2, 12)))); if (top && !el.contains(top) && !top.contains(el)) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'na-pen'; b.title = 'تعديل النص'; b.textContent = '✎'; b.style.top = Math.max(2, r.top - 10) + 'px'; b.style.left = Math.max(2, r.right - 12) + 'px';
-      b.onclick = e => { e.preventDefault(); e.stopPropagation(); el.dataset.k ? openDrawer({ file: 'content.json', path: ['texts', el.dataset.k], title: T[el.dataset.k].label }) : openDrawer({ file: pageFile, path: ['ui', el.dataset.u], title: U[el.dataset.u].label }); }; box.appendChild(b); });
+      b.onclick = e => { e.preventDefault(); e.stopPropagation(); if (el.dataset.ek) { const [f, p] = el.dataset.ek.split('|'); return openDrawer({ file: f, path: p.split('/'), title: 'تعديل النص' }); } el.dataset.k ? openDrawer({ file: 'content.json', path: ['texts', el.dataset.k], title: T[el.dataset.k].label }) : openDrawer({ file: pageFile, path: ['ui', el.dataset.u], title: U[el.dataset.u].label }); }; box.appendChild(b); });
   }
-  const repaint = () => { if (!ss.get('na-edit')) return; cancelAnimationFrame(pensRaf); pensRaf = requestAnimationFrame(paintPens); };
+  const repaint = () => { if (ss.get('na-edit') !== '1') return; cancelAnimationFrame(pensRaf); pensRaf = requestAnimationFrame(paintPens); };
   addEventListener('scroll', repaint, { passive: true, capture: true }); addEventListener('resize', repaint);
   setInterval(repaint, 1500);
   function startEdit() { document.body.classList.add('na-editing'); paintBars(); paintAdds(); paintPens(); }
@@ -859,20 +859,22 @@
     let b = document.querySelector('.na-editmode');
     if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'na-editmode'; document.body.appendChild(b);
       const cp = document.createElement('button'); cp.type = 'button'; cp.className = 'na-editmode na-cpbtn'; cp.textContent = '⚙ لوحة التحكم'; cp.onclick = () => openPanel(); document.body.appendChild(cp);
-      b.onclick = async () => { if (ss.get('na-edit')) { ss.del('na-edit'); document.body.classList.remove('na-editing'); clearEdit(); paint(); return; }
+      b.onclick = async () => { if (ss.get('na-edit') === '1') { ss.set('na-edit', '0'); document.body.classList.remove('na-editing'); clearEdit(); paint(); return; }
         if (!ls.get('na-token')) return askToken(() => b.click());
         try { await whoami(); } catch (e) { return toast('تعذر التحقق من حسابك: ' + e.message, 7000); }
         if (ME.role === 'none') return toast('حسابك غير مضاف كمساعد', 6000);
         ss.set('na-edit', '1'); startEdit(); paint(); toast('وضع التعديل: اضغط ✎ بجانب أي نص، أو أزرار «＋ كتابة / ＋ عنوان / ＋ صور» فوق الأقسام', 7000); }; }
-    const paint = () => { b.innerHTML = ss.get('na-edit') ? '✓ إنهاء التعديل' : '✎ وضع التعديل'; b.classList.toggle('on', !!ss.get('na-edit')); };
-    paint(); if (ss.get('na-edit')) { whoami().catch(() => {}); startEdit(); }
+    if (ss.get('na-edit') == null && ls.get('na-token')) ss.set('na-edit', '1');
+    const paint = () => { const on = ss.get('na-edit') === '1'; b.innerHTML = on ? '✓ إنهاء التعديل' : '✎ وضع التعديل'; b.classList.toggle('on', on); };
+    paint(); if (ss.get('na-edit') === '1') { whoami().catch(() => {}); startEdit(); }
   }
   async function openDrawer(t, action) {
     if (!ls.get('na-token')) return askToken(() => openDrawer(t, action));
     try { await whoami(); } catch (_) {}
     let file = t.file, path = t.path;
     if (t.arr || t.obj) { const p = findPath(t.arr || t.obj); if (!p) return toast('تعذر تحديد مكان هذا القسم في البيانات'); [file, path] = p; }
-    const target = await targetIn(file, path); curFile = file;
+    let target = await targetIn(file, path); curFile = file;
+    if (typeof target === 'string') { const par = await targetIn(file, path.slice(0, -1)), key = path[path.length - 1]; target = { get value() { return par[key]; }, set value(v) { par[key] = v; }, label: '' }; }
     document.querySelector('.na-drawer') && document.querySelector('.na-drawer').remove();
     const d = document.createElement('div'); d.className = 'na-drawer';
     d.innerHTML = `<header><div><b>${esc(t.title || 'تعديل')}</b><small>${esc(file)}</small></div><button type="button" class="na-dx" aria-label="إغلاق">✕</button></header><div class="na-dbody"></div><footer><small data-dst></small><button type="button" class="na-btn ghost" data-dprev>معاينة</button><button type="button" class="na-btn" data-dpub>${ME.role === 'assistant' ? 'إرسال للموافقة' : 'حفظ ونشر'}</button></footer>`;
@@ -893,12 +895,12 @@
   }
   /* ---------- per-item add / edit / delete in edit mode ---------- */
   const LISTS = new Map();
-  function list(el, sel, arr, label, getObj) { if (!el || !Array.isArray(arr)) return; LISTS.set(el, { sel, arr, label: label || 'عنصر', getObj }); if (ss.get('na-edit')) { paintAdds(); repaint(); } }
+  function list(el, sel, arr, label, getObj, opts) { if (!el || !Array.isArray(arr)) return; LISTS.set(el, { sel, arr, label: label || 'عنصر', getObj, opts: opts || {} }); if (ss.get('na-edit') === '1') { paintAdds(); repaint(); } }
   const can = op => ME.role !== 'assistant' || !!(ME.perm || {})[op];
   function paintAdds() {
     LISTS.forEach((v, el) => {
       if (!el.isConnected) return; let row = el.nextElementSibling; if (!row || !row.classList.contains('na-addrow')) { row = document.createElement('div'); row.className = 'na-addrow'; el.after(row); }
-      row.innerHTML = can('add') ? `<button type="button">＋ إضافة ${esc(v.label)}</button>` : '';
+      row.innerHTML = can('add') && !v.opts.noAdd ? `<button type="button">＋ إضافة ${esc(v.label)}</button>` : '';
       row.onclick = e => { if (!e.target.closest('button')) return; e.preventDefault(); listAct('add', v); };
     });
   }
@@ -911,7 +913,7 @@
         const obj = v.getObj ? v.getObj(it) : null; if (!obj) return;
         const mk = (cls, txt, tip, x, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'na-pen na-sm ' + cls; b.textContent = txt; b.title = tip; b.style.top = Math.max(2, r.top - 15) + 'px'; b.style.left = x + 'px'; b.onclick = e => { e.preventDefault(); e.stopPropagation(); fn(); }; box.appendChild(b); };
         mk('', '✎', 'تعديل', Math.max(2, r.right - 22), () => listAct('edit', v, obj));
-        if (can('del')) mk('na-pdel', '✕', 'حذف', Math.max(2, r.left), () => listAct('del', v, obj));
+        if (can('del') && !v.opts.noDel) mk('na-pdel', '✕', 'حذف', Math.max(2, r.left), () => listAct('del', v, obj));
       });
     });
   }
@@ -929,7 +931,7 @@
     }
     if (kind === 'add') {
       const p = findPath(v.arr); if (!p) return toast('تعذر تحديد مكان القائمة');
-      const parr = await targetIn(p[0], p[1]); const n = blank(parr[0] || { name: '', sub: '', a: [] }); if ('region' in n) n.region = ''; if ('a' in n && Array.isArray(n.a)) n.a = [];
+      const parr = await targetIn(p[0], p[1]); const n = blank(parr[0] || { name: '', sub: '', a: [] }); if ('region' in n) n.region = ''; if ('a' in n && Array.isArray(n.a)) n.a = []; if ('entries' in n) n.entries = [];
       parr.push(n); curFile = p[0]; dirty();
       return openDrawer({ file: p[0], path: [...p[1], parr.length - 1], title: 'إضافة ' + v.label });
     }

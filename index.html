@@ -266,7 +266,7 @@ body.lock{overflow:hidden}
 <footer><div class="wrap"><span data-k="foot_1">مركز النعيم الثقافي والتراثي</span><span data-k="foot_2">عينة تصميم — النعيم، البحرين</span><span class="visits" data-visits hidden></span></div></footer>
 
 <div class="rsheet" id="rsheet" role="dialog" aria-modal="true" aria-label="قراءة"><div class="panel"><div class="bar"><small id="rsK"></small><button type="button" class="x" id="rsX" aria-label="إغلاق">✕</button></div><h2 id="rsT"></h2><div class="rchips" id="rsTabs" hidden role="group" aria-label="أقسام القراءة" style="justify-content:flex-start;margin:0 0 18px"></div><div class="body" id="rsB"></div></div></div>
-<script src="admin.js?v=20261203i"></script>
+<script src="admin.js?v=20261203k"></script>
 <script>
 (async()=>{
 let C;try{C=await NA.load('content.json')}catch(e){C=null}
@@ -289,6 +289,7 @@ const CH=C.chapters.map(c=>[c.title,c.desc,c.page]);
 const ORD=['الباب الأول','الباب الثاني','الباب الثالث','الباب الرابع','الباب الخامس','الباب السادس'],NUM=['1','2','3','4','5','6'];
 const rail=document.getElementById('rail');
 rail.innerHTML=CH.map(([t,d,pg],k)=>`<a class="dd" href="${pg||'#shared'}" style="text-decoration:none"><span class="g g${(pg||'').replace(/\D/g,'')}">${NUM[k]}</span><span class="tx"><b>${t}<i class="cnt"></i></b><small>${d}</small></span><em>ادخل ‹</em></a>`).join('');
+window.NA&&NA.list&&NA.list(rail,'.dd',C.chapters,'باب',el=>C.chapters[[...rail.querySelectorAll('.dd')].indexOf(el)],{noAdd:1,noDel:1});
 const RNm=[['*','الكل',''],['east','نعيم شرق','#0E7C86'],['center','نعيم وسط','#6D4C9F'],['south','نعيم جنوب','#D35400'],['west','نعيم غرب','#1F5FAD'],['burhama','البرهامة','#3F8F3A'],['none','غير محددة','#8E8E93']];
 const rch=document.getElementById('rchips');
 rch.innerHTML=RNm.map(([v,l,c],i)=>`<button type="button" data-v="${v}" aria-pressed="${i===0}" style="${c?'--c:'+c:''}"><i></i>${l}</button>`).join('');
@@ -303,6 +304,7 @@ rch.addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!
 const RG=C.regions.map(r=>[r.id,r.name,r.tag,r.page]);
 const RCOL={east:'#0E7C86',center:'#6D4C9F',south:'#D35400',west:'#1F5FAD',burhama:'#3F8F3A'};
 document.getElementById('regs').innerHTML=RG.map(([id,n,s,pg])=>pg?`<a class="reg2 rv" href="${pg}" style="--rc:${RCOL[id]||''}"><span class="cir">${ICON[id]}</span><h3>${n}</h3><span class="tg">${s}</span></a>`:`<button type="button" class="reg rv">${ICON[id]}<h3>${n}</h3><span>${s} ‹</span></button>`).join('');
+{const rg=document.getElementById('regs');window.NA&&NA.list&&NA.list(rg,'.reg2',C.regions,'منطقة',el=>C.regions[[...rg.querySelectorAll('.reg2')].indexOf(el)],{noAdd:1,noDel:1});}
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});

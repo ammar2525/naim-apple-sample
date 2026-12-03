@@ -180,8 +180,8 @@ details.x,details.x summary,.sheet .body{overflow-wrap:anywhere}
   <svg class="gate ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 56H60"/><path d="M9 56V22L32 9L55 22V56"/><path d="M9 26H55"/><path d="M20 56V38a12 12 0 0 1 24 0V56"/><path d="M32 26V30"/><circle cx="32" cy="18" r="2.6"/><path d="M14 31V51M50 31V51"/></svg>
   <div class="eyebrow" data-k="east_eyebrow">المنطقة الأولى من المناطق الخمس</div>
   <h1 data-k="east_name">نعيم شرق</h1>
-  <div class="tag" id="tag"></div>
-  <p id="hero"></p>
+  <div class="tag" id="tag" data-ek="east.json|tag"></div>
+  <p id="hero" data-ek="east.json|hero"></p>
 </header>
 
 <section class="sec alt" id="card">
@@ -242,7 +242,7 @@ details.x,details.x summary,.sheet .body{overflow-wrap:anywhere}
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="قراءة"><div class="panel"><div class="bar"><small id="shKick"></small><button type="button" class="x" id="shX" aria-label="إغلاق">✕</button></div><h2 id="shTitle"></h2><div class="body" id="shBody"></div></div></div>
 
-<script src="admin.js?v=20261203i"></script>
+<script src="admin.js?v=20261203k"></script>
 <script>
 (async()=>{
 let E,C;try{[E,C]=await Promise.all([NA.load('east.json'),NA.load('content.json')])}catch(e){document.body.insertAdjacentHTML('afterbegin','<p style="text-align:center;padding:8px">تعذر تحميل المحتوى</p>');return}
