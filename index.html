@@ -66,6 +66,10 @@ nav.top .ln a:active,nav.top .ln a.on{background:#CE9C35;border-color:#8a5a16;co
 .b3 .tile h3{font-size:clamp(20px,2vw,24px)}
 .b3 .tile .ic{position:static;width:56px;height:56px;flex:none;opacity:1}
 .b3 .tile .more{margin-top:10px}
+.bento.b4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.bento.b4 .tile{padding:22px 20px;gap:12px}
+.bento.b4 .tile .ic{width:50px;height:50px}
+@media(max-width:1060px){.bento.b4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .bento.b2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px;margin-inline:auto}
 .bento.b3 .tile.q-wide{grid-column:1 / -1}
 @media(max-width:820px){.bento.b3{grid-template-columns:minmax(0,1fr)}}
@@ -212,8 +216,9 @@ body.lock{overflow:hidden}
     <h2 class="big intro-t" data-k="intro_eyebrow">مقدمة المشروع</h2>
   </div>
   <div class="wrap">
-    <div class="bento b3">
+    <div class="bento b3 b4">
       <button class="tile rv" type="button" data-read="center"><div><h3 data-k="tile_center_t">المقدمة</h3><p data-k="tile_center_s">تعرّف على المركز ونشأته.</p><div class="more">اقرأ المزيد ‹</div></div><img class="ic" src="img/symbol-color.webp" alt=""></button>
+      <button class="tile rv" type="button" data-read="about"><div><h3 data-k="tile_about_t">من نحن</h3><p data-k="tile_about_s">(عينة) نبذة عن القائمين على المركز.</p><div class="more">اقرأ المزيد ‹</div></div><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="18" cy="22" r="7" fill="#29B6F6"/><path d="M5 50c0-8 6-14 13-14s13 6 13 14z" fill="#29B6F6"/><circle cx="46" cy="22" r="7" fill="#8BC34A"/><path d="M33 50c0-8 6-14 13-14s13 6 13 14z" fill="#8BC34A"/><circle cx="32" cy="18" r="8.5" fill="#FFC21A"/><path d="M16 56c0-10 7-17 16-17s16 7 16 17z" fill="#FB8C00"/></svg></button>
       <button class="tile rv" type="button" data-read="mission"><div><h3 data-k="tile_mission_t">الرسالة</h3><p data-k="tile_mission_s">لماذا نوثّق، ولمن.</p><div class="more">اقرأ المزيد ‹</div></div><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><g stroke-linecap="round" stroke="#29B6F6" stroke-width="3.2"><path d="M4 14h13M8 21h11M5 28h8"/></g><g transform="rotate(-38 38 36)"><rect x="17" y="22" width="42" height="28" rx="5" fill="#FFCA28"/><path d="M17.5 47.5l15-12.5M58.5 47.5l-15-12.5" stroke="#F9A825" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M19 24.5l19 15 19-15" fill="#FFE082" stroke="#E65100" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><rect x="17" y="22" width="42" height="28" rx="5" fill="none" stroke="#E65100" stroke-width="2.6"/></g></svg></button>
       <button class="tile rv" type="button" data-read="vision"><div><h3 data-k="tile_vision_t">الرؤية</h3><p data-k="tile_vision_s">إلى أين نريد أن نصل.</p><div class="more">اقرأ المزيد ‹</div></div><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="vEye"><path d="M5 34s10-17 27-17 27 17 27 17-10 17-27 17S5 34 5 34z"/></clipPath><linearGradient id="vSun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD54F"/><stop offset="1" stop-color="#FB8C00"/></linearGradient></defs><path d="M5 34s10-17 27-17 27 17 27 17-10 17-27 17S5 34 5 34z" fill="#fff"/><g clip-path="url(#vEye)"><circle cx="32" cy="34" r="12" fill="#E3F2FD"/><circle cx="32" cy="36" r="7" fill="url(#vSun)"/><path d="M18 38q3.5-3 7 0t7 0 7 0 7 0v12H18z" fill="#29B6F6"/><path d="M18 43q3.5-3 7 0t7 0 7 0 7 0" fill="none" stroke="#0288D1" stroke-width="2" stroke-linecap="round"/></g><circle cx="32" cy="34" r="12" fill="none" stroke="#FFC21A" stroke-width="2.6"/><path d="M5 34s10-17 27-17 27 17 27 17-10 17-27 17S5 34 5 34z" fill="none" style="stroke:light-dark(#1d1d1f,#f5f5f7)" stroke-width="3" stroke-linejoin="round"/><g stroke="#FFC21A" stroke-width="2.8" stroke-linecap="round"><path d="M32 4v7M14 9l4 5.5M50 9l-4 5.5M5 19l5.5 3M59 19l-5.5 3"/></g></svg></button>
     </div>
