@@ -9,6 +9,7 @@
     hero: 'التعريف في رأس الصفحة', ui: 'نصوص الصفحة', reads: 'قراءات المقدمة والرسالة والرؤية', center: 'المقدمة', mission: 'الرسالة', vision: 'الرؤية', qalafa: 'القلافة', lecture: 'محاضرة حبّات سبحة واحدة', ships: 'السفن', tools: 'معدات القلافة', zeraa_img: 'صور الزراعة', zeraa: 'الزراعة', history: 'تاريخ النعيم', geo: 'جغرافية النعيم', box: 'الصندوق التعريفي', region: 'المنطقة', axes: 'المحاور', entries: 'المداخل', sub: 'النبذة', feature: 'المعلم الأبرز', list: 'النقاط', kick: 'العبارة فوق عنوان القراءة', sheetTitle: 'عنوان القراءة الكاملة', sheet: 'نص القراءة الكاملة', parts: 'الملفات والأقسام', items: 'في أبواب الملف', extras: 'إشارات أخرى', taf: 'وقفة مأتم شهداء الطف', a: 'المحتوى', x: 'النص', t: 'النوع', r: 'صفوف الجدول', path: 'الموضع في الملف', ch: 'الباب', item: 'المحور', ref: 'المرجع' };
   const TYPES = [['p', 'فقرة'], ['h', 'عنوان فرعي'], ['src', 'مصادر'], ['note', 'ملاحظة'], ['conf', 'تعارض بين المصادر'], ['tbl', 'جدول'], ['img', 'صورة مع تعليق']];
   const ss = { get: k => { try { return sessionStorage.getItem(k) } catch (_) { return null } }, set: (k, v) => { try { sessionStorage.setItem(k, v) } catch (_) {} }, del: k => { try { sessionStorage.removeItem(k) } catch (_) {} } };
+  const tok = () => { try { return sessionStorage.getItem('na-token') || localStorage.getItem('na-token'); } catch (_) { return null; } };
   const ls = { get: k => { try { return localStorage.getItem(k) } catch (_) { return null } }, set: (k, v) => { try { localStorage.setItem(k, v) } catch (_) {} }, del: k => { try { localStorage.removeItem(k) } catch (_) {} } };
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const cache = {}, pageObjs = {}; let drawerRender = null;
@@ -111,7 +112,7 @@
   .na-acp .na-top{background:#17181c;color:#fff;border:0;padding:12px 18px}
   .na-acp .na-top>b{color:#e2b75a;font-size:19px}.na-acp 
   .na-editmode{position:fixed;bottom:18px;left:18px;z-index:90;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:#1d1d1f;color:#fff;font:700 15px Qomra,Tahoma,sans-serif;box-shadow:0 10px 24px -10px rgba(0,0,0,.6);cursor:pointer}
-  .na-editmode.on{background:#CE9C35}.na-editmode.na-logout{left:auto;right:170px;background:#fff;color:#c0392b;border:1px solid #f0c7c1}.na-editmode.na-cpbtn{left:auto;right:18px;background:#fff;color:#1d1d1f;border:1px solid #d2d2d7}
+  .na-editmode.on{background:#CE9C35}.na-theme.na-logout{color:#c0392b!important;border-color:#f0c7c1!important}.na-theme.na-logout svg{width:19px;height:19px}.na-editmode.na-cpbtn{left:auto;right:18px;background:#fff;color:#1d1d1f;border:1px solid #d2d2d7}
   .na-ebar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;grid-column:1/-1;width:100%;direction:rtl}
   .na-ebar button{min-height:34px;padding:0 14px;border-radius:999px;border:1.5px dashed #CE9C35;background:#fff8e8;color:#8a5a16;font:700 13.5px Qomra,Tahoma,sans-serif;cursor:pointer}
   .na-ebar button[data-a=ed]{background:#CE9C35;color:#fff;border-style:solid}
@@ -180,6 +181,38 @@
 
   async function sha(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
 
+  /* ---------- password-only login: token kept encrypted in vault.json ---------- */
+  const u8 = s => new TextEncoder().encode(s);
+  const toB = b => btoa(String.fromCharCode(...new Uint8Array(b)));
+  const fromB = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  async function kdf(pw, salt, iter) { const base = await crypto.subtle.importKey('raw', u8(pw), 'PBKDF2', false, ['deriveKey']); return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']); }
+  async function getVault() { try { const r = await fetch('vault.json?t=' + Date.now(), { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch (_) { return null; } }
+  async function unlock(pw, v) { for (const e of (v.entries || [])) { try { const k = await kdf(pw, fromB(e.salt), e.iter); const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB(e.iv) }, k, fromB(e.ct)); return new TextDecoder().decode(pt); } catch (_) {} } return null; }
+  async function saveVault(pw, token) {
+    const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), iter = 600000;
+    const k = await kdf(pw, salt, iter); const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k, u8(token));
+    const body = JSON.stringify({ note: 'مفتاح النشر مشفّر بكلمة مرور الأدمن (AES-GCM + PBKDF2). لا تحذف هذا الملف.', entries: [{ who: 'admin', salt: toB(salt), iv: toB(iv), iter, ct: toB(ct) }] }, null, 1);
+    const h = { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' }; const api = `https://api.github.com/repos/${REPO}/contents/vault.json`;
+    const g = await fetch(api + '?ref=' + BRANCH, { headers: h }); if (g.status === 401) throw new Error('المفتاح غير صالح');
+    const sha0 = g.ok ? (await g.json()).sha : undefined;
+    const p = await fetch(api, { method: 'PUT', headers: h, body: JSON.stringify({ message: 'تحديث كلمة مرور الدخول', content: b64(body), sha: sha0, branch: BRANCH }) });
+    if (!p.ok) { const j = await p.json().catch(() => ({})); throw new Error(j.message || p.status); }
+  }
+  function vaultForm(title, intro, then) {
+    const ov = document.createElement('div'); ov.className = 'na-ov';
+    ov.innerHTML = `<form class="na-box" style="width:min(480px,100%)"><h2>${title}</h2><p>${intro}</p><input class="na-in" style="letter-spacing:0;font-size:17px" type="password" autocomplete="new-password" placeholder="كلمة المرور الجديدة" data-p1><input class="na-in" style="letter-spacing:0;font-size:17px;margin-top:8px" type="password" autocomplete="new-password" placeholder="أعد كتابتها" data-p2><div class="na-err"></div><div class="na-row"><button class="na-btn" type="submit">حفظ</button><button class="na-btn ghost" type="button" data-x>لاحقاً</button></div></form>`;
+    document.body.appendChild(ov); ov.querySelector('[data-p1]').focus(); ov.querySelector('[data-x]').onclick = () => ov.remove();
+    ov.querySelector('form').onsubmit = async e => { e.preventDefault(); const p1 = ov.querySelector('[data-p1]').value, p2 = ov.querySelector('[data-p2]').value, err = ov.querySelector('.na-err');
+      if (p1.length < 12) { err.textContent = 'اجعلها 12 حرفاً أو رقماً على الأقل، مثل جملة قصيرة تحفظها.'; return; } if (p1 !== p2) { err.textContent = 'الكلمتان غير متطابقتين'; return; }
+      const t = tok(); if (!t) { err.textContent = 'لا يوجد مفتاح GitHub في هذا المتصفح بعد.'; return; }
+      err.textContent = 'جارٍ الحفظ…'; try { await saveVault(p1, t); ov.remove(); toast('تم. من الآن ادخل من أي جهاز بكلمة المرور الجديدة فقط (بعد دقيقة).', 9000); if (then) then(); } catch (x) { err.textContent = 'تعذر الحفظ: ' + x.message; } };
+  }
+  async function offerVault() {
+    const v = await getVault(); if (v && (v.entries || []).length) return;
+    const go = () => vaultForm('الدخول بكلمة مرور فقط', 'اختر كلمة مرور قوية (12 حرفاً على الأقل). بعدها تدخل من أي جهاز بكلمة المرور فقط، بدون لصق مفتاح GitHub. احفظها جيداً.');
+    if (tok()) go(); else askToken(go);
+  }
+
   /* ---------- 5 taps on the logo ---------- */
   function bindLogo() {
     let taps = [], navT;
@@ -194,11 +227,16 @@
 
   function askPass() {
     const ov = document.createElement('div'); ov.className = 'na-ov';
-    ov.innerHTML = `<form class="na-box"><h2>دخول الأدمن</h2><p>أدخل كلمة المرور لفتح لوحة التعديل.</p><input class="na-in" type="password" inputmode="numeric" autocomplete="off" aria-label="كلمة المرور"><div class="na-err"></div><div class="na-row"><button class="na-btn" type="submit">دخول</button><button class="na-btn ghost" type="button" data-x>إلغاء</button></div></form>`;
+    ov.innerHTML = `<form class="na-box"><h2>دخول الأدمن</h2><p>أدخل كلمة المرور لفتح لوحة التعديل.</p><input class="na-in" type="password" autocomplete="off" aria-label="كلمة المرور"><div class="na-err"></div><div class="na-row"><button class="na-btn" type="submit">دخول</button><button class="na-btn ghost" type="button" data-x>إلغاء</button></div></form>`;
     document.body.appendChild(ov);
     const f = ov.querySelector('form'), inp = ov.querySelector('input'); inp.focus();
     ov.querySelector('[data-x]').onclick = () => ov.remove();
-    f.onsubmit = async e => { e.preventDefault(); if (await sha(inp.value.trim()) === PASS_HASH) { ss.set('na-ok', '1'); ov.remove(); document.body.dataset.adminFull != null ? openPanel() : goInline(); } else { ov.querySelector('.na-err').textContent = 'كلمة المرور غير صحيحة'; inp.select(); } };
+    f.onsubmit = async e => { e.preventDefault(); const pw = inp.value.trim(); if (!pw) return; const err = ov.querySelector('.na-err'); err.textContent = 'جارٍ التحقق…';
+      const proceed = () => { ss.set('na-ok', '1'); ov.remove(); document.body.dataset.adminFull != null ? openPanel() : goInline(); };
+      const v = await getVault();
+      if (v && (v.entries || []).length) { const t = await unlock(pw, v); if (t) { ss.set('na-token', t); ss.del('na-me'); return proceed(); } err.textContent = 'كلمة المرور غير صحيحة'; inp.select(); return; }
+      if (await sha(pw) === PASS_HASH) { proceed(); setTimeout(offerVault, 1200); return; }
+      err.textContent = 'كلمة المرور غير صحيحة'; inp.select(); };
   }
 
   /* ---------- generic editor ---------- */
@@ -248,12 +286,12 @@
         const data = String(rd.result); b._pv = data; show(data);
         const ext = (f.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
         const path = 'img/up/' + Date.now() + '.' + ext;
-        try { const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, { method: 'PUT', headers: { Authorization: 'Bearer ' + ls.get('na-token'), Accept: 'application/vnd.github+json' }, body: JSON.stringify({ message: 'صورة من لوحة الأدمن', content: data.split(',')[1], branch: await workBranch() }) });
+        try { const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, { method: 'PUT', headers: { Authorization: 'Bearer ' + tok(), Accept: 'application/vnd.github+json' }, body: JSON.stringify({ message: 'صورة من لوحة الأدمن', content: data.split(',')[1], branch: await workBranch() }) });
           if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.message || r.status); }
           b.src = path; st.textContent = 'رُفعت: ' + path + ' — اضغط «حفظ ونشر» لحفظ مكانها وتعليقها'; up.firstChild.textContent = 'تغيير الصورة'; dirty();
         } catch (e) { st.textContent = 'تعذر رفع الصورة: ' + e.message; }
       }; rd.readAsDataURL(f); };
-      ls.get('na-token') ? go() : askToken(go); };
+      tok() ? go() : askToken(go); };
     right.append(lab, ta(b.x || '', v => b.x = v), up, st);
     if (b.src) { const rm = document.createElement('button'); rm.type = 'button'; rm.className = 'na-s del'; rm.style.cssText = 'margin-inline-start:8px;padding:0 10px'; rm.textContent = 'إزالة الصورة'; rm.onclick = () => { b.src = ''; delete b._pv; dirty(); rerender(); }; right.appendChild(rm); }
     w.append(pv, right); return w;
@@ -341,11 +379,11 @@
     return bar;
   }
   async function uploadFile(f) {
-    if (!ls.get('na-token')) await new Promise(r => askToken(r));
+    if (!tok()) await new Promise(r => askToken(r));
     const data = await new Promise(r => { const rd = new FileReader(); rd.onload = () => r(String(rd.result)); rd.readAsDataURL(f); });
     const ext = (f.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
     const path = 'img/up/' + Date.now() + '.' + ext;
-    const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, { method: 'PUT', headers: { Authorization: 'Bearer ' + ls.get('na-token'), Accept: 'application/vnd.github+json' }, body: JSON.stringify({ message: 'صورة من لوحة الأدمن', content: data.split(',')[1], branch: await workBranch() }) });
+    const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, { method: 'PUT', headers: { Authorization: 'Bearer ' + tok(), Accept: 'application/vnd.github+json' }, body: JSON.stringify({ message: 'صورة من لوحة الأدمن', content: data.split(',')[1], branch: await workBranch() }) });
     if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.message || r.status); }
     return { path, data };
   }
@@ -479,7 +517,7 @@
   }
   async function openPanel() {
     if (panel) return;
-    if (!ls.get('na-token')) return askToken(openPanel);
+    if (!tok()) return askToken(openPanel);
     try { await whoami(); } catch (e) { toast('تعذر التحقق من حسابك على GitHub: ' + e.message, 7000); return; }
     if (ME.role === 'none') { toast(`حسابك (${ME.login}) غير مضاف كمساعد. اطلب من المدير إضافتك.`, 8000); return; }
     for (const [f] of FILES) { try { data[f] = JSON.parse(JSON.stringify(await load(f))); } catch (e) { data[f] = null; } }
@@ -495,7 +533,7 @@
     panel.querySelector('[data-close]').onclick = () => { if (document.body.dataset.adminFull != null) { location.href = 'index.html'; return; } panel.remove(); panel = null; document.body.style.overflow = ''; };
     panel.querySelector('[data-prev]').onclick = () => { FILES.forEach(([f]) => { if (data[f]) ss.set('draft:' + f, JSON.stringify(data[f], (k, v) => k === '_pv' ? undefined : v)); }); location.reload(); };
     panel.querySelector('[data-key]').onclick = askToken;
-    panel.querySelector('[data-logout]').onclick = () => { const lo = document.querySelector('.na-logout'); if (lo) return lo.click(); if (!confirm('الخروج من حساب الأدمن في هذا المتصفح؟')) return; ['na-ok', 'na-edit', 'na-role', 'na-me', 'na-branch'].forEach(k => ss.del(k)); if (ls.get('na-token') && confirm('حذف مفتاح GitHub من هذا المتصفح أيضاً؟')) ls.del('na-token'); location.href = document.body.dataset.adminFull != null ? 'index.html' : location.href; };
+    panel.querySelector('[data-logout]').onclick = () => { const lo = document.querySelector('.na-logout'); if (lo) return lo.click(); if (!confirm('الخروج من حساب الأدمن في هذا المتصفح؟')) return; ['na-ok', 'na-edit', 'na-role', 'na-me', 'na-branch', 'na-token'].forEach(k => ss.del(k)); if (tok() && confirm('حذف مفتاح GitHub من هذا المتصفح أيضاً؟')) ls.del('na-token'); location.href = document.body.dataset.adminFull != null ? 'index.html' : location.href; };
     const inl = panel.querySelector('[data-inline]'); if (inl) inl.onclick = () => { if (changed.size && !confirm('عندك تعديلات لم تُنشر في اللوحة. المتابعة بدونها؟')) return; panel.remove(); panel = null; document.body.style.overflow = ''; ss.set('na-edit', '1'); editToggle(); startEdit(); const b = document.querySelector('.na-editmode'); if (b) { b.innerHTML = '✓ إنهاء التعديل'; b.classList.add('on'); } toast('وضع التعديل: ✎ بجانب النصوص، و✎ ✕ فوق العناصر، و«＋ إضافة» تحت القوائم', 7000); };
     panel.querySelector('[data-pub]').onclick = publish;
     if (FILES.some(([f]) => ss.get('draft:' + f))) { FILES.forEach(([f]) => { if (ss.get('draft:' + f)) changed.add(f); }); const s = panel.querySelector('[data-state]'); s.textContent = 'تعديلات غير منشورة'; }
@@ -504,7 +542,7 @@
 
   function askToken(then) {
     const ov = document.createElement('div'); ov.className = 'na-ov';
-    ov.innerHTML = `<form class="na-box" style="width:min(520px,100%)"><h2>مفتاح GitHub</h2><div class="na-help">يُحفظ المفتاح في هذا المتصفح فقط، ولا يُرسل إلا إلى GitHub. لإنشائه:<ol><li>GitHub ← Settings ← Developer settings ← Personal access tokens ← Fine-grained tokens ← Generate new token.</li><li>في Repository access اختر Only select repositories ثم <b>naim-apple-sample</b>.</li><li>في Permissions اجعل <b>Contents</b> و<b>Pull requests</b> على Read and write، و<b>Administration</b> على Read and write (لإضافة المساعدين والحماية).</li><li>انسخ المفتاح والصقه هنا.</li></ol><b>للمساعد:</b> مفتاح من نوع <b>Tokens (classic)</b> بصلاحية <b>public_repo</b> فقط، بعد قبول دعوة المشاركة في المستودع.</div><input class="na-in" style="letter-spacing:0;font-size:15px" type="password" autocomplete="off" placeholder="github_pat_…" aria-label="مفتاح GitHub"><div class="na-err"></div><div class="na-row"><button class="na-btn" type="submit">حفظ المفتاح</button><button class="na-btn ghost" type="button" data-del>حذف المفتاح المحفوظ</button><button class="na-btn ghost" type="button" data-x>إلغاء</button></div></form>`;
+    ov.innerHTML = `<form class="na-box" style="width:min(520px,100%)"><h2>مفتاح GitHub</h2><div class="na-help"><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="display:inline-block;margin-bottom:8px;font-weight:700;color:#B8862B">افتح صفحة إنشاء المفتاح في GitHub ↗</a><br>يُحفظ المفتاح في هذا المتصفح فقط، ولا يُرسل إلا إلى GitHub. لإنشائه:<ol><li>GitHub ← Settings ← Developer settings ← Personal access tokens ← Fine-grained tokens ← Generate new token.</li><li>في Repository access اختر Only select repositories ثم <b>naim-apple-sample</b>.</li><li>في Permissions اجعل <b>Contents</b> و<b>Pull requests</b> على Read and write، و<b>Administration</b> على Read and write (لإضافة المساعدين والحماية).</li><li>انسخ المفتاح والصقه هنا.</li></ol><b>للمساعد:</b> مفتاح من نوع <b>Tokens (classic)</b> بصلاحية <b>public_repo</b> فقط، بعد قبول دعوة المشاركة في المستودع.</div><input class="na-in" style="letter-spacing:0;font-size:15px" type="password" autocomplete="off" placeholder="github_pat_…" aria-label="مفتاح GitHub"><div class="na-err"></div><div class="na-row"><button class="na-btn" type="submit">حفظ المفتاح</button><button class="na-btn ghost" type="button" data-del>حذف المفتاح المحفوظ</button><button class="na-btn ghost" type="button" data-x>إلغاء</button></div></form>`;
     document.body.appendChild(ov);
     const inp = ov.querySelector('input'); inp.focus();
     ov.querySelector('[data-x]').onclick = () => ov.remove();
@@ -514,7 +552,7 @@
 
   const b64 = s => { const bytes = new TextEncoder().encode(s); let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b)); return btoa(bin); };
   async function publish() {
-    const tok = ls.get('na-token'); if (!tok) return askToken(publish);
+    const tok = tok(); if (!tok) return askToken(publish);
     if (ME.role === 'assistant') return submitRequest();
     const files = [...changed].filter(f => data[f] || cache[f]); if (!files.length) return toast('لا توجد تعديلات للنشر');
     const st = (panel && panel.querySelector('[data-state]')) || { set textContent(v) {} }; st.textContent = 'جارٍ النشر…';
@@ -565,7 +603,7 @@
           const T = typeof readKey === 'string' ? { file: 'content.json', get: X => (X.reads || {})[readKey] } : readKey.path ? { file: readKey.file, get: X => { let o = X; for (const k of readKey.path.slice(0, -1)) { if (o == null) return null; o = o[k]; } if (!o) return null; const last = readKey.path[readKey.path.length - 1]; o[last] = o[last] || []; return { get a() { return o[last]; }, set a(v) { o[last] = v; } }; } } : { file: readKey.file, get: X => { X.items = X.items || {}; return X.items[readKey.key] || (X.items[readKey.key] = { a: [] }); } };
           const C = await load(T.file); const r = T.get(C); if (!r) throw new Error('القسم غير موجود');
           r.a = r.a || []; got.forEach(g => r.a.push({ t: 'img', x: g.ta.value.trim(), src: g.path }));
-          const tok = ls.get('na-token'), api = `https://api.github.com/repos/${REPO}/contents/${T.file}`, h = { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json' };
+          const tok = tok(), api = `https://api.github.com/repos/${REPO}/contents/${T.file}`, h = { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json' };
           const g0 = await fetch(api + '?ref=' + BRANCH, { headers: h }); if (g0.status === 401) throw new Error('المفتاح غير صالح أو انتهت صلاحيته');
           let base = C;
           if (g0.ok) { const j = await g0.json(); try { const remote = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g, '')), c => c.charCodeAt(0)))); const rr = T.get(remote); if (rr) { rr.a = rr.a || []; got.forEach(g => rr.a.push({ t: 'img', x: g.ta.value.trim(), src: g.path })); base = remote; } } catch (_) {} var sh = j.sha; }
@@ -594,7 +632,7 @@
   let ME = { role: 'admin', login: '', name: '', perm: null };
   const SECTIONS_ALL = () => [...new Set(NAV.map(n => n.group))].filter(g => g !== 'الإدارة' && g !== 'حسابي');
   const gh = async (path, opt = {}) => {
-    const r = await fetch('https://api.github.com' + path, { ...opt, headers: { Authorization: 'Bearer ' + ls.get('na-token'), Accept: 'application/vnd.github+json', ...(opt.headers || {}) } });
+    const r = await fetch('https://api.github.com' + path, { ...opt, headers: { Authorization: 'Bearer ' + tok(), Accept: 'application/vnd.github+json', ...(opt.headers || {}) } });
     if (r.status === 401) throw new Error('المفتاح غير صالح أو انتهت صلاحيته');
     const j = r.status === 204 ? {} : await r.json().catch(() => ({}));
     if (!r.ok) { const e = new Error(j.message || String(r.status)); e.status = r.status; throw e; }
@@ -787,12 +825,12 @@
     return c;
   }
   function passView() {
-    const c = card('تغيير كلمة المرور', 'كلمة المرور التي تُطلب عند دخول اللوحة (للجميع). الحماية الحقيقية هي مفتاح GitHub، وكلمة المرور طبقة أولى فقط.');
-    c.insertAdjacentHTML('beforeend', '<label class="na-fd"><span>كلمة المرور الجديدة (6 أحرف أو أكثر)</span><input class="na-in2" type="password" autocomplete="new-password" data-p1></label><label class="na-fd"><span>أعد كتابتها</span><input class="na-in2" type="password" autocomplete="new-password" data-p2></label>');
-    const b = document.createElement('button'); b.className = 'na-btn'; b.type = 'button'; b.textContent = 'حفظ كلمة المرور';
-    b.onclick = async () => { const p1 = c.querySelector('[data-p1]').value.trim(), p2 = c.querySelector('[data-p2]').value.trim(); if (p1.length < 6) return toast('كلمة المرور قصيرة'); if (p1 !== p2) return toast('الكلمتان غير متطابقتين'); b.disabled = true;
-      try { const h = await sha(p1); const f = await gh(`/repos/${REPO}/contents/admin.js?ref=${BRANCH}`); const src = new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\n/g, '')), x => x.charCodeAt(0))); const nsrc = src.replace(/const PASS_HASH = '[0-9a-f]{64}';/, `const PASS_HASH = '${h}';`); if (nsrc === src) throw new Error('لم يُعثر على موضع كلمة المرور'); await gh(`/repos/${REPO}/contents/admin.js`, { method: 'PUT', body: JSON.stringify({ message: 'تغيير كلمة مرور لوحة التحكم', content: b64(nsrc), sha: f.sha, branch: BRANCH }) }); toast('تغيّرت كلمة المرور. تسري خلال دقيقة تقريباً.', 7000); c.querySelectorAll('input').forEach(i => i.value = ''); } catch (e) { toast('تعذر الحفظ: ' + e.message, 8000); } b.disabled = false; };
-    c.appendChild(b); return c;
+    const c = card('كلمة مرور الدخول', 'هذه كلمة المرور التي تدخل بها من أي جهاز (الشعار 5 مرات). تغييرها يعيد تشفير مفتاح النشر بها.');
+    const b = document.createElement('button'); b.className = 'na-btn'; b.type = 'button'; b.textContent = 'تغيير كلمة المرور';
+    b.onclick = () => vaultForm('تغيير كلمة مرور الدخول', 'اختر كلمة مرور قوية (12 حرفاً على الأقل). القديمة تتوقف عن العمل بعد الحفظ.');
+    const k = document.createElement('button'); k.className = 'na-btn ghost'; k.type = 'button'; k.textContent = 'استبدال مفتاح GitHub (عند انتهاء صلاحيته)';
+    k.onclick = () => askToken(() => vaultForm('حفظ المفتاح الجديد', 'اكتب كلمة مرور الدخول (الحالية أو جديدة) ليُحفظ المفتاح الجديد مشفّراً بها.'));
+    const row = document.createElement('div'); row.className = 'na-row'; row.append(b, k); c.appendChild(row); return c;
   }
   function backupView() {
     const c = card('النسخ الاحتياطي', 'تنزيل نسخة من كل محتوى الموقع (النصوص والأبواب والعوائل والمناطق والصلاحيات) في ملف واحد. الصور نفسها محفوظة في GitHub.');
@@ -850,7 +888,7 @@
   function startEdit() { document.body.classList.add('na-editing'); paintBars(); paintAdds(); paintPens(); }
 
   async function goInline() {
-    if (!ls.get('na-token')) return askToken(goInline);
+    if (!tok()) return askToken(goInline);
     try { await whoami(); } catch (e) { return toast('تعذر التحقق من حسابك على GitHub: ' + e.message, 7000); }
     if (ME.role === 'none') return toast(`حسابك (${ME.login}) غير مضاف كمساعد`, 7000);
     ss.set('na-edit', '1'); editToggle(); startEdit();
@@ -861,22 +899,22 @@
     let b = document.querySelector('.na-editmode');
     if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'na-editmode'; document.body.appendChild(b);
       const cp = document.createElement('button'); cp.type = 'button'; cp.className = 'na-editmode na-cpbtn'; cp.textContent = '⚙ لوحة التحكم'; cp.onclick = () => openPanel(); document.body.appendChild(cp);
-      const lo = document.createElement('button'); lo.type = 'button'; lo.className = 'na-editmode na-logout'; lo.textContent = 'خروج'; lo.title = 'الخروج من حساب الأدمن';
+      const lo = document.createElement('button'); lo.type = 'button'; lo.className = 'na-theme na-logout'; lo.title = 'الخروج من حساب الأدمن'; lo.setAttribute('aria-label', 'خروج'); lo.innerHTML = '<svg viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg>';
       lo.onclick = () => { const unsaved = FILES.some(([f]) => ss.get('draft:' + f)); if (!confirm('الخروج من حساب الأدمن في هذا المتصفح؟' + (unsaved ? '\nتنبيه: عندك تعديلات معاينة غير منشورة وستضيع.' : ''))) return;
-        ['na-ok', 'na-edit', 'na-role', 'na-me', 'na-branch'].forEach(k => ss.del(k)); FILES.forEach(([f]) => ss.del('draft:' + f));
-        if (ls.get('na-token') && confirm('هل تريد أيضاً حذف مفتاح GitHub من هذا المتصفح؟ (اختر «موافق» إذا كان الجهاز ليس جهازك)')) ls.del('na-token');
-        location.reload(); }; document.body.appendChild(lo);
+        ['na-ok', 'na-edit', 'na-role', 'na-me', 'na-branch', 'na-token'].forEach(k => ss.del(k)); FILES.forEach(([f]) => ss.del('draft:' + f));
+        if (tok() && confirm('هل تريد أيضاً حذف مفتاح GitHub من هذا المتصفح؟ (اختر «موافق» إذا كان الجهاز ليس جهازك)')) ls.del('na-token');
+        location.reload(); }; const nw = document.querySelector('nav.top .wrap'); (nw || document.body).appendChild(lo);
       b.onclick = async () => { if (ss.get('na-edit') === '1') { ss.set('na-edit', '0'); document.body.classList.remove('na-editing'); clearEdit(); paint(); return; }
-        if (!ls.get('na-token')) return askToken(() => b.click());
+        if (!tok()) return askToken(() => b.click());
         try { await whoami(); } catch (e) { return toast('تعذر التحقق من حسابك: ' + e.message, 7000); }
         if (ME.role === 'none') return toast('حسابك غير مضاف كمساعد', 6000);
         ss.set('na-edit', '1'); startEdit(); paint(); toast('وضع التعديل: اضغط ✎ بجانب أي نص، أو أزرار «＋ كتابة / ＋ عنوان / ＋ صور» فوق الأقسام', 7000); }; }
-    if (ss.get('na-edit') == null && ls.get('na-token')) ss.set('na-edit', '1');
+    if (ss.get('na-edit') == null && tok()) ss.set('na-edit', '1');
     const paint = () => { const on = ss.get('na-edit') === '1'; b.innerHTML = on ? '✓ إنهاء التعديل' : '✎ وضع التعديل'; b.classList.toggle('on', on); };
     paint(); if (ss.get('na-edit') === '1') { whoami().catch(() => {}); startEdit(); }
   }
   async function openDrawer(t, action) {
-    if (!ls.get('na-token')) return askToken(() => openDrawer(t, action));
+    if (!tok()) return askToken(() => openDrawer(t, action));
     try { await whoami(); } catch (_) {}
     let file = t.file, path = t.path;
     if (t.arr || t.obj) { const p = findPath(t.arr || t.obj); if (!p) return toast('تعذر تحديد مكان هذا القسم في البيانات'); [file, path] = p; }
@@ -944,7 +982,7 @@
     });
   }
   async function listAct(kind, v, obj) {
-    if (!ls.get('na-token')) return askToken(() => listAct(kind, v, obj));
+    if (!tok()) return askToken(() => listAct(kind, v, obj));
     try { await whoami(); } catch (_) {}
     const nm = o => (o && (o.name || o.title || o.item || o.x)) || '';
     if (kind === 'edit') return openDrawer({ obj, title: 'تعديل ' + v.label + (nm(obj) ? ': ' + nm(obj) : '') });
