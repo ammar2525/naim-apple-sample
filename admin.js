@@ -883,6 +883,13 @@
     drawerRender = () => { const keep = body.scrollTop; body.innerHTML = ''; let ed;
       if (Array.isArray(target)) ed = isBlocks(target) ? docEd(target) : edNode(target, '');
       else if (target && 'value' in target) { ed = document.createElement('div'); ed.className = 'na-f'; ed.innerHTML = `<div class="na-lg">${esc(target.label || '')}</div>`; ed.appendChild(ta(target.value, v => target.value = v)); }
+      else if (target && typeof target === 'object' && Array.isArray(target.a)) { ed = document.createElement('div');
+        const OL = { name: 'الاسم', title: 'الصفة أو اللقب', born: 'الميلاد', died: 'الوفاة', job: 'المهنة', place: 'السكن / الفريج', sub: 'النبذة المختصرة', ref: 'المرجع', item: 'العنوان', ch: 'الباب' };
+        const c = document.createElement('div'); c.className = 'na-card';
+        Object.keys(target).forEach(k => { if (k === 'a' || typeof target[k] !== 'string') return; if (k === 'region') { const l = document.createElement('div'); l.className = 'na-lg'; l.textContent = 'المنطقة'; c.append(l, regSel(target[k], v => target[k] = v)); return; } c.appendChild(field(OL[k] || LBL[k] || k, () => target[k], v => target[k] = v, { input: k !== 'sub' })); });
+        if ('region' in target && typeof target.region === 'string') {}
+        const h = document.createElement('h4'); h.textContent = 'النبذة والصور والفقرات'; h.style.margin = '18px 0 6px';
+        c.append(h, docEd(target.a)); ed.appendChild(c); }
       else ed = edNode(target, '');
       body.appendChild(ed); applyPerm(body); body.scrollTop = keep; d.querySelector('[data-dst]').textContent = changed.size ? 'تعديلات غير منشورة' : ''; };
     const close = () => { if (changed.size && !confirm('عندك تعديلات لم تُنشر. إغلاق بدون حفظ؟')) return; d.remove(); drawerRender = null; };
@@ -931,7 +938,7 @@
     }
     if (kind === 'add') {
       const p = findPath(v.arr); if (!p) return toast('تعذر تحديد مكان القائمة');
-      const parr = await targetIn(p[0], p[1]); const n = blank(parr[0] || { name: '', sub: '', a: [] }); if ('region' in n) n.region = ''; if ('a' in n && Array.isArray(n.a)) n.a = []; if ('entries' in n) n.entries = [];
+      const parr = await targetIn(p[0], p[1]); const n = v.opts.template ? v.opts.template() : blank(parr[0] || { name: '', sub: '', a: [] }); if (!v.opts.template) { if ('region' in n) n.region = ''; if ('a' in n && Array.isArray(n.a)) n.a = []; if ('entries' in n) n.entries = []; }
       parr.push(n); curFile = p[0]; dirty();
       return openDrawer({ file: p[0], path: [...p[1], parr.length - 1], title: 'إضافة ' + v.label });
     }
