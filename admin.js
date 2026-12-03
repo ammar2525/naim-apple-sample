@@ -118,6 +118,7 @@
   .na-ebar button[data-a=img]{border-color:#3F8F3A;color:#2f7a2b;background:#eef7ed}
   .na-pens{position:fixed;inset:0;pointer-events:none;z-index:85}
   .na-pen{position:fixed;pointer-events:auto;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:#CE9C35;color:#fff;font:700 14px/1 system-ui,Arial;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.35);padding:0}
+  .na-pen.na-sm{width:20px;height:20px;font-size:10px;border-width:1.5px}.na-pen.na-pdel{background:#c0392b}.na-addrow{margin:10px 0;grid-column:1/-1}.na-addrow button{min-height:38px;padding:0 18px;border-radius:999px;border:1.5px dashed #3F8F3A;background:#eef7ed;color:#2f7a2b;font:700 14px Qomra,Tahoma,sans-serif;cursor:pointer}
   .na-pen:hover{transform:scale(1.15);background:#8a5a16}
   body.na-editing [data-k],body.na-editing [data-u]{outline:1.5px dashed rgba(206,156,53,.6);outline-offset:3px;border-radius:4px}
   .na-drawer{position:fixed;top:0;bottom:0;right:0;width:min(560px,100%);z-index:120;background:#f5f5f7;color:#1d1d1f;font-family:Qomra,Tahoma,sans-serif;direction:rtl;display:grid;grid-template-rows:auto minmax(0,1fr) auto;box-shadow:-20px 0 50px -20px rgba(0,0,0,.5);animation:naIn .25s ease}
@@ -126,7 +127,7 @@
   .na-dx{width:38px;height:38px;border-radius:50%;border:0;background:#2a2b31;color:#fff;font-size:16px;cursor:pointer}
   .na-dbody{overflow-y:auto;padding:14px 16px 40px}
   .na-drawer footer{display:flex;gap:8px;align-items:center;justify-content:flex-end;padding:12px 16px;background:#fff;border-top:1px solid #d2d2d7}.na-drawer footer small{margin-inline-end:auto;color:#D35400}
-  @media print{.na-theme,.na-print,.na-editmode,.na-ebar,.na-pens,.na-msg,nav.top .ln{display:none!important}.rv{opacity:1!important;transform:none!important}
+  @media print{.na-theme,.na-print,.na-editmode,.na-ebar,.na-pens,.na-addrow,.na-msg,nav.top .ln{display:none!important}.rv{opacity:1!important;transform:none!important}
     body.na-ps .na-psheet{position:static!important;background:#fff!important;display:block!important}
     body.na-ps .na-psheet *{position:static!important;max-height:none!important;height:auto!important;overflow:visible!important;transform:none!important;box-shadow:none!important}
     body.na-ps .na-psheet button,.na-sprint{display:none!important}}
@@ -830,20 +831,20 @@
       bar.onclick = e => { const b = e.target.closest('button[data-a]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const dlg = el.closest('#rsheet,#sheet'); const h = dlg && dlg.querySelector('#rsT,#shTitle'); const sec = el.closest('section'); const sh2 = sec && sec.querySelector('h2'); openDrawer({ arr: v.arr, title: v.title || (h && h.textContent) || (sh2 && sh2.textContent) || 'هذا القسم' }, b.dataset.a); };
     });
   }
-  function clearEdit() { document.querySelectorAll('.na-ebar,.na-pens').forEach(x => x.remove()); }
+  function clearEdit() { document.querySelectorAll('.na-ebar,.na-pens,.na-addrow').forEach(x => x.remove()); }
   let pensRaf = 0;
   function paintPens() {
     let box = document.querySelector('.na-pens'); if (!box) { box = document.createElement('div'); box.className = 'na-pens'; document.body.appendChild(box); }
     const T = ((pageObjs['content.json'] || {}).texts) || {}; const U = ((pageObjs[pageFile] || {}).ui) || {};
     const els = [...document.querySelectorAll('[data-k],[data-u]')].filter(el => !el.closest('.na-panel,.na-drawer,.na-ov') && (el.dataset.k ? T[el.dataset.k] : U[el.dataset.u]));
-    box.innerHTML = '';
+    box.innerHTML = ''; itemPens(box);
     els.forEach(el => { const r = el.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > innerHeight) return; const top = document.elementFromPoint(Math.min(innerWidth - 1, Math.max(0, r.left + r.width / 2)), Math.min(innerHeight - 1, Math.max(0, r.top + Math.min(r.height / 2, 12)))); if (top && !el.contains(top) && !top.contains(el)) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'na-pen'; b.title = 'تعديل النص'; b.textContent = '✎'; b.style.top = Math.max(2, r.top - 10) + 'px'; b.style.left = Math.max(2, r.right - 12) + 'px';
       b.onclick = e => { e.preventDefault(); e.stopPropagation(); el.dataset.k ? openDrawer({ file: 'content.json', path: ['texts', el.dataset.k], title: T[el.dataset.k].label }) : openDrawer({ file: pageFile, path: ['ui', el.dataset.u], title: U[el.dataset.u].label }); }; box.appendChild(b); });
   }
   const repaint = () => { if (!ss.get('na-edit')) return; cancelAnimationFrame(pensRaf); pensRaf = requestAnimationFrame(paintPens); };
   addEventListener('scroll', repaint, { passive: true, capture: true }); addEventListener('resize', repaint);
   setInterval(repaint, 1500);
-  function startEdit() { document.body.classList.add('na-editing'); paintBars(); paintPens(); }
+  function startEdit() { document.body.classList.add('na-editing'); paintBars(); paintAdds(); paintPens(); }
   function editToggle() {
     if (!ss.get('na-ok')) return;
     let b = document.querySelector('.na-editmode');
@@ -860,7 +861,7 @@
     if (!ls.get('na-token')) return askToken(() => openDrawer(t, action));
     try { await whoami(); } catch (_) {}
     let file = t.file, path = t.path;
-    if (t.arr) { const p = findPath(t.arr); if (!p) return toast('تعذر تحديد مكان هذا القسم في البيانات'); [file, path] = p; }
+    if (t.arr || t.obj) { const p = findPath(t.arr || t.obj); if (!p) return toast('تعذر تحديد مكان هذا القسم في البيانات'); [file, path] = p; }
     const target = await targetIn(file, path); curFile = file;
     document.querySelector('.na-drawer') && document.querySelector('.na-drawer').remove();
     const d = document.createElement('div'); d.className = 'na-drawer';
@@ -880,6 +881,50 @@
     if (Array.isArray(target) && (action === 'p' || action === 'h')) { target.push({ t: action, x: '' }); dirty(); drawerRender(); setTimeout(() => { const tas = body.querySelectorAll('textarea'); const last = tas[tas.length - 1]; if (last) { last.scrollIntoView({ block: 'center' }); last.focus(); } }, 60); }
     if (Array.isArray(target) && action === 'img') addImages(target, null);
   }
+  /* ---------- per-item add / edit / delete in edit mode ---------- */
+  const LISTS = new Map();
+  function list(el, sel, arr, label, getObj) { if (!el || !Array.isArray(arr)) return; LISTS.set(el, { sel, arr, label: label || 'عنصر', getObj }); if (ss.get('na-edit')) { paintAdds(); repaint(); } }
+  const can = op => ME.role !== 'assistant' || !!(ME.perm || {})[op];
+  function paintAdds() {
+    LISTS.forEach((v, el) => {
+      if (!el.isConnected) return; let row = el.nextElementSibling; if (!row || !row.classList.contains('na-addrow')) { row = document.createElement('div'); row.className = 'na-addrow'; el.after(row); }
+      row.innerHTML = can('add') ? `<button type="button">＋ إضافة ${esc(v.label)}</button>` : '';
+      row.onclick = e => { if (!e.target.closest('button')) return; e.preventDefault(); listAct('add', v); };
+    });
+  }
+  function itemPens(box) {
+    LISTS.forEach((v, host) => {
+      if (!host.isConnected) return;
+      host.querySelectorAll(v.sel).forEach(it => {
+        if (it.hidden || it.closest('[hidden]')) return; const r = it.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > innerHeight) return;
+        const top = document.elementFromPoint(Math.min(innerWidth - 1, r.left + r.width / 2), Math.min(innerHeight - 1, Math.max(0, r.top + 6))); if (top && !it.contains(top) && !top.contains(it) && !top.closest('.na-pens')) return;
+        const obj = v.getObj ? v.getObj(it) : null; if (!obj) return;
+        const mk = (cls, txt, tip, x, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'na-pen na-sm ' + cls; b.textContent = txt; b.title = tip; b.style.top = Math.max(2, r.top - 15) + 'px'; b.style.left = x + 'px'; b.onclick = e => { e.preventDefault(); e.stopPropagation(); fn(); }; box.appendChild(b); };
+        mk('', '✎', 'تعديل', Math.max(2, r.right - 22), () => listAct('edit', v, obj));
+        if (can('del')) mk('na-pdel', '✕', 'حذف', Math.max(2, r.left), () => listAct('del', v, obj));
+      });
+    });
+  }
+  async function listAct(kind, v, obj) {
+    if (!ls.get('na-token')) return askToken(() => listAct(kind, v, obj));
+    try { await whoami(); } catch (_) {}
+    const nm = o => (o && (o.name || o.title || o.item || o.x)) || '';
+    if (kind === 'edit') return openDrawer({ obj, title: 'تعديل ' + v.label + (nm(obj) ? ': ' + nm(obj) : '') });
+    if (kind === 'del') {
+      const p = findPath(obj); if (!p) return toast('تعذر تحديد مكان العنصر');
+      if (!confirm(`حذف ${v.label} «${nm(obj)}» من الموقع؟\nيمكنك التراجع قبل الضغط على «حفظ ونشر» بإغلاق اللوحة دون حفظ.`)) return;
+      const parentPath = p[1].slice(0, -1), idx = +p[1][p[1].length - 1]; const parr = await targetIn(p[0], parentPath);
+      parr.splice(idx, 1); curFile = p[0]; dirty();
+      return openDrawer({ file: p[0], path: parentPath, title: `حُذف «${nm(obj)}» — اضغط «حفظ ونشر» لتثبيت الحذف` });
+    }
+    if (kind === 'add') {
+      const p = findPath(v.arr); if (!p) return toast('تعذر تحديد مكان القائمة');
+      const parr = await targetIn(p[0], p[1]); const n = blank(parr[0] || { name: '', sub: '', a: [] }); if ('region' in n) n.region = ''; if ('a' in n && Array.isArray(n.a)) n.a = [];
+      parr.push(n); curFile = p[0]; dirty();
+      return openDrawer({ file: p[0], path: [...p[1], parr.length - 1], title: 'إضافة ' + v.label });
+    }
+  }
+
   /* ---------- print ---------- */
   function printBtn() {
     const wrap = document.querySelector('nav.top .wrap'); if (!wrap || wrap.querySelector('.na-print')) return;
@@ -910,5 +955,5 @@
     addEventListener('afterprint', done); setTimeout(() => { try { print(); } catch (e) { done(); toast('تعذر فتح نافذة الطباعة في هذا المتصفح. جرّب Chrome أو Safari، أو اضغط Ctrl+P.', 8000); } }, 50);
   }
 
-  window.NA = { load, edit, print: doPrint, apply, isAdmin: () => !!ss.get('na-ok'), quickUpload, open: () => (ss.get('na-ok') ? openPanel() : askPass()), init: () => { bindLogo(); themeBtn(); printBtn(); editToggle(); if (ss.get('na-ok') && FILES.some(([f]) => ss.get('draft:' + f))) { const d = document.createElement('div'); d.className = 'na-msg'; d.style.cssText = 'display:flex;align-items:center;gap:12px'; d.innerHTML = '<span>تعرض الصفحة تعديلاتك غير المنشورة — للمعاينة فقط</span><button type="button" style="border:0;border-radius:999px;padding:6px 14px;background:#CE9C35;color:#fff;font:inherit;font-weight:700;cursor:pointer">اعرض المنشور</button>'; d.querySelector('button').onclick = () => { if (!confirm('سيُلغى عرض التعديلات غير المنشورة في هذا المتصفح وتعود الصفحة للنسخة المنشورة. التعديلات غير المنشورة ستضيع. متابعة؟')) return; FILES.forEach(([f]) => ss.del('draft:' + f)); location.reload(); }; document.body.appendChild(d); setTimeout(() => d.remove(), 12000); } } };
+  window.NA = { load, edit, list, print: doPrint, apply, isAdmin: () => !!ss.get('na-ok'), quickUpload, open: () => (ss.get('na-ok') ? openPanel() : askPass()), init: () => { bindLogo(); themeBtn(); printBtn(); editToggle(); if (ss.get('na-ok') && FILES.some(([f]) => ss.get('draft:' + f))) { const d = document.createElement('div'); d.className = 'na-msg'; d.style.cssText = 'display:flex;align-items:center;gap:12px'; d.innerHTML = '<span>تعرض الصفحة تعديلاتك غير المنشورة — للمعاينة فقط</span><button type="button" style="border:0;border-radius:999px;padding:6px 14px;background:#CE9C35;color:#fff;font:inherit;font-weight:700;cursor:pointer">اعرض المنشور</button>'; d.querySelector('button').onclick = () => { if (!confirm('سيُلغى عرض التعديلات غير المنشورة في هذا المتصفح وتعود الصفحة للنسخة المنشورة. التعديلات غير المنشورة ستضيع. متابعة؟')) return; FILES.forEach(([f]) => ss.del('draft:' + f)); location.reload(); }; document.body.appendChild(d); setTimeout(() => d.remove(), 12000); } } };
 })();
