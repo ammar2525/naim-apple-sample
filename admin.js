@@ -111,7 +111,7 @@
   .na-acp .na-top{background:#17181c;color:#fff;border:0;padding:12px 18px}
   .na-acp .na-top>b{color:#e2b75a;font-size:19px}.na-acp 
   .na-editmode{position:fixed;bottom:18px;left:18px;z-index:90;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:#1d1d1f;color:#fff;font:700 15px Qomra,Tahoma,sans-serif;box-shadow:0 10px 24px -10px rgba(0,0,0,.6);cursor:pointer}
-  .na-editmode.on{background:#CE9C35}.na-editmode.na-cpbtn{left:auto;right:18px;background:#fff;color:#1d1d1f;border:1px solid #d2d2d7}
+  .na-editmode.on{background:#CE9C35}.na-editmode.na-logout{left:auto;right:170px;background:#fff;color:#c0392b;border:1px solid #f0c7c1}.na-editmode.na-cpbtn{left:auto;right:18px;background:#fff;color:#1d1d1f;border:1px solid #d2d2d7}
   .na-ebar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;grid-column:1/-1;width:100%;direction:rtl}
   .na-ebar button{min-height:34px;padding:0 14px;border-radius:999px;border:1.5px dashed #CE9C35;background:#fff8e8;color:#8a5a16;font:700 13.5px Qomra,Tahoma,sans-serif;cursor:pointer}
   .na-ebar button[data-a=ed]{background:#CE9C35;color:#fff;border-style:solid}
@@ -484,7 +484,7 @@
     if (ME.role === 'none') { toast(`حسابك (${ME.login}) غير مضاف كمساعد. اطلب من المدير إضافتك.`, 8000); return; }
     for (const [f] of FILES) { try { data[f] = JSON.parse(JSON.stringify(await load(f))); } catch (e) { data[f] = null; } }
     panel = document.createElement('div'); panel.className = 'na-panel na-v2' + (document.body.dataset.adminFull != null ? ' na-acp' : '');
-    panel.innerHTML = `<div class="na-top"><b>${ME.role === 'admin' ? 'لوحة التحكم' : 'لوحة المساعد'}</b><span class="na-who">${esc(ME.name || ME.login)} · ${ME.role === 'admin' ? 'مدير' : 'مساعد'}</span><small data-state style="color:#6e6e73"></small>${document.body.dataset.adminFull == null ? '<button class="na-btn ghost" data-inline>✎ التعديل داخل الصفحة</button>' : ''}<button class="na-btn ghost" data-prev>معاينة في الصفحة</button><button class="na-btn" data-pub>${ME.role === 'admin' ? 'حفظ ونشر' : 'إرسال للموافقة'}</button><button class="na-btn ghost" data-key>مفتاح GitHub</button><button class="na-btn dark" data-close>${document.body.dataset.adminFull != null ? 'الموقع ‹' : 'إغلاق'}</button></div>
+    panel.innerHTML = `<div class="na-top"><b>${ME.role === 'admin' ? 'لوحة التحكم' : 'لوحة المساعد'}</b><span class="na-who">${esc(ME.name || ME.login)} · ${ME.role === 'admin' ? 'مدير' : 'مساعد'}</span><small data-state style="color:#6e6e73"></small>${document.body.dataset.adminFull == null ? '<button class="na-btn ghost" data-inline>✎ التعديل داخل الصفحة</button>' : ''}<button class="na-btn ghost" data-prev>معاينة في الصفحة</button><button class="na-btn" data-pub>${ME.role === 'admin' ? 'حفظ ونشر' : 'إرسال للموافقة'}</button><button class="na-btn ghost" data-key>مفتاح GitHub</button><button class="na-btn ghost" data-logout style="color:#c0392b">خروج</button><button class="na-btn dark" data-close>${document.body.dataset.adminFull != null ? 'الموقع ‹' : 'إغلاق'}</button></div>
     <div class="na-main"><aside class="na-side"><input class="na-q" type="search" placeholder="ابحث عن قسم…" aria-label="بحث"><nav class="na-nav"></nav></aside><div class="na-body"><div class="na-ed"></div></div></div>`;
     document.body.appendChild(panel); document.body.style.overflow = 'hidden';
     buildNav();
@@ -495,6 +495,7 @@
     panel.querySelector('[data-close]').onclick = () => { if (document.body.dataset.adminFull != null) { location.href = 'index.html'; return; } panel.remove(); panel = null; document.body.style.overflow = ''; };
     panel.querySelector('[data-prev]').onclick = () => { FILES.forEach(([f]) => { if (data[f]) ss.set('draft:' + f, JSON.stringify(data[f], (k, v) => k === '_pv' ? undefined : v)); }); location.reload(); };
     panel.querySelector('[data-key]').onclick = askToken;
+    panel.querySelector('[data-logout]').onclick = () => { const lo = document.querySelector('.na-logout'); if (lo) return lo.click(); if (!confirm('الخروج من حساب الأدمن في هذا المتصفح؟')) return; ['na-ok', 'na-edit', 'na-role', 'na-me', 'na-branch'].forEach(k => ss.del(k)); if (ls.get('na-token') && confirm('حذف مفتاح GitHub من هذا المتصفح أيضاً؟')) ls.del('na-token'); location.href = document.body.dataset.adminFull != null ? 'index.html' : location.href; };
     const inl = panel.querySelector('[data-inline]'); if (inl) inl.onclick = () => { if (changed.size && !confirm('عندك تعديلات لم تُنشر في اللوحة. المتابعة بدونها؟')) return; panel.remove(); panel = null; document.body.style.overflow = ''; ss.set('na-edit', '1'); editToggle(); startEdit(); const b = document.querySelector('.na-editmode'); if (b) { b.innerHTML = '✓ إنهاء التعديل'; b.classList.add('on'); } toast('وضع التعديل: ✎ بجانب النصوص، و✎ ✕ فوق العناصر، و«＋ إضافة» تحت القوائم', 7000); };
     panel.querySelector('[data-pub]').onclick = publish;
     if (FILES.some(([f]) => ss.get('draft:' + f))) { FILES.forEach(([f]) => { if (ss.get('draft:' + f)) changed.add(f); }); const s = panel.querySelector('[data-state]'); s.textContent = 'تعديلات غير منشورة'; }
@@ -860,6 +861,11 @@
     let b = document.querySelector('.na-editmode');
     if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'na-editmode'; document.body.appendChild(b);
       const cp = document.createElement('button'); cp.type = 'button'; cp.className = 'na-editmode na-cpbtn'; cp.textContent = '⚙ لوحة التحكم'; cp.onclick = () => openPanel(); document.body.appendChild(cp);
+      const lo = document.createElement('button'); lo.type = 'button'; lo.className = 'na-editmode na-logout'; lo.textContent = 'خروج'; lo.title = 'الخروج من حساب الأدمن';
+      lo.onclick = () => { const unsaved = FILES.some(([f]) => ss.get('draft:' + f)); if (!confirm('الخروج من حساب الأدمن في هذا المتصفح؟' + (unsaved ? '\nتنبيه: عندك تعديلات معاينة غير منشورة وستضيع.' : ''))) return;
+        ['na-ok', 'na-edit', 'na-role', 'na-me', 'na-branch'].forEach(k => ss.del(k)); FILES.forEach(([f]) => ss.del('draft:' + f));
+        if (ls.get('na-token') && confirm('هل تريد أيضاً حذف مفتاح GitHub من هذا المتصفح؟ (اختر «موافق» إذا كان الجهاز ليس جهازك)')) ls.del('na-token');
+        location.reload(); }; document.body.appendChild(lo);
       b.onclick = async () => { if (ss.get('na-edit') === '1') { ss.set('na-edit', '0'); document.body.classList.remove('na-editing'); clearEdit(); paint(); return; }
         if (!ls.get('na-token')) return askToken(() => b.click());
         try { await whoami(); } catch (e) { return toast('تعذر التحقق من حسابك: ' + e.message, 7000); }
