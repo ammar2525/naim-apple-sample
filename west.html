@@ -242,7 +242,7 @@ details.x,details.x summary,.sheet .body{overflow-wrap:anywhere}
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="قراءة"><div class="panel"><div class="bar"><small id="shKick"></small><button type="button" class="x" id="shX" aria-label="إغلاق">✕</button></div><h2 id="shTitle"></h2><div class="body" id="shBody"></div></div></div>
 
-<script src="admin.js?v=20261203b"></script>
+<script src="admin.js?v=20261203c"></script>
 <script>
 (async()=>{
 let E,C;try{[E,C]=await Promise.all([NA.load('west.json'),NA.load('content.json')])}catch(e){document.body.insertAdjacentHTML('afterbegin','<p style="text-align:center;padding:8px">تعذر تحميل المحتوى</p>');return}
@@ -250,6 +250,7 @@ NA.apply(C.texts);document.querySelectorAll('[data-u]').forEach(el=>{const t=E.u
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RB=a=>(a||[]).map(b=>b.t==='img'?`<figure class="b-img">${b.src?`<img src="${esc(b.src)}" alt="${esc(b.x)}" loading="lazy">`:`<div class="ph">صورة لم تُضف بعد</div>`}<figcaption>${esc(b.x)}</figcaption></figure>`:b.t==='h'?`<h3>${esc(b.x)}</h3>`:b.t==='tbl'?`<div class="scroll"><table>${b.r.map((r,i)=>`<tr>${r.map(c=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</table></div>`:`<p class="b-${b.t}">${esc(b.x)}</p>`).join('');
 const part=s=>E.parts.find(p=>p.label.includes(s))||{a:[]};
+window.NA&&NA.edit&&[['facts',part('2.2.1').a],['bpanel',part('الملف الأول').a],['spec',part('السيرة السردية').a],['quote',part('محاضرة').a],['cols',part('التصور البحثي').a],['letterBox',part('رسالة').a],['tafList',(E.items.find(i=>i.name==='المآتم والحسينيات')||{}).a],['extras',E.extras],['items',E.items]].forEach(([id,arr])=>{const el=document.getElementById(id);if(el&&arr)NA.edit(el,arr)});
 const split=x=>{const m=x.match(/^([^:：]{2,40})[:：.]\s*(.+)$/s);return m?[m[1].trim(),m[2].trim()]:[null,x]};
 
 /* hero */
@@ -302,7 +303,7 @@ document.getElementById('extras').innerHTML=E.extras.map(e=>{const first=e.t==='
 
 /* sheet */
 const sh=document.getElementById('sheet');let from=null;
-const open=(kick,title,blocks,el)=>{from=el;document.getElementById('shKick').textContent=kick;document.getElementById('shTitle').textContent=title;document.getElementById('shBody').innerHTML=RB(blocks);sh.querySelector('.panel').scrollTop=0;sh.classList.add('open');document.body.classList.add('lock');setTimeout(()=>document.getElementById('shX').focus(),300)};
+const open=(kick,title,blocks,el)=>{from=el;window.NA&&NA.edit&&NA.edit(document.getElementById('shBody'),blocks,title);document.getElementById('shKick').textContent=kick;document.getElementById('shTitle').textContent=title;document.getElementById('shBody').innerHTML=RB(blocks);sh.querySelector('.panel').scrollTop=0;sh.classList.add('open');document.body.classList.add('lock');setTimeout(()=>document.getElementById('shX').focus(),300)};
 const close=()=>{sh.classList.remove('open');document.body.classList.remove('lock');if(from)from.focus({preventScroll:true})};
 document.getElementById('shX').addEventListener('click',close);
 sh.addEventListener('click',e=>{if(e.target===sh)close()});

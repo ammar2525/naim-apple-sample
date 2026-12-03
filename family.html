@@ -245,7 +245,7 @@ nav.top b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
 <section class="sec"><div class="wrap center"><div class="eyebrow">عوائل أخرى</div><div class="others" id="others"></div></div></section>
 <footer><div class="wrap" data-k="footer"></div></footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="عرض الصورة"><button type="button" id="lbX" aria-label="إغلاق">✕</button><img id="lbI" alt=""><p id="lbC"></p></div>
-<script src="admin.js?v=20261203b"></script>
+<script src="admin.js?v=20261203c"></script>
 <script>
 (async()=>{
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -260,7 +260,7 @@ const rg=fam.region||'';document.body.style.setProperty('--c',RC[rg]);
 document.getElementById('fname').textContent=fam.name||'عائلة';document.getElementById('navT').textContent=fam.name||'';document.title=(fam.name||'')+' · العوائل والأسر · مركز النعيم الثقافي والتراثي';
 const fr=document.getElementById('freg');fr.querySelector('span').textContent=rg?RN[rg]:'منطقة غير محددة';fr.href=rg?rg+'.html':'ch6.html#fambox';
 const render=()=>{document.getElementById('pn').textContent=(it.a||[]).filter(b=>b.t==='img'&&b.src).length||'';const a=it.a||[];const tx=a.filter(b=>b.t!=='img'),im=a.filter(b=>b.t==='img'&&b.src);
-document.getElementById('art').innerHTML=tx.map(b=>b.t==='h'?`<h3>${esc(b.x)}</h3>`:b.x?`<p class="b-${b.t}">${esc(b.x)}</p>`:'').join('');
+window.NA&&NA.edit&&(NA.edit(document.getElementById('art'),it.a,'صفحة العائلة'),NA.edit(document.getElementById('gal'),it.a,'صور العائلة'));document.getElementById('art').innerHTML=tx.map(b=>b.t==='h'?`<h3>${esc(b.x)}</h3>`:b.x?`<p class="b-${b.t}">${esc(b.x)}</p>`:'').join('');
 document.getElementById('gal').innerHTML=im.length?`<div class="gal">${im.map((b,i)=>`<figure data-i="${i}"><img src="${esc(b.src)}" alt="${esc(b.x)}" loading="lazy">${b.x?`<figcaption>${esc(b.x)}</figcaption>`:''}</figure>`).join('')}</div>`:`<div class="nopic">لم تُضف صور لهذه العائلة بعد.</div>`;
 document.getElementById('gal').onclick=e=>{const f=e.target.closest('figure');if(!f)return;const b=im[+f.dataset.i];document.getElementById('lbI').src=b.src;document.getElementById('lbC').textContent=b.x||'';document.getElementById('lb').classList.add('open')}};
 render();
