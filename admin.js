@@ -888,7 +888,19 @@
     b.onclick = () => doPrint(); wrap.appendChild(b);
     document.querySelectorAll('#rsX,#shX').forEach(x => { if (x.previousElementSibling && x.previousElementSibling.classList.contains('na-sprint')) return; const p = document.createElement('button'); p.type = 'button'; p.className = 'x na-sprint'; p.title = 'طباعة هذه القراءة'; p.setAttribute('aria-label', 'طباعة هذه القراءة'); p.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/></svg>'; p.style.cssText = 'display:grid;place-items:center;margin-inline-start:auto;margin-inline-end:8px;color:inherit;cursor:pointer'; p.onclick = () => doPrint(); x.before(p); });
   }
+  function printInNewTab(sh) {
+    const src = sh ? (sh.querySelector('.panel') || sh) : (document.querySelector('main') || document.body);
+    const clone = src.cloneNode(true); clone.querySelectorAll('button,.na-ebar,.na-pens,script,nav').forEach(x => x.remove());
+    const base = location.href.replace(/[^/]*([?#].*)?$/, '');
+    const html = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><base href="${base}"><title>${esc(document.title)}</title><style>@font-face{font-family:Qomra;src:url(fonts/itfQomraArabic-Regular.ttf)}@font-face{font-family:Qomra;src:url(fonts/itfQomraArabic-Bold.ttf);font-weight:700}@font-face{font-family:Qomra;src:url(fonts/itfQomraArabic-Black.ttf);font-weight:900}body{font:16px/1.8 Qomra,Tahoma,sans-serif;color:#111;max-width:780px;margin:30px auto;padding:0 20px}h1,h2{font-weight:900}h3{font-weight:900;margin-top:26px}img{max-width:100%}.b-src,small{color:#666;font-size:13px}*{position:static!important;transform:none!important;opacity:1!important;max-height:none!important;overflow:visible!important;box-shadow:none!important}</style></head><body>${clone.innerHTML}</body></html>`;
+    const w = window.open('', '_blank');
+    if (!w) return toast('افتح الموقع من رابطه (ammar2525.github.io) لتعمل الطباعة؛ نافذة المعاينة هنا تمنعها.', 8000);
+    w.document.open(); w.document.write(html); w.document.close();
+    setTimeout(() => { try { w.focus(); w.print(); } catch (_) {} }, 700);
+  }
   function doPrint() {
+    let framed = false; try { framed = window.top !== window; } catch (_) { framed = true; }
+    if (framed) return printInNewTab([...document.querySelectorAll('#rsheet,#sheet')].find(x => x.classList.contains('open')));
     if (typeof window.print !== 'function') return toast('الطباعة غير متاحة في هذا المتصفح. افتح الموقع في Chrome أو Safari.', 7000);
     const sh = [...document.querySelectorAll('#rsheet,#sheet,.lb')].find(x => x.classList.contains('open'));
     document.querySelectorAll('.rv').forEach(x => x.classList.add('in'));
