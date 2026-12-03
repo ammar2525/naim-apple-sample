@@ -228,7 +228,7 @@ nav.top b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
 .mcard{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:20px 14px;border-radius:22px;background:var(--tile);border:1px solid var(--line);cursor:pointer;font:inherit;color:inherit;transition:transform .2s,box-shadow .2s}
 .mcard:hover{transform:translateY(-3px);box-shadow:0 18px 30px -22px rgba(0,0,0,.45)}
 .mcard .av{width:84px;height:84px;border-radius:50%;object-fit:cover;background:color-mix(in srgb,var(--c) 16%,#fff);display:grid;place-items:center;font-size:32px;font-weight:900;color:var(--c)}
-.mcard b{font-size:17px;font-weight:900}.mcard small{color:var(--muted);font-size:13.5px;line-height:1.5}
+.mcard b{font-size:17px;font-weight:900}.mcard .kd{font-style:normal;font-size:12px;font-weight:700;color:#fff;background:var(--c);border-radius:999px;padding:1px 10px}.mcard span.av{font-size:34px}.mcard small{color:var(--muted);font-size:13.5px;line-height:1.5}
 .mempty{max-width:820px;margin:0 auto;border:2px dashed var(--line);border-radius:20px;padding:26px;text-align:center;color:var(--muted)}
 .mmeta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.mmeta span{background:var(--tile);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:14px}.mmeta span b{color:var(--c);margin-inline-end:4px}
 #tM[hidden]{display:none}
@@ -248,16 +248,16 @@ nav.top b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
   <a class="rg" id="freg" href="#"><i></i><span></span></a>
 </header>
 <section class="sec" style="padding-top:40px"><div class="wrap">
-<div class="ftabs" id="ftabs" role="group" aria-label="أقسام صفحة العائلة"><button type="button" data-v="*" aria-pressed="true"><i></i>الكل</button><button type="button" data-v="t" aria-pressed="false" style="--c:#8A5A16"><i></i>التعريف</button><button type="button" data-v="p" aria-pressed="false" style="--c:#1F5FAD"><i></i>صور العائلة <span id="pn"></span></button><button type="button" data-v="m" aria-pressed="false" style="--c:#0E7C86"><i></i>أفراد العائلة <span id="mn"></span></button></div>
+<div class="ftabs" id="ftabs" role="group" aria-label="أقسام صفحة العائلة"><button type="button" data-v="*" aria-pressed="true"><i></i>الكل</button><button type="button" data-v="t" aria-pressed="false" style="--c:#8A5A16"><i></i>التعريف</button><button type="button" data-v="p" aria-pressed="false" style="--c:#1F5FAD"><i></i>صور العائلة <span id="pn"></span></button><button type="button" data-v="m" aria-pressed="false" style="--c:#0E7C86"><i></i>الأفراد والمؤسسات <span id="mn"></span></button></div>
 <div id="tT"><div class="art" id="art"></div><div class="invite" id="note" data-ek="families.json|ui/note"></div></div>
-<div id="tM"><h2 class="tabh">أفراد العائلة</h2><p class="msub">شخصيات من العائلة: نبذة وصور وما يُعرف عنهم.</p><div class="mgrid" id="mgrid"></div></div>
+<div id="tM"><h2 class="tabh">الأفراد والمؤسسات</h2><p class="msub">شخصيات العائلة، وشركاتها ومؤسساتها وجمعياتها وصناديقها الخيرية.</p><div class="mgrid" id="mgrid"></div></div>
 <div id="tP"><h2 class="tabh">صور العائلة</h2><div id="gal"></div></div>
 </div></section>
 <section class="sec"><div class="wrap center"><div class="eyebrow">عوائل أخرى</div><div class="others" id="others"></div></div></section>
 <footer><div class="wrap" data-k="footer"></div></footer>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="فرد من العائلة"><div class="panel"><div class="bar"><small id="shKick"></small><button type="button" class="x" id="shX" aria-label="إغلاق">✕</button></div><h2 id="shTitle"></h2><div class="body" id="shBody"></div></div></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="عرض الصورة"><button type="button" id="lbX" aria-label="إغلاق">✕</button><img id="lbI" alt=""><p id="lbC"></p></div>
-<script src="admin.js?v=20261203l"></script>
+<script src="admin.js?v=20261203n"></script>
 <script>
 (async()=>{
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -278,18 +278,19 @@ document.getElementById('gal').onclick=e=>{const f=e.target.closest('figure');if
 render();
 
 it.members=it.members||[];
-const MF=[['title','الصفة'],['born','الميلاد'],['died','الوفاة'],['job','المهنة'],['place','السكن']];
+const KINDS={'شخص':[['title','الصفة أو اللقب'],['born','الميلاد'],['died','الوفاة'],['job','المهنة'],['place','السكن / الفريج']],'شركة':[['activity','النشاط'],['founded','سنة التأسيس'],['founder','المؤسس / المالك'],['place','الموقع'],['status','الحالة']],'مؤسسة':[['activity','النشاط'],['founded','سنة التأسيس'],['founder','المؤسس / المالك'],['place','الموقع'],['status','الحالة']],'جمعية':[['activity','المجال'],['founded','سنة التأسيس'],['founder','المؤسسون'],['place','المقر'],['status','الحالة']],'صندوق خيري':[['activity','الأهداف'],['founded','سنة التأسيس'],['founder','المؤسسون / المشرفون'],['place','المقر'],['status','الحالة']]};const KIC={'شخص':'','شركة':'🏢','مؤسسة':'🏛','جمعية':'🤝','صندوق خيري':'💝'};const kindOf=m=>KINDS[m.kind]?m.kind:'شخص';
 const RBm=a=>(a||[]).map(b=>b.t==='img'?(b.src?`<figure class="b-img"><img src="${esc(b.src)}" alt="${esc(b.x)}" loading="lazy">${b.x?`<figcaption>${esc(b.x)}</figcaption>`:''}</figure>`:''):b.t==='h'?`<h3>${esc(b.x)}</h3>`:b.x?`<p class="b-${b.t}">${esc(b.x)}</p>`:'').join('');
 const mg=document.getElementById('mgrid');
 const renderM=()=>{const M=it.members;document.getElementById('mn').textContent=M.length||'';
-mg.innerHTML=M.length?M.map((m,i)=>{const ph=(m.a||[]).find(b=>b.t==='img'&&b.src);const yrs=[m.born,m.died].filter(Boolean).join(' – ');return `<button type="button" class="mcard" data-m="${i}">${ph?`<img class="av" src="${esc(ph.src)}" alt="">`:`<span class="av">${esc((m.name||'؟').trim().charAt(0))}</span>`}<b>${esc(m.name||'بدون اسم')}</b>${m.title?`<small>${esc(m.title)}</small>`:''}${yrs?`<small>${esc(yrs)}</small>`:''}</button>`}).join(''):'';
-mg.hidden=!M.length;let em=document.getElementById('mempty');if(!em){em=document.createElement('div');em.id='mempty';em.className='mempty';em.textContent='لم يُضف أفراد لهذه العائلة بعد.';mg.after(em)}em.hidden=!!M.length;
-window.NA&&NA.list&&NA.list(mg,'.mcard',it.members,'فرد',el=>it.members[+el.dataset.m],{template:()=>({name:'',title:'',born:'',died:'',job:'',place:'',a:[{t:'p',x:''}]})})};
+mg.innerHTML=M.length?M.map((m,i)=>{const ph=(m.a||[]).find(b=>b.t==='img'&&b.src);const k=kindOf(m);const yrs=k==='شخص'?[m.born,m.died].filter(Boolean).join(' – '):(m.founded?'تأسست '+m.founded:'');const sub=k==='شخص'?m.title:m.activity;return `<button type="button" class="mcard" data-m="${i}">${ph?`<img class="av" src="${esc(ph.src)}" alt="">`:`<span class="av">${KIC[k]||esc((m.name||'؟').trim().charAt(0))}</span>`}${k!=='شخص'?`<em class="kd">${esc(k)}</em>`:''}<b>${esc(m.name||'بدون اسم')}</b>${sub?`<small>${esc(sub)}</small>`:''}${yrs?`<small>${esc(yrs)}</small>`:''}</button>`}).join(''):'';
+mg.hidden=!M.length;let em=document.getElementById('mempty');if(!em){em=document.createElement('div');em.id='mempty';em.className='mempty';em.textContent='لم يُضف أفراد أو مؤسسات لهذه العائلة بعد.';mg.after(em)}em.hidden=!!M.length;
+window.NA&&NA.list&&NA.list(mg,'.mcard',it.members,'فرد أو مؤسسة',el=>it.members[+el.dataset.m],{template:()=>({kind:'شخص',name:'',title:'',born:'',died:'',job:'',place:'',a:[{t:'p',x:''}]})})};
 renderM();
 const sh=document.getElementById('sheet');let mfrom=null;
-const openM=(m,el)=>{mfrom=el;document.getElementById('shKick').textContent='أفراد العائلة · '+(fam.name||'');document.getElementById('shTitle').textContent=m.name||'';window.NA&&NA.edit&&NA.edit(document.getElementById('shBody'),m.a=m.a||[],m.name);
-const meta=MF.filter(([k])=>m[k]).map(([k,l])=>`<span><b>${l}:</b>${esc(m[k])}</span>`).join('');
-document.getElementById('shBody').innerHTML=(meta?`<div class="mmeta">${meta}</div>`:'')+(RBm(m.a)||'<p style="color:var(--muted)">لم تُكتب نبذة بعد.</p>');sh.querySelector('.panel').scrollTop=0;sh.classList.add('open');document.body.classList.add('lock');setTimeout(()=>document.getElementById('shX').focus(),300)};
+const openM=(m,el)=>{mfrom=el;document.getElementById('shKick').textContent=(kindOf(m)==='شخص'?'من أفراد العائلة':kindOf(m))+' · '+(fam.name||'');document.getElementById('shTitle').textContent=m.name||'';window.NA&&NA.edit&&NA.edit(document.getElementById('shBody'),m.a=m.a||[],m.name);
+const meta=(kindOf(m)!=='شخص'?`<span><b>النوع:</b>${esc(kindOf(m))}</span>`:'')+KINDS[kindOf(m)].filter(([k])=>m[k]).map(([k,l])=>`<span><b>${l}:</b>${esc(m[k])}</span>`).join('');
+document.getElementById('shBody').innerHTML=(meta?`<div class="mmeta">${meta}</div>`:'')+(RBm(m.a)||'<p style="color:var(--muted)">لم تُكتب نبذة بعد.</p>');let up=document.getElementById('mUp');if(window.NA&&NA.isAdmin&&NA.isAdmin()){if(!up){up=document.createElement('button');up.type='button';up.id='mUp';up.className='upb';up.style.cssText='margin-inline-end:8px;min-height:38px;padding:0 16px';up.textContent='＋ رفع صور';document.getElementById('shX').before(up)}const mi=it.members.indexOf(m);up.onclick=()=>NA.quickUpload({file:'families.json',path:['items',key,'members',mi,'a']},'صور '+(m.name||''),()=>{location.reload()})}
+sh.querySelector('.panel').scrollTop=0;sh.classList.add('open');document.body.classList.add('lock');setTimeout(()=>document.getElementById('shX').focus(),300)};
 mg.addEventListener('click',e=>{const c=e.target.closest('.mcard');if(c)openM(it.members[+c.dataset.m],c)});
 const closeM=()=>{sh.classList.remove('open');document.body.classList.remove('lock');if(mfrom)mfrom.focus({preventScroll:true})};
 document.getElementById('shX').onclick=closeM;sh.addEventListener('click',e=>{if(e.target===sh)closeM()});addEventListener('keydown',e=>{if(e.key==='Escape'&&sh.classList.contains('open'))closeM()});

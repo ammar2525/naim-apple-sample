@@ -132,6 +132,7 @@
     body.na-ps .na-psheet *{position:static!important;max-height:none!important;height:auto!important;overflow:visible!important;transform:none!important;box-shadow:none!important}
     body.na-ps .na-psheet button,.na-sprint{display:none!important}}
 
+  .na-kinds{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}.na-kinds button{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #d2d2d7;background:#fff;font:700 14px Qomra,Tahoma,sans-serif;cursor:pointer}.na-kinds button[aria-pressed=true]{background:#0E7C86;border-color:#0E7C86;color:#fff}
   .na-who{background:#2a2b31;color:#c9cad1}.na-acp [data-state]{color:#c9cad1!important}
   .na-acp .na-top .na-btn.ghost{background:#2a2b31;color:#fff}.na-acp .na-top .na-btn.dark{background:#fff;color:#17181c}
   .na-acp .na-main{grid-template-columns:270px minmax(0,1fr)}
@@ -560,7 +561,7 @@
       ov.querySelector('form').onsubmit = async e => {
         e.preventDefault(); go.disabled = true; st.textContent = 'جارٍ النشر…';
         try {
-          const T = typeof readKey === 'string' ? { file: 'content.json', get: X => (X.reads || {})[readKey] } : { file: readKey.file, get: X => { X.items = X.items || {}; return X.items[readKey.key] || (X.items[readKey.key] = { a: [] }); } };
+          const T = typeof readKey === 'string' ? { file: 'content.json', get: X => (X.reads || {})[readKey] } : readKey.path ? { file: readKey.file, get: X => { let o = X; for (const k of readKey.path.slice(0, -1)) { if (o == null) return null; o = o[k]; } if (!o) return null; const last = readKey.path[readKey.path.length - 1]; o[last] = o[last] || []; return { get a() { return o[last]; }, set a(v) { o[last] = v; } }; } } : { file: readKey.file, get: X => { X.items = X.items || {}; return X.items[readKey.key] || (X.items[readKey.key] = { a: [] }); } };
           const C = await load(T.file); const r = T.get(C); if (!r) throw new Error('القسم غير موجود');
           r.a = r.a || []; got.forEach(g => r.a.push({ t: 'img', x: g.ta.value.trim(), src: g.path }));
           const tok = ls.get('na-token'), api = `https://api.github.com/repos/${REPO}/contents/${T.file}`, h = { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json' };
@@ -883,6 +884,18 @@
     drawerRender = () => { const keep = body.scrollTop; body.innerHTML = ''; let ed;
       if (Array.isArray(target)) ed = isBlocks(target) ? docEd(target) : edNode(target, '');
       else if (target && 'value' in target) { ed = document.createElement('div'); ed.className = 'na-f'; ed.innerHTML = `<div class="na-lg">${esc(target.label || '')}</div>`; ed.appendChild(ta(target.value, v => target.value = v)); }
+      else if (target && typeof target === 'object' && Array.isArray(target.a) && ('kind' in target || 'born' in target)) { ed = document.createElement('div');
+        const KINDS = {'شخص':[['title','الصفة أو اللقب'],['born','الميلاد'],['died','الوفاة'],['job','المهنة'],['place','السكن / الفريج']],'شركة':[['activity','النشاط'],['founded','سنة التأسيس'],['founder','المؤسس / المالك'],['place','الموقع'],['status','الحالة']],'مؤسسة':[['activity','النشاط'],['founded','سنة التأسيس'],['founder','المؤسس / المالك'],['place','الموقع'],['status','الحالة']],'جمعية':[['activity','المجال'],['founded','سنة التأسيس'],['founder','المؤسسون'],['place','المقر'],['status','الحالة']],'صندوق خيري':[['activity','الأهداف'],['founded','سنة التأسيس'],['founder','المؤسسون / المشرفون'],['place','المقر'],['status','الحالة']]};
+        if (!KINDS[target.kind]) target.kind = 'شخص';
+        const c = document.createElement('div'); c.className = 'na-card';
+        const kl = document.createElement('div'); kl.className = 'na-lg'; kl.textContent = 'النوع';
+        const ks = document.createElement('div'); ks.className = 'na-kinds';
+        Object.keys(KINDS).forEach(k => { const b = document.createElement('button'); b.type = 'button'; b.textContent = k; b.setAttribute('aria-pressed', target.kind === k); b.onclick = () => { if (target.kind === k) return; target.kind = k; dirty(); drawerRender(); }; ks.appendChild(b); });
+        c.append(kl, ks);
+        c.appendChild(field(target.kind === 'شخص' ? 'الاسم' : 'اسم ' + target.kind, () => target.name || '', v => target.name = v, { input: true }));
+        KINDS[target.kind].forEach(([k, l]) => { if (typeof target[k] !== 'string') target[k] = ''; c.appendChild(field(l, () => target[k], v => target[k] = v, { input: true })); });
+        const h = document.createElement('h4'); h.textContent = target.kind === 'شخص' ? 'النبذة والصور والفقرات' : 'التعريف والصور والفقرات'; h.style.margin = '18px 0 6px';
+        c.append(h, docEd(target.a)); ed.appendChild(c); }
       else if (target && typeof target === 'object' && Array.isArray(target.a)) { ed = document.createElement('div');
         const OL = { name: 'الاسم', title: 'الصفة أو اللقب', born: 'الميلاد', died: 'الوفاة', job: 'المهنة', place: 'السكن / الفريج', sub: 'النبذة المختصرة', ref: 'المرجع', item: 'العنوان', ch: 'الباب' };
         const c = document.createElement('div'); c.className = 'na-card';
