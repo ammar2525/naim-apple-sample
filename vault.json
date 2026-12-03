@@ -1,0 +1,12 @@
+{
+ "note": "مفتاح النشر مشفّر بكلمة مرور الأدمن (AES-GCM + PBKDF2). لا تحذف هذا الملف.",
+ "entries": [
+  {
+   "who": "admin",
+   "salt": "qE46igtnd5gCe4K48KfgYg==",
+   "iv": "rlpKpR5u2WwmxkMR",
+   "iter": 600000,
+   "ct": "muPel+1QOap7jon/vzHdKgjMcmBhi2NGzuGAPgNAOgO0EFk+Fq9+dStn9hQniihKCAeFtBm6DpIMOoTAOw3/7D/reJKnf6vusZ5Hcird6WZQx/Xjab/Ppu50EXp6MFBNkv/LGZdZEZqpcWA7ug=="
+  }
+ ]
+}
