@@ -129,7 +129,7 @@
   @media print{.na-theme,.na-print,.na-editmode,.na-ebar,.na-pens,.na-msg,nav.top .ln{display:none!important}.rv{opacity:1!important;transform:none!important}
     body.na-ps .na-psheet{position:static!important;background:#fff!important;display:block!important}
     body.na-ps .na-psheet *{position:static!important;max-height:none!important;height:auto!important;overflow:visible!important;transform:none!important;box-shadow:none!important}
-    body.na-ps .na-psheet button{display:none!important}}
+    body.na-ps .na-psheet button,.na-sprint{display:none!important}}
 
   .na-who{background:#2a2b31;color:#c9cad1}.na-acp [data-state]{color:#c9cad1!important}
   .na-acp .na-top .na-btn.ghost{background:#2a2b31;color:#fff}.na-acp .na-top .na-btn.dark{background:#fff;color:#17181c}
@@ -886,14 +886,16 @@
     const b = document.createElement('button'); b.type = 'button'; b.className = 'na-theme na-print'; b.title = 'طباعة'; b.setAttribute('aria-label', 'طباعة');
     b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/></svg>';
     b.onclick = () => doPrint(); wrap.appendChild(b);
+    document.querySelectorAll('#rsX,#shX').forEach(x => { if (x.previousElementSibling && x.previousElementSibling.classList.contains('na-sprint')) return; const p = document.createElement('button'); p.type = 'button'; p.className = 'x na-sprint'; p.title = 'طباعة هذه القراءة'; p.setAttribute('aria-label', 'طباعة هذه القراءة'); p.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/></svg>'; p.style.cssText = 'display:grid;place-items:center;margin-inline-start:auto;margin-inline-end:8px;color:inherit;cursor:pointer'; p.onclick = () => doPrint(); x.before(p); });
   }
   function doPrint() {
+    if (typeof window.print !== 'function') return toast('الطباعة غير متاحة في هذا المتصفح. افتح الموقع في Chrome أو Safari.', 7000);
     const sh = [...document.querySelectorAll('#rsheet,#sheet,.lb')].find(x => x.classList.contains('open'));
     document.querySelectorAll('.rv').forEach(x => x.classList.add('in'));
     const hid = [];
     if (sh) { sh.classList.add('na-psheet'); document.body.classList.add('na-ps'); for (let n = sh; n && n !== document.body; n = n.parentElement) [...(n.parentElement ? n.parentElement.children : [])].forEach(s => { if (s !== n && s.style.display !== 'none') { hid.push([s, s.style.display]); s.style.display = 'none'; } }); }
     const done = () => { document.body.classList.remove('na-ps'); sh && sh.classList.remove('na-psheet'); hid.forEach(([s, d]) => s.style.display = d); removeEventListener('afterprint', done); };
-    addEventListener('afterprint', done); setTimeout(() => print(), 50);
+    addEventListener('afterprint', done); setTimeout(() => { try { print(); } catch (e) { done(); toast('تعذر فتح نافذة الطباعة في هذا المتصفح. جرّب Chrome أو Safari، أو اضغط Ctrl+P.', 8000); } }, 50);
   }
 
   window.NA = { load, edit, print: doPrint, apply, isAdmin: () => !!ss.get('na-ok'), quickUpload, open: () => (ss.get('na-ok') ? openPanel() : askPass()), init: () => { bindLogo(); themeBtn(); printBtn(); editToggle(); if (ss.get('na-ok') && FILES.some(([f]) => ss.get('draft:' + f))) { const d = document.createElement('div'); d.className = 'na-msg'; d.style.cssText = 'display:flex;align-items:center;gap:12px'; d.innerHTML = '<span>تعرض الصفحة تعديلاتك غير المنشورة — للمعاينة فقط</span><button type="button" style="border:0;border-radius:999px;padding:6px 14px;background:#CE9C35;color:#fff;font:inherit;font-weight:700;cursor:pointer">اعرض المنشور</button>'; d.querySelector('button').onclick = () => { if (!confirm('سيُلغى عرض التعديلات غير المنشورة في هذا المتصفح وتعود الصفحة للنسخة المنشورة. التعديلات غير المنشورة ستضيع. متابعة؟')) return; FILES.forEach(([f]) => ss.del('draft:' + f)); location.reload(); }; document.body.appendChild(d); setTimeout(() => d.remove(), 12000); } } };
