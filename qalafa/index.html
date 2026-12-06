@@ -280,7 +280,7 @@ footer{padding:36px 0;font-size:13px}
 .mo-hero-par{transition:transform .1s linear}
 @media(prefers-reduced-motion:reduce){.mo-bar{display:none}}
 </style>
-<link rel="stylesheet" href="../shared/suite.css?v=20261206j">
+<link rel="stylesheet" href="../shared/suite.css?v=20261206k">
 </head>
 <body>
 
@@ -638,7 +638,7 @@ const links=[...document.querySelectorAll('#links a')];
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
 links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));s&&spy.observe(s)});
 </script>
-<script src="../shared/suite.js?v=20261206j" data-root="../" data-app="qalafa" data-nav=".nav .wrap" data-links="#links" data-strip="1"></script>
+<script src="../shared/suite.js?v=20261206k" data-root="../" data-app="qalafa" data-nav=".nav .wrap" data-links="#links" data-strip="1"></script>
 <script>
 /* حركة وتفاعل: شريط التقدم، عدّ الأرقام، ميلان البطاقات، حركة الواجهة */
 (()=>{

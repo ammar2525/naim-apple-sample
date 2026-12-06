@@ -312,7 +312,7 @@ body{font-weight:400}
 h1,h2,.h2,.quote p{font-weight:500}
 h3,b,strong,.kick,.pill,label,.step:before{font-weight:700}
 </style>
-<link rel="stylesheet" href="../shared/suite.css?v=20261206j">
+<link rel="stylesheet" href="../shared/suite.css?v=20261206k">
 </head>
 <body>
 
@@ -684,7 +684,7 @@ const links=[...document.querySelectorAll('#links a')];
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));s&&spy.observe(s)});
 </script>
-<script src="../shared/suite.js?v=20261206j" data-root="../" data-app="retirees" data-nav=".nav .wrap" data-links="#links" data-strip="1"></script>
+<script src="../shared/suite.js?v=20261206k" data-root="../" data-app="retirees" data-nav=".nav .wrap" data-links="#links" data-strip="1"></script>
 <script>
 (()=>{const N=["السيد عباس السيد على مدن", "ابراهيم حسن عبد الله الشيخ", "ابراهيم سلطان السلاطنة", "ابراهيم عبد الله الوطني", "احمد حسن احمد حسن", "احمد علي حسن نوح", "جمال صالح جواد دهنيم", "جواد جاسم رضي", "حبيب على نوح آل نوح", "حسن عبد العزيز الماضي", "حمزة أحمد على أحمد", "حمزة عبد المحسن جاسم", "حنان عبد المحسن عبد الله حماد", "رضي مكي يوسف الاسكافي", "زهير سعيد احمد فضل", "زهير عيسى العلم", "زينب احمد عبد الله عبد اللطيف", "سارة حماد", "سامي احمد آل نوح", "سعيد احمد مرهون", "عباس جاسم عبد الله السلاطنة", "عباس جعفر منصور على", "عبد الحميد حسن الماضي", "عبد الرضا حسن رجب", "عبد الرضا عبدالله حيدر", "عبدالله جاسم عبد المحسن جاسم علي", "عبد الله عباس جاسم السلاطنة", "عبد الله على حبيب الستراوي", "عبد الواحد إبراهيم الاسكافي", "على ابراهيم علي عيسى", "علي جاسم عبد المحسن جاسم على", "علي محمد حسين الغسرة", "علي منصور على الناصر", "غازي عبد المحسن جاسم على", "فاضل عباس احمد الحداد", "فراس عبد المحسن جاسم على", "كامل جعفر رضي عبدالله", "محمد تقي إبراهيم الاسكافي", "محمد حبيب علاوي", "محمد عبد الله محمد الأحمدي", "محمد غازي عبدالمحسن جاسم", "مهدي حسن على حسن الكليتي", "نزار غازي عبدالمحسن جاسم", "ياسر عبد الله ابراهيم الوطني", "محسن ابراهيم التيتون", "عبد الحسين منصور احمد"];const L=document.getElementById('mList'),Q=document.getElementById('mQ'),C=document.getElementById('mCount');
 const nz=t=>t.replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim();

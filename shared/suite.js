@@ -50,10 +50,22 @@ function init(){
  addEventListener('keydown',function(e){if(e.key==='Escape')close()});
  // شريط المركز
  if(STRIP){var st=document.createElement('div');st.className='suite-strip';
-  st.innerHTML='<div class="in"><a class="home" href="'+href(APPS[0])+'"><img src="'+ROOT+'shared/img/symbol-color.webp" alt="">مركز تمكين شباب النعيم ولجانه</a><span aria-hidden="true">‹</span><span>'+(cur?cur[1]:'')+'</span><nav class="apps" aria-label="تطبيقات المركز">'+APPS.slice(1).filter(function(a){return a[0]!==APP}).map(function(a){return '<a href="'+href(a)+'">'+a[1]+'</a>'}).join('')+'</nav></div>';
+  st.innerHTML='<div class="in"><a class="home" href="'+href(APPS[0])+'"><img class="d" src="'+ROOT+'shared/img/symbol-sm.webp" alt=""><img class="n" src="'+ROOT+'shared/img/symbol-sm-night.webp" alt="">مركز تمكين شباب النعيم ولجانه</a><span aria-hidden="true">‹</span><span>'+(cur?cur[1]:'')+'</span><nav class="apps" aria-label="تطبيقات المركز">'+APPS.slice(1).filter(function(a){return a[0]!==APP}).map(function(a){return '<a href="'+href(a)+'">'+a[1]+'</a>'}).join('')+'</nav></div>';
   var n=nav.closest('nav,header')||nav;n.parentNode.insertBefore(st,n)}
  paint();
  backNav(nav);
+ if(!isHubPage())enhance();
+}
+function isHubPage(){return APP==='hub'}
+/* لمسات تفاعلية مشتركة لصفحات اللجان: شريط تقدم القراءة وظهور تدريجي للأقسام */
+function enhance(){
+ var pg=document.createElement('div');pg.className='suite-progress';pg.setAttribute('aria-hidden','true');document.body.appendChild(pg);
+ var t=0;function u(){t=0;var h=document.documentElement.scrollHeight-innerHeight;pg.style.transform='scaleX('+(h>0?scrollY/h:0)+')'}
+ addEventListener('scroll',function(){if(!t){t=1;requestAnimationFrame(u)}},{passive:true});u();
+ if(!('IntersectionObserver' in window))return;
+ var els=[].filter.call(document.querySelectorAll('main section > .wrap > *, section > .wrap > *'),function(el){return !el.closest('nav,header,.suite-drawer')&&!el.classList.contains('rv')&&!el.classList.contains('reveal')&&el.getBoundingClientRect().top>innerHeight});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('suite-in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
+ els.forEach(function(el){el.classList.add('suite-rv');io.observe(el)});
 }
 /* الرجوع بين الأبواب: تدريجي (الباب السابق) ومباشر (بداية الصفحة، الرئيسية) */
 function backNav(nav){
