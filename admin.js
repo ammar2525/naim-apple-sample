@@ -38,8 +38,8 @@
       const el = document.createElement(ok ? 'a' : 'div'); el.className = 'na-site' + (ok ? '' : ' off');
       if (ok) { el.href = u; if (!u.startsWith(location.origin)) { el.target = '_blank'; el.rel = 'noopener'; } }
       const host = ok ? (u.replace(/^https?:\/\//, '').replace(/\/(index\.html?)?$/i, '').split('/').pop() || '') : 'قريباً';
-      el.innerHTML = '<span class="n">' + i + '</span><b data-k="site' + i + '_t"></b><small></small><i aria-hidden="true">‹</i>';
-      el.querySelector('b').textContent = t || ('موقع ' + i); el.querySelector('small').textContent = ok ? host : 'قريباً';
+      el.innerHTML = '<span class="n">' + i + '</span><b data-k="site' + i + '_t"></b>' + (ok ? '' : '<small></small>') + '<i aria-hidden="true">‹</i>';
+      el.querySelector('b').textContent = t || ('موقع ' + i); if (!ok) el.querySelector('small').textContent = 'قريباً';
       f.appendChild(el);
     }
     if (!document.getElementById('na-sites-st')) { const st = document.createElement('style'); st.id = 'na-sites-st';
