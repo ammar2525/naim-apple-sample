@@ -221,8 +221,8 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 <div class="toast" id="toast" role="status"></div>
 <style>
 .login{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:var(--brown)}
-.login[hidden]{display:none}
-.login form{background:var(--tile);border-radius:18px;padding:28px;max-width:420px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.login[hidden],.login form[hidden]{display:none}
+.login form{max-height:94vh;overflow:auto;background:var(--tile);border-radius:18px;padding:28px;max-width:420px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .login h2{margin:0 0 6px;font-size:26px;line-height:1.15}
 .login .err{color:var(--bad);font-weight:700;min-height:24px;margin:8px 0 0}
 </style>
@@ -233,7 +233,24 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
   <div class="field"><label for="lgPw">كلمة المرور</label><input type="password" id="lgPw" autocomplete="current-password" dir="ltr"></div>
   <button class="btn pri" style="width:100%" id="lgBtn">دخول</button>
   <p class="err" id="lgErr" role="alert"></p>
-  <p class="small muted" style="margin:6px 0 0">الأدمن: أول دخول بكلمة مرور لوحة الإدارة الحالية مع بريدك، فيُعتمد بريدك للمرات القادمة.</p>
+  <button type="button" class="btn" id="forgotBtn" style="width:100%;margin-top:6px;background:transparent">نسيت كلمة المرور؟</button>
+</form>
+<form id="resetForm" hidden novalidate>
+  <h2>استعادة دخول الأدمن</h2>
+  <p class="muted" style="margin:0 0 10px">تثبت أنك صاحب الموقع بمفتاح من GitHub، ثم تختار كلمة مرور جديدة. تصبح هي كلمة مرور اللوحتين: هذه، ولوحة الإدارة القديمة.</p>
+  <ol class="steps small" style="margin:0 0 10px">
+    <li>افتح <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">صفحة إنشاء مفتاح في GitHub</a>.</li>
+    <li>Repository access: <b dir="ltr">Only select repositories</b> ← <b dir="ltr">naim-apple-sample</b>.</li>
+    <li>Permissions: <b dir="ltr">Contents: Read and write</b>.</li>
+    <li>اضغط Generate token وانسخ المفتاح والصقه هنا.</li>
+  </ol>
+  <div class="field"><label for="rsTok">مفتاح GitHub</label><input type="password" id="rsTok" dir="ltr" autocomplete="off" placeholder="github_pat_…"></div>
+  <div class="field"><label for="rsEmail">بريد الأدمن</label><input type="email" id="rsEmail" dir="ltr" autocomplete="off"></div>
+  <div class="field"><label for="rsPw">كلمة المرور الجديدة (12 حرفاً على الأقل)</label><input type="password" id="rsPw" dir="ltr" autocomplete="new-password"></div>
+  <div class="field"><label for="rsPw2">أعد كتابة كلمة المرور</label><input type="password" id="rsPw2" dir="ltr" autocomplete="new-password"></div>
+  <button class="btn pri" style="width:100%" id="rsBtn">حفظ كلمة المرور الجديدة</button>
+  <button type="button" class="btn" id="rsBack" style="width:100%;margin-top:6px;background:transparent">رجوع إلى الدخول</button>
+  <p class="err" id="rsErr" role="alert"></p>
 </form></div>
 
 

@@ -608,6 +608,35 @@ $('#loginForm').addEventListener('submit',async e=>{
   }catch(x){err.textContent=x&&x.message==='novault'?'تعذّر قراءة مفتاح الأدمن من المستودع':x&&x.message==='tok'?'مفتاح الأدمن المحفوظ لا يملك صلاحية النشر أو انتهت مدته':'البريد أو كلمة المرور غير صحيحة'}
   finally{btn.disabled=false;btn.textContent='دخول'}
 });
+/* ---------- نسيت كلمة المرور ---------- */
+$('#forgotBtn').onclick=()=>{$('#loginForm').hidden=true;$('#resetForm').hidden=false;$('#rsEmail').value=$('#lgEmail').value.trim();$('#rsTok').focus()};
+$('#rsBack').onclick=()=>{$('#resetForm').hidden=true;$('#loginForm').hidden=false};
+$('#resetForm').addEventListener('submit',async e=>{
+  e.preventDefault();const err=$('#rsErr'),btn=$('#rsBtn');err.textContent='';
+  const tok=$('#rsTok').value.trim(),email=$('#rsEmail').value.trim(),pw=$('#rsPw').value,pw2=$('#rsPw2').value;
+  if(!tok){err.textContent='الصق مفتاح GitHub';return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent='اكتب بريداً صحيحاً';return}
+  if(pw.length<12){err.textContent='كلمة المرور 12 حرفاً على الأقل';return}
+  if(pw!==pw2){err.textContent='كلمتا المرور غير متطابقتين';return}
+  btn.disabled=true;btn.textContent='جارٍ التحقق من المفتاح…';
+  try{
+    const repo=await gh('',{},tok);
+    if(!repo){err.textContent='المفتاح لا يصل إلى مستودع naim-apple-sample';return}
+    if(!(repo.permissions&&repo.permissions.push)){err.textContent='المفتاح لا يملك صلاحية تعديل الملفات (Contents: Read and write)';return}
+    sess={role:'owner',tok};
+    btn.textContent='جارٍ الحفظ…';
+    const v=await seal(pw,tok);
+    await writeJson('vault.json',{note:'مفتاح النشر مشفّر بكلمة مرور الأدمن (AES-GCM + PBKDF2). لا تحذف هذا الملف.',entries:[Object.assign({who:'admin'},v)]},'لوحة التحكم: تعيين كلمة مرور جديدة للأدمن');
+    await loadRoster();roster.owner={emailHash:await emailHash(email)};
+    if(roster.reqKey)delete roster.reqKey; // كان مشفّراً بالكلمة القديمة؛ يُحفظ من جديد من تبويب الفريق
+    await saveRoster('تحديث بريد الأدمن بعد استعادة الدخول');
+    adminPw=pw;saveSess();me={owner:true,staff:null,known:true};
+    $('#resetForm').hidden=true;$('#loginForm').hidden=false;['#rsTok','#rsPw','#rsPw2'].forEach(x=>$(x).value='');
+    toast('حُفظت كلمة المرور الجديدة، وصارت هي كلمة مرور اللوحتين');
+    await enter();
+  }catch(x){sess={};err.textContent=x&&x.status===401?'المفتاح غير صالح أو منتهي':errMsg(x)}
+  finally{btn.disabled=false;btn.textContent='حفظ كلمة المرور الجديدة'}
+});
 $('#logout').onclick=()=>{sess={};adminPw=null;try{sessionStorage.removeItem('cms-sess')}catch(e){}location.reload()};
 
 (async function boot(){
