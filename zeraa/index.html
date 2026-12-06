@@ -55,7 +55,12 @@ a{color:inherit}
 .pill:hover{background:var(--leaf2)}
 .pill.ghost{background:rgba(255,255,255,.6);color:var(--deep-ink,var(--deep))}
 .pill.ghost:hover{background:var(--card,#fff)}
-.grove{display:block;width:100%;height:auto;margin-top:-10px}
+.hphoto{margin:40px auto 0;max-width:1040px;padding-inline:22px;position:relative;z-index:2}
+.hph{border-radius:24px;overflow:hidden;height:clamp(220px,34vw,400px);box-shadow:0 30px 60px rgba(60,45,15,.25)}
+.hph img{display:block;width:100%;height:122%;object-fit:cover;margin-top:-6%}
+.hphoto figcaption{font-size:12.5px;color:#7a6a4a;text-align:center;margin-top:10px}
+.hero{padding-bottom:40px}
+.grove{display:block}
 .grove .sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 6s ease-in-out infinite}
 .grove .sway:nth-child(2n){animation-duration:7.5s;animation-delay:-2s}
 @keyframes sway{50%{transform:rotate(1.6deg)}}
@@ -255,22 +260,10 @@ body{font-size:15.5px;line-height:1.75}
     <p>نخيل البرهامة كان يعانق ساحل البحر، والماء العذب يجري في السواقي من عيون البلاد القديم حتى ساحل النعيم.</p>
     <div class="ctas"><a class="pill" href="#water">تتبّع رحلة الماء ‹</a><a class="pill ghost" href="#crops">ماذا كانوا يزرعون؟</a></div>
   </div>
-  <svg class="grove" viewBox="0 0 1440 340" aria-hidden="true">
-    <defs>
-      <g id="palm"><path d="M0 0 C-4 -60 4 -120 0 -180" stroke="#7a5a2e" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M0 -150h-6M0 -120h6M0 -90h-6M0 -60h6M0 -30h-6" stroke="#5e4320" stroke-width="3"/><g fill="#3f8f3a"><path d="M0 -182 C-40 -200 -80 -190 -110 -160 C-75 -178 -40 -180 0 -176Z"/><path d="M0 -182 C40 -200 80 -190 110 -160 C75 -178 40 -180 0 -176Z"/><path d="M0 -184 C-30 -230 -70 -240 -96 -232 C-60 -224 -30 -210 0 -180Z" fill="#2f6b2f"/><path d="M0 -184 C30 -230 70 -240 96 -232 C60 -224 30 -210 0 -180Z" fill="#2f6b2f"/><path d="M0 -186 C-6 -220 -2 -250 6 -266 C8 -240 6 -214 0 -184Z" fill="#7fb24a"/><path d="M0 -180 C-50 -170 -84 -140 -98 -112 C-70 -140 -40 -160 0 -176Z" fill="#7fb24a"/><path d="M0 -180 C50 -170 84 -140 98 -112 C70 -140 40 -160 0 -176Z" fill="#7fb24a"/></g><g fill="#d8892f"><circle cx="-10" cy="-170" r="5"/><circle cx="-4" cy="-164" r="5"/><circle cx="8" cy="-168" r="5"/><circle cx="2" cy="-162" r="5"/></g></g>
-    </defs>
-    <path d="M0 250 Q360 200 720 240 T1440 230 V340 H0Z" fill="#cfe0a2"/>
-    <g class="sway"><use href="#palm" transform="translate(140 270) scale(.95)"/></g>
-    <g class="sway"><use href="#palm" transform="translate(300 262) scale(1.15)"/></g>
-    <g class="sway"><use href="#palm" transform="translate(470 276) scale(.8)"/></g>
-    <g class="sway"><use href="#palm" transform="translate(980 272) scale(.85)"/></g>
-    <g class="sway"><use href="#palm" transform="translate(1140 262) scale(1.2)"/></g>
-    <g class="sway"><use href="#palm" transform="translate(1310 276) scale(.9)"/></g>
-    <path d="M0 290 Q360 250 720 285 T1440 280 V340 H0Z" fill="#9cc46a"/>
-    <path d="M-20 318 Q300 290 720 312 T1460 306" stroke="#7cc6e3" stroke-width="12" fill="none" stroke-linecap="round"/>
-    <path class="flow" d="M-20 318 Q300 290 720 312 T1460 306" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
-    <path d="M0 326 Q360 310 720 326 T1440 322 V340 H0Z" fill="#fbf8ef"/>
-  </svg>
+  <figure class="hphoto">
+    <div class="hph"><img class="grove" src="img/palms-archive.webp" alt="صورة أرشيفية لبستان نخيل على ضفة ماء"></div>
+    <figcaption>صورة أرشيفية ملوّنة لبستان نخيل على الماء · المكان والمصدر غير مؤكدين</figcaption>
+  </figure>
 </header>
 
 <section class="stats">
