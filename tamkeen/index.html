@@ -648,17 +648,21 @@ a.ct:hover{border-color:var(--sea);transform:translateY(-3px)}
 @media(max-width:480px){.ig img{width:76px;height:64px}.ig .h{flex-direction:column;gap:4px}.ig b{font-size:14.5px}.igrow{gap:8px}.ig{padding:14px 6px}}
 .ct b{font-size:19px;font-weight:900}
 @media(max-width:700px){.contact{grid-template-columns:minmax(0,1fr)}}
-footer{background:#06324f;color:#cfe3f0;padding:0 0 max(28px,env(safe-area-inset-bottom));position:relative}
+footer{background:#06324f;color:#cfe3f0;padding:0 0 max(84px,env(safe-area-inset-bottom));position:relative}
 footer .wv{display:block;width:100%;height:60px;margin-top:-1px}
-footer .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;padding-top:16px}
-footer img{width:120px;height:auto}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 34px;align-items:center;padding-top:16px}
+footer .flogos{display:flex;align-items:center;gap:18px}
+footer .flogos i{width:1px;align-self:stretch;background:rgba(255,255,255,.25)}
+footer .flogos img.ft1{width:auto;height:96px}
+footer .hfoot{display:grid;place-items:center;width:96px;height:96px;background:linear-gradient(135deg,#fbf3df,#efe0b8);border-radius:20px;padding:10px;transition:transform .25s}
+footer .hfoot:hover{transform:translateY(-3px)}
+footer .hfoot img{width:100%;height:100%;object-fit:contain}
 footer .t{display:flex;flex-direction:column;gap:4px;font-size:14.5px}
-footer b{font-size:18px;color:#fff}
+footer b{font-size:20px;color:#fff;line-height:1.3}
+footer .t a.b2{font-size:20px;font-weight:900;color:#e9cf93;text-decoration:none;line-height:1.3}
+footer .t a.b2:hover{text-decoration:underline}
 footer a{color:#7fd3f5}
-footer .hfoot{order:9;align-self:flex-start;background:#fff;border-radius:14px;padding:8px 14px;margin-top:8px}
-footer .hfoot img{width:200px;height:auto;display:block}
-@media(max-width:520px){footer .hfoot{align-self:center}}
-@media(max-width:520px){footer .wrap{grid-template-columns:minmax(0,1fr);text-align:center}footer img{margin-inline:auto}}
+@media(max-width:560px){footer .wrap{flex-direction:column;text-align:center}footer .flogos img.ft1{height:80px}footer .hfoot{width:80px;height:80px}}
 </style>
 <section class="sec alt" id="contact">
   <div class="wrap center rv">
@@ -683,7 +687,7 @@ footer .hfoot img{width:200px;height:auto;display:block}
 
 <footer>
   <svg class="wv" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V20Q1100 50 1000 20T800 20T600 20T400 20T200 20T0 20Z" fill="var(--alt)"/></svg>
-  <div class="wrap"><img src="../shared/img/logo-full-night.webp" alt="شعار مركز تمكين شباب النعيم"><div class="t"><b>مركز تمكين شباب النعيم</b><a class="hfoot" href="https://ammar2525.github.io/naim-apple-sample/"><img src="../shared/img/logo-color.webp" alt="شعار مركز النعيم الثقافي والتراثي"></a><span>النعيم والبرهامة، مملكة البحرين</span><span>من لجانه: <a href="https://ammar2525.github.io/naim-apple-sample/">مركز النعيم الثقافي والتراثي</a> · نسخة أولى للمراجعة</span></div></div>
+  <div class="wrap"><div class="flogos"><img class="ft1" src="../shared/img/logo-full-night.webp" alt="شعار مركز تمكين شباب النعيم"><i></i><a class="hfoot" href="https://ammar2525.github.io/naim-apple-sample/" title="مركز النعيم الثقافي والتراثي"><img src="../shared/img/symbol-color.webp" alt="شعار مركز النعيم الثقافي والتراثي"></a></div><div class="t"><b>مركز تمكين شباب النعيم</b><a class="b2" href="https://ammar2525.github.io/naim-apple-sample/">مركز النعيم الثقافي والتراثي</a></div></div>
 </footer>
 
 <style>
