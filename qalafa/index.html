@@ -43,6 +43,7 @@ a{color:inherit}
 .brand img{width:26px;height:26px;object-fit:contain}
 .links{display:flex;gap:4px;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none}
 .links::-webkit-scrollbar{display:none}
+.links a{flex:none}
 .links a{text-decoration:none;font-size:14.5px;padding:6px 12px;border-radius:999px;color:rgba(255,255,255,.78);white-space:nowrap;transition:.2s}
 .links a:hover,.links a.on{background:rgba(255,255,255,.14);color:#fff}
 
@@ -58,15 +59,15 @@ a{color:inherit}
 .pill:hover{background:var(--gold2);color:var(--deep-ink,var(--deep))}
 .pill.ghost{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
 .pill.ghost:hover{background:var(--card,#fff);color:var(--deep-ink,var(--deep))}
-.frame{position:relative;justify-self:center;width:min(420px,100%)}
-.frame img{width:100%;display:block;border-radius:28px;box-shadow:0 40px 80px rgba(0,0,0,.45);animation:float 7s ease-in-out infinite}
+.frame{position:relative;justify-self:center;width:min(320px,100%);display:flex;justify-content:center}
+.frame img{width:100%;max-height:min(58svh,460px);object-fit:cover;display:block;border-radius:28px;box-shadow:0 40px 80px rgba(0,0,0,.45);animation:float 7s ease-in-out infinite}
 .frame:after{content:"";position:absolute;inset:auto 10% -18px;height:30px;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent);filter:blur(6px);z-index:-1}
 @keyframes float{50%{transform:translateY(-10px) rotate(-.6deg)}}
 .waves{position:absolute;inset:auto 0 0;height:90px;pointer-events:none}
 .waves path{animation:drift 12s linear infinite}
 .waves path:nth-child(2){animation-duration:18s;animation-direction:reverse}
 @keyframes drift{to{transform:translateX(-200px)}}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);text-align:center;min-height:0;padding-block:50px 120px}.hero p{margin-inline:auto}.ctas{justify-content:center}.frame{width:min(300px,80%);grid-row:1}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);text-align:center;min-height:0;padding-block:50px 120px}.hero p{margin-inline:auto}.ctas{justify-content:center}.frame{width:min(220px,62%);grid-row:1}.frame img{max-height:40svh}}
 
 /* stats */
 .stats{background:var(--deep);color:#fff;padding:0 0 70px}
