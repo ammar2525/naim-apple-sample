@@ -156,7 +156,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .rv{opacity:0;transform:translateY(40px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}.hero{height:auto}.hero .stick{position:relative;height:auto;padding:80px 0 380px}html{scroll-behavior:auto}}
-.dd .g,.hero .num,.ax i{font-family:"SF Pro Display",system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important}
+.dd .g,.hero .num,.ax i{font-family:Qomra,Tahoma,sans-serif!important}
 
 .rsheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.35);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s;display:flex;align-items:flex-end;justify-content:center}
 .rsheet.open{opacity:1;visibility:visible;transition:opacity .35s}
@@ -184,7 +184,7 @@ body.lock{overflow:hidden}
 .rsheet h2.tabh{font-size:24px;margin:28px 0 10px;padding-top:16px;border-top:2px solid var(--line)}.rsheet h2.tabh:first-child{border-top:0;margin-top:0;padding-top:0}
 #rsTabs[hidden]{display:none}
 .tile .ic.ic-photo{width:56px;height:68px;object-fit:cover;border-radius:14px;box-shadow:0 10px 20px -12px rgba(0,0,0,.45)}
-.visits{display:inline-flex;align-items:center;gap:8px;background:var(--tile);border:1.5px solid light-dark(#e3dccd,#3a3a3c);box-shadow:0 4px 0 light-dark(#e3dccd,#3a3a3c);border-radius:13px;padding:6px 14px;color:var(--ink)}.visits[hidden]{display:none}.visits .vc-n{font-family:system-ui,Arial,sans-serif;font-weight:800;color:var(--gold);font-size:17px}
+.visits{display:inline-flex;align-items:center;gap:8px;background:var(--tile);border:1.5px solid light-dark(#e3dccd,#3a3a3c);box-shadow:0 4px 0 light-dark(#e3dccd,#3a3a3c);border-radius:13px;padding:6px 14px;color:var(--ink)}.visits[hidden]{display:none}.visits .vc-n{font-family:Qomra,Tahoma,sans-serif;font-weight:800;color:var(--gold);font-size:17px}
 #rsTabs .upb{background:#3F8F3A;color:#fff;border-color:#3F8F3A}#rsTabs .upb:hover{background:#2f7a2b}
 .upm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%;background:var(--alt);border-radius:16px;padding:10px 12px}.upm b{font-size:14px}.upm button{background:var(--c);color:#fff;border-color:var(--c)}
 </style>
@@ -271,7 +271,7 @@ body.lock{overflow:hidden}
 <footer><div class="wrap"><span data-k="foot_1">مركز النعيم الثقافي والتراثي</span><span data-k="foot_2">عينة تصميم — النعيم، البحرين</span><span class="visits" data-visits hidden></span></div></footer>
 
 <div class="rsheet" id="rsheet" role="dialog" aria-modal="true" aria-label="قراءة"><div class="panel"><div class="bar"><small id="rsK"></small><button type="button" class="x" id="rsX" aria-label="إغلاق">✕</button></div><h2 id="rsT"></h2><div class="rchips" id="rsTabs" hidden role="group" aria-label="أقسام القراءة" style="justify-content:flex-start;margin:0 0 18px"></div><div class="body" id="rsB"></div></div></div>
-<script src="admin.js?v=20261203s"></script>
+<script src="admin.js?v=20261206f"></script>
 <script>
 (async()=>{
 let C;try{C=await NA.load('content.json')}catch(e){C=null}

@@ -93,7 +93,7 @@
   .na-nav details{margin-bottom:6px}.na-nav summary{cursor:pointer;font-weight:900;font-size:14px;padding:8px 6px;color:#1d1d1f}
   .na-nav a{display:block;padding:8px 12px;border-radius:10px;text-decoration:none;color:#3a3a3c;font-size:14px;line-height:1.4}
   .na-nav a:hover{background:#f5f5f7}.na-nav a[aria-current=true]{background:#1d1d1f;color:#fff}
-  .na-nav a,.na-nav summary,.na-crumb{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+  .na-nav a,.na-nav summary,.na-crumb{font-family:Qomra,Tahoma,sans-serif}
   .na-crumb{font-size:13px;color:#B8862B;font-weight:700;margin:4px 0 10px}
   .na-card{background:#fff;border:1px solid #e5e5ea;border-radius:18px;padding:18px 20px;margin:0 0 14px}
   .na-card h3{margin:0 0 4px;font-size:19px;font-weight:900}.na-card h4{margin:16px 0 6px;font-size:15px}.na-sub{margin:0 0 12px;color:#6e6e73;font-size:14px}
