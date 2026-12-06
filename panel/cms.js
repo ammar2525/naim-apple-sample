@@ -4,6 +4,10 @@
 (function(){
   var S=document.currentScript;
   var SITE=(S&&S.getAttribute('data-site'))||'unknown';
+  // صفحة واحدة تعرض عدة سجلات (مثل صفحة العائلة ?f=): لكل سجل تعديلاته الخاصة
+  var PARAM=S&&S.getAttribute('data-site-param');
+  if(PARAM){var pv=new URLSearchParams(location.search).get(PARAM)||'';SITE=SITE+'-'+hid(pv)}
+  function hid(x){var h=5381;for(var i=0;i<x.length;i++)h=((h*33)^x.charCodeAt(i))>>>0;return h.toString(36)}
     var EDIT=window.name==='cms-preview';
   var SEL='h1,h2,h3,h4,h5,h6,p,li,blockquote,figcaption,dt,dd,th,td,summary,a,button';
   var ready=false,queued=null,byTag={},keyOf=new Map(),vars=[],touched=new Map(),addNodes={},missing=[],pick=true,selKey=null;

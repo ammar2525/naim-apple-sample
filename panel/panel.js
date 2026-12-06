@@ -8,7 +8,7 @@
 const REPO='ammar2525/naim-apple-sample',BRANCH='main',API='https://api.github.com/repos/'+REPO;
 const RAW='https://raw.githubusercontent.com/'+REPO+'/'+BRANCH+'/';
 const DATA='panel/data/',TAG='[لوحة التحكم]';
-const SITES=[
+let SITES=[
   {id:'tamkeen',name:'مركز تمكين شباب النعيم',path:'../tamkeen/index.html',g:'مركز التمكين ولجانه'},
   {id:'qalafa',name:'القلافة · صناعة السفن',path:'../qalafa/index.html',g:'مركز التمكين ولجانه'},
   {id:'zeraa',name:'دواليب البرهامة · الزراعة',path:'../zeraa/index.html',g:'مركز التمكين ولجانه'},
@@ -27,13 +27,24 @@ const SITES=[
   {id:'ch4',name:'الباب 4 · المؤسسات والمرافق',path:'../ch4.html',g:'النعيم · الملف الشامل'},
   {id:'ch5',name:'الباب 5 · الحياة التعليمية',path:'../ch5.html',g:'النعيم · الملف الشامل'},
   {id:'ch6',name:'الباب 6 · العوائل',path:'../ch6.html',g:'النعيم · الملف الشامل'},
-  {id:'album',name:'ألبوم الصور',path:'../album.html',g:'النعيم · الملف الشامل'}
+  {id:'album',name:'ألبوم الصور',path:'../album.html',g:'النعيم · الملف الشامل'},
+  {id:'heritage',name:'لجنة مركز النعيم الثقافي والتراثي',path:'/Al-Naeem-Cultural-/lajna/index.html',g:'مركز النعيم الثقافي والتراثي'},
+  {id:'heritage-platform',name:'منصة مركز النعيم الثقافي والتراثي',path:'/Al-Naeem-Cultural-/index.html',g:'مركز النعيم الثقافي والتراثي'}
 ];
+// صفحات العوائل: صفحة لكل عائلة، وصلاحيتها واحدة «صفحات العوائل»
+const hid=x=>{let h=5381;for(let i=0;i<x.length;i++)h=((h*33)^x.charCodeAt(i))>>>0;return h.toString(36)};
+const permKey=id=>id.startsWith('family-')?'family':id;
+const PERM_SITES=()=>SITES.filter(s=>!s.id.startsWith('family-')).concat([{id:'family',name:'صفحات العوائل ('+SITES.filter(s=>s.id.startsWith('family-')).length+')'}]);
+async function loadFamilies(){
+  try{const r=await fetch('../families.json?t='+Date.now(),{cache:'no-store'});const d=await r.json();
+    Object.keys(d.items||{}).forEach(k=>{const id='family-'+hid(k);if(!SITES.find(s=>s.id===id))SITES.push({id,name:'عائلة '+k,path:'../family.html?f='+encodeURIComponent(k),g:'صفحات العوائل'})});
+  }catch(e){}
+}
 const ACTS={text:'تعديل النصوص',del:'الحذف',add:'الإضافة',style:'الخط والألوان'};
 const ROLES={manager:'مدير',supervisor:'مشرف'};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const siteName=id=>(SITES.find(s=>s.id===id)||{name:id}).name;
+const siteName=id=>id==='family'?'صفحات العوائل':(SITES.find(s=>s.id===id)||{name:id}).name;
 const clone=o=>JSON.parse(JSON.stringify(o||{}));
 const fmt=t=>{try{return new Date(t).toLocaleString('ar-BH',{dateStyle:'medium',timeStyle:'short'})}catch(e){return ''}};
 const isHex=v=>/^#[0-9a-f]{6}$/i.test(v||'');
@@ -120,7 +131,7 @@ function actsNeeded(ch){
   if(Object.keys(ch.vars||{}).length||ch.zoom!=null)s.add('style');
   return [...s];
 }
-const siteAllowed=(st,site)=>!!st&&(st.scope==='all'||st.allSites===true||(st.sites||[]).includes(site));
+const siteAllowed=(st,site)=>!!st&&(st.scope==='all'||st.allSites===true||(st.sites||[]).includes(permKey(site)));
 function scopeOk(st,site,acts){
   if(!st)return {ok:false,why:['ليس عضواً في الفريق']};
   const why=[];
@@ -421,7 +432,7 @@ function memberFields(st,isNew){
     `<div class="grid2" style="margin:10px 0">
     <div class="field" style="margin:0"><label>الدور</label><select data-f="role"><option value="manager">مدير</option><option value="supervisor">مشرف</option></select></div>
     <div class="field" style="margin:0"><label>نطاق الصلاحية</label><select data-f="scope"><option value="all">عامة: كل المواقع وكل الأعمال</option><option value="limited">محدودة: أحددها</option></select></div></div>
-    <div data-lim><div style="font-weight:700;font-size:14px">المواقع المسموحة</div><div class="grid2"><label class="chk"><input type="checkbox" data-allsites>كل المواقع</label>${SITES.map(s=>`<label class="chk"><input type="checkbox" data-site="${esc(s.id)}">${esc(s.name)}</label>`).join('')}</div>
+    <div data-lim><div style="font-weight:700;font-size:14px">المواقع المسموحة</div><div class="grid2"><label class="chk"><input type="checkbox" data-allsites>كل المواقع</label>${PERM_SITES().map(s=>`<label class="chk"><input type="checkbox" data-site="${esc(s.id)}">${esc(s.name)}</label>`).join('')}</div>
     <div style="font-weight:700;font-size:14px;margin-top:10px">الأعمال المسموحة</div><div class="grid2">${Object.keys(ACTS).map(a=>`<label class="chk"><input type="checkbox" data-act="${a}">${ACTS[a]}</label>`).join('')}</div></div>`;
   f.querySelector('[data-f=role]').value=st.role;f.querySelector('[data-f=scope]').value=st.scope;
   f.querySelectorAll('[data-site]').forEach(x=>x.checked=st.allSites===true||(st.sites||[]).includes(x.dataset.site));
@@ -505,14 +516,14 @@ function renderSup(){
   const ms=roster.members.filter(m=>!supRole||m.role===supRole);
   if(!ms.length){box.appendChild(el('div',{className:'empty'},supRole==='supervisor'?'لا يوجد مشرفون بعد. أضفهم من تبويب «الفريق والصلاحيات».':'لا يوجد أحد هنا بعد.'));return}
   const wrap=el('div',{className:'scroll'});const t=el('table',{className:'mx'});
-  t.innerHTML='<thead><tr><th class="nm" scope="col">العضو</th><th class="all" scope="col">كل المواقع</th>'+SITES.map(s=>'<th scope="col">'+esc(s.name)+'</th>').join('')+'<th class="acts" scope="col">الأعمال المسموحة</th></tr></thead>';
+  t.innerHTML='<thead><tr><th class="nm" scope="col">العضو</th><th class="all" scope="col">كل المواقع</th>'+PERM_SITES().map(s=>'<th scope="col">'+esc(s.name)+'</th>').join('')+'<th class="acts" scope="col">الأعمال المسموحة</th></tr></thead>';
   const tb=el('tbody');
   ms.forEach(st=>{
     const full=st.scope==='all',all=full||st.allSites===true,tr=el('tr');
-    const nm=el('td',{className:'nm'});const w=el('span',{className:'who'},st.name||'عضو');w.appendChild(el('span',{className:'sub'},(ROLES[st.role]||'عضو')+' · '+(all?'كل المواقع':((st.sites||[]).length+' من '+SITES.length))));nm.appendChild(w);tr.appendChild(nm);
+    const nm=el('td',{className:'nm'});const w=el('span',{className:'who'},st.name||'عضو');w.appendChild(el('span',{className:'sub'},(ROLES[st.role]||'عضو')+' · '+(all?'كل المواقع':((st.sites||[]).length+' من '+PERM_SITES().length))));nm.appendChild(w);tr.appendChild(nm);
     const ta=el('td',{className:'all'});const ca=el('input',{type:'checkbox',checked:all,disabled:full,title:full?'صلاحيته عامة؛ غيّرها من «الفريق والصلاحيات»':'كل المواقع'});ca.setAttribute('aria-label','كل المواقع لـ '+(st.name||'العضو'));
     ca.onchange=()=>queueAccess(st.id,{allSites:ca.checked});ta.appendChild(ca);tr.appendChild(ta);
-    SITES.forEach(s=>{const td=el('td');const c=el('input',{type:'checkbox',checked:all||(st.sites||[]).includes(s.id),disabled:all});c.setAttribute('aria-label',s.name+' لـ '+(st.name||'العضو'));
+    PERM_SITES().forEach(s=>{const td=el('td');const c=el('input',{type:'checkbox',checked:all||(st.sites||[]).includes(s.id),disabled:all});c.setAttribute('aria-label',s.name+' لـ '+(st.name||'العضو'));
       c.onchange=()=>{const set=new Set(st.sites||[]);if(c.checked)set.add(s.id);else set.delete(s.id);
         if(!set.size){toast('يبقى موقع واحد على الأقل؛ لإيقاف العضو أزله من «الفريق والصلاحيات»');c.checked=true;return}
         queueAccess(st.id,{allSites:false,sites:[...set]})};
@@ -522,7 +533,7 @@ function renderSup(){
   });
   t.appendChild(tb);wrap.appendChild(t);box.appendChild(wrap);
   const sum=el('div',{className:'sumrow'});
-  SITES.forEach(s=>sum.appendChild(el('span',{className:'pill'},s.name+': '+ms.filter(m=>siteAllowed(m,s.id)).length)));
+  PERM_SITES().forEach(s=>sum.appendChild(el('span',{className:'pill'},s.name+': '+ms.filter(m=>siteAllowed(m,s.id)).length)));
   box.appendChild(el('h3',{style:'margin:20px 0 0;font-size:16px'},'عدد من يدخل كل صفحة'));box.appendChild(sum);
   box.appendChild(el('p',{className:'small muted',style:'margin-top:12px'},'لتغيير الأعمال المسموحة أو الدور أو كلمة المرور، استخدم تبويب «الفريق والصلاحيات».'));
 }
@@ -645,6 +656,7 @@ $('#resetForm').addEventListener('submit',async e=>{
 $('#logout').onclick=()=>{sess={};adminPw=null;try{sessionStorage.removeItem('cms-sess')}catch(e){}location.reload()};
 
 (async function boot(){
+  await loadFamilies();
   setTimeout(()=>{const q=$('#q');if(q&&/@/.test(q.value)){q.value='';renderList()}},800);
   renderSites();renderList();renderDraftBar();
   if(sess.role){
