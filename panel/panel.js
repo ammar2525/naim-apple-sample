@@ -29,7 +29,8 @@ let SITES=[
   {id:'ch6',name:'الباب 6 · العوائل',path:'../ch6.html',g:'النعيم · الملف الشامل'},
   {id:'album',name:'ألبوم الصور',path:'../album.html',g:'النعيم · الملف الشامل'},
   {id:'heritage',name:'لجنة مركز النعيم الثقافي والتراثي',path:'/Al-Naeem-Cultural-/lajna/index.html',g:'مركز النعيم الثقافي والتراثي'},
-  {id:'heritage-platform',name:'منصة مركز النعيم الثقافي والتراثي',path:'/Al-Naeem-Cultural-/index.html',g:'مركز النعيم الثقافي والتراثي'}
+  {id:'heritage-platform',name:'منصة مركز النعيم الثقافي والتراثي',path:'/Al-Naeem-Cultural-/index.html',g:'مركز النعيم الثقافي والتراثي'},
+  {id:'alnaim01',name:'مركز النعيم الثقافي والتراثي (Alnaim01)',path:'/Alnaim01/index.html',g:'مركز النعيم الثقافي والتراثي'}
 ];
 // صفحات العوائل: صفحة لكل عائلة، وصلاحيتها واحدة «صفحات العوائل»
 const hid=x=>{let h=5381;for(let i=0;i<x.length;i++)h=((h*33)^x.charCodeAt(i))>>>0;return h.toString(36)};
