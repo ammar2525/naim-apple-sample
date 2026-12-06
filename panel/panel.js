@@ -51,7 +51,7 @@ const fmt=t=>{try{return new Date(t).toLocaleString('ar-BH',{dateStyle:'medium',
 const isHex=v=>/^#[0-9a-f]{6}$/i.test(v||'');
 const VN={bg:'الخلفية',ink:'النص',muted:'النص الثانوي',line:'الخطوط',tile:'البطاقات',alt:'خلفية بديلة',card:'البطاقات',paper:'الورق',gold:'الذهبي',goldbg:'خلفية ذهبية',brown:'البني',cream:'الكريمي',sand:'الرملي',sand2:'رملي ثانٍ',body:'نص المتن',pale:'فاتح',accent:'لون مميز',teal:'الفيروزي',sea:'البحري',green:'الأخضر',blue:'الأزرق',navy:'الكحلي'};
 const vname=n=>{const k=n.slice(2);return VN[k]||k};
-const TAGN={h1:'عنوان رئيسي',h2:'عنوان',h3:'عنوان فرعي',h4:'عنوان صغير',h5:'عنوان صغير',h6:'عنوان صغير',p:'فقرة',li:'بند',blockquote:'اقتباس',a:'رابط',button:'زر',td:'خلية',th:'خلية',dt:'مصطلح',dd:'شرح',figcaption:'تعليق صورة',summary:'عنوان قابل للفتح'};
+const TAGN={h1:'عنوان رئيسي',h2:'عنوان',h3:'عنوان فرعي',h4:'عنوان صغير',h5:'عنوان صغير',h6:'عنوان صغير',p:'فقرة',li:'بند',blockquote:'اقتباس',a:'رابط',button:'زر',td:'خلية',th:'خلية',dt:'مصطلح',dd:'شرح',figcaption:'تعليق صورة',summary:'عنوان قابل للفتح',b:'نص بارز',strong:'نص بارز',small:'نص صغير',label:'تسمية',i:'نص مائل',em:'نص مائل'};
 const tagName=t=>TAGN[t]||'نص';
 
 /* ---------- تشفير ورفع إلى GitHub ---------- */

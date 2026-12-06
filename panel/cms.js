@@ -33,6 +33,17 @@
       return !el.querySelector(SEL); // العناصر النهائية فقط
     });
     all.forEach(function(el){var t=el.tagName.toLowerCase();(byTag[t]=byTag[t]||[]).push(el);keyOf.set(el,t+':'+(byTag[t].length-1))});
+    // نصوص داخل div و span و b و small وغيرها لا تغطيها العناصر السابقة: نضيف حاويتها المباشرة
+    var extra=[],seen=new Set(),tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),tn;
+    while((tn=tw.nextNode())){
+      if(tn.textContent.replace(/\s+/g,'').length<2)continue;
+      var pe=tn.parentElement;if(!pe||pe===document.body||seen.has(pe))continue;
+      if(pe.closest('#cms-fab,script,style,noscript,template,svg'))continue;
+      var q=pe,inside=false;while(q){if(keyOf.has(q)){inside=true;break}q=q.parentElement}
+      if(inside)continue;seen.add(pe);extra.push(pe);
+    }
+    extra.forEach(function(el){var t=el.tagName.toLowerCase();(byTag[t]=byTag[t]||[]).push(el);keyOf.set(el,t+':'+(byTag[t].length-1))});
+    all=all.concat(extra).sort(function(a,b){return a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1});
     // ألوان الموقع من متغيرات CSS
     var names={};
     [].forEach.call(document.styleSheets,function(sh){var rules;try{rules=sh.cssRules}catch(e){return}
