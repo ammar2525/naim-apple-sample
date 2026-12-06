@@ -592,20 +592,25 @@ $('#loginForm').addEventListener('submit',async e=>{
     const h=await emailHash(email);await loadRoster();
     const m=roster.members.find(x=>x.emailHash===h);
     if(m){
-      let k;try{k=await open_(pw,m.vault)}catch(_){throw new Error('bad')}
+      let k;try{k=await open_(pw,m.vault)}catch(_){throw new Error('pw')}
       sess={role:'staff',req:k,id:m.id};saveSess();me={owner:false,staff:m,known:true};await enter();return;
     }
-    if(roster.owner&&roster.owner.emailHash&&roster.owner.emailHash!==h)throw new Error('bad');
+    if(roster.owner&&roster.owner.emailHash&&roster.owner.emailHash!==h)throw new Error('email');
     const v=await getVault();if(!v)throw new Error('novault');
     let tok=null;for(const en of (v.entries||[])){try{tok=await open_(pw,en);break}catch(_){}}
-    if(!tok)throw new Error('bad');
-    const repo=await gh('',{},tok);if(!repo||!(repo.permissions&&repo.permissions.push))throw new Error('tok');
+    if(!tok)throw new Error('pw');
+    let repo=null;try{repo=await gh('',{},tok)}catch(_){throw new Error('tok')}
+    if(!repo||!(repo.permissions&&repo.permissions.push))throw new Error('tok');
     sess={role:'owner',tok};adminPw=pw;
     if(roster.reqKey){try{sess.req=await open_(pw,roster.reqKey)}catch(_){}}
     saveSess();me={owner:true,staff:null,known:true};
     if(!roster.owner||!roster.owner.emailHash){await loadRoster();roster.owner={emailHash:h};await saveRoster('اعتماد بريد الأدمن');toast('اعتُمد بريدك للدخول في المرات القادمة')}
     await enter();
-  }catch(x){err.textContent=x&&x.message==='novault'?'تعذّر قراءة مفتاح الأدمن من المستودع':x&&x.message==='tok'?'مفتاح الأدمن المحفوظ لا يملك صلاحية النشر أو انتهت مدته':'البريد أو كلمة المرور غير صحيحة'}
+  }catch(x){const M={novault:'تعذّر قراءة ملف مفتاح الأدمن من الموقع؛ حدّث الصفحة وأعد المحاولة',
+      email:'هذا البريد غير مسجّل في اللوحة. اكتب بريد الأدمن الذي دخلت به أول مرة، أو بريدك الذي أعطاك إياه الأدمن',
+      pw:'البريد صحيح، لكن كلمة المرور غير صحيحة',
+      tok:'كلمة المرور صحيحة، لكن مفتاح GitHub المحفوظ خلفها انتهت صلاحيته أو لا يملك صلاحية النشر. اضغط «نسيت كلمة المرور؟» وضع مفتاحاً جديداً'};
+    err.textContent=M[x&&x.message]||'تعذّر الاتصال، تأكد من الإنترنت وأعد المحاولة'}
   finally{btn.disabled=false;btn.textContent='دخول'}
 });
 /* ---------- نسيت كلمة المرور ---------- */
