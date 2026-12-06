@@ -250,8 +250,8 @@ function select(k,fromFrame){
   sel=k;renderList();renderEditor();
   if(!fromFrame&&$('#frame').contentWindow)$('#frame').contentWindow.postMessage({type:'cms:select',key:k},'*');
   const b=document.querySelector('#list button.on');if(b&&fromFrame&&innerWidth>1100)b.scrollIntoView({block:'nearest'});
-  // على الشاشات الضيقة يقع المحرر أسفل المعاينة: انقل الشاشة إليه
-  if(innerWidth<=1100){const t=$('#elTitle');if(t)setTimeout(()=>t.scrollIntoView({block:'start'}),60)}
+  // على الشاشات الضيقة يظهر المحرر لوحةً منزلقة أسفل الشاشة
+  $('#insp').classList.add('open');$('#insp').scrollTop=$('#elTitle').offsetTop-50;
 }
 
 /* ---------- أحداث المحرر ---------- */
@@ -284,6 +284,8 @@ $('#zoom').addEventListener('change',()=>{d().zoom=+$('#zoom').value/100;if(d().
 $('#vars').addEventListener('change',e=>{const n=e.target.getAttribute('data-v');if(!n)return;const ed=d();ed.vars=ed.vars||{};ed.vars[n]=e.target.value;changed()});
 $('#site').onchange=()=>loadSite($('#site').value);
 $('#q').oninput=renderList;
+$('#closeEd').onclick=()=>$('#insp').classList.remove('open');
+$('#openSettings').onclick=()=>{$('#insp').classList.add('open');$('#insp').scrollTop=0};
 [['#segH','h'],['#segA','a'],['#segC','c']].forEach(([s,v])=>$(s).onclick=()=>{view=v;['#segH','#segA','#segC'].forEach(x=>$(x).setAttribute('aria-pressed',x===s));renderList()});
 $('#list').onclick=e=>{const b=e.target.closest('button[data-k]');if(b)select(b.getAttribute('data-k'))};
 $('#copyH').onclick=()=>{
