@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة تحكم مواقع النعيم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: لوحة عمل هادئة ودقيقة، لا زخرفة.
+   IDEA: دفتر ورشة القلاف: الموقع أمامك والأدوات على الطاولة بجانبه.
+   PICTURE: معاينة الموقع الحية هي الصورة، تحتل وسط الشاشة.
+   COLOUR and TYPE: بني الهوية #471C03 وذهبي #B8862B على أبيض، Tajawal.
+   LAYOUT: شريط علوي، تبويبات، ثلاثة أعمدة (العناصر · المعاينة · المحرر) تتكدس على الهاتف. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--alt:light-dark(#f6f3ee,#1b1917);--tile:light-dark(#ffffff,#211e1b);--ink:light-dark(#1d1a17,#f3efe9);--muted:light-dark(#6d655c,#a9a097);--line:light-dark(#e3ddd3,#37322d);--brown:light-dark(#471C03,#e7b768);--gold:#B8862B;--ok:light-dark(#15803d,#4ade80);--bad:light-dark(#b42318,#f87171);--blue:light-dark(#1d4ed8,#93b4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Tajawal,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--tile);font-weight:700}
+.btn.pri{background:var(--brown);color:light-dark(#fff,#1d1a17);border-color:transparent}
+.btn.ok{background:var(--ok);color:light-dark(#fff,#0b1a10);border-color:transparent}
+.btn.bad{color:var(--bad);border-color:currentColor;background:transparent}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.muted{color:var(--muted)}.small{font-size:13px}
+input[type=text],input[type=password],input[type=email],input[type=search],select,textarea{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--tile);font-size:16px}
+textarea{min-height:110px;resize:vertical;line-height:1.6}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:14px max(3vw,16px);background:var(--brown);color:light-dark(#fff,#1d1a17)}
+.top h1{margin:0;font-size:22px;line-height:1.1;font-weight:800}
+.top .who{margin-inline-start:auto;display:flex;align-items:center;gap:10px;font-size:14px}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--gold);color:#1d1a17;font-weight:700;font-size:13px;white-space:nowrap}
+.tabs{display:flex;gap:4px;padding:0 max(3vw,16px);border-bottom:1px solid var(--line);background:var(--alt);overflow-x:auto}
+.tabs button{border:0;background:none;padding:14px 16px;min-height:48px;font-weight:700;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--gold)}
+.tabs .n{display:inline-block;min-width:22px;padding:0 6px;margin-inline-start:6px;border-radius:999px;background:var(--bad);color:#fff;font-size:12px;line-height:20px;text-align:center}
+.notice{margin:12px max(3vw,16px) 0;padding:12px 16px;border-radius:12px;background:var(--alt);border:1px solid var(--line);font-size:15px}
+.notice.warn{border-color:var(--gold)}
+</style>
+<header class="top">
+  <h1>لوحة تحكم مواقع النعيم</h1>
+  <span class="small" style="opacity:.85" id="trialNote">مرتبطة بمواقعك على GitHub</span>
+  <div class="who"><span id="whoName">جارٍ التعرف على الحساب…</span><span class="badge" id="whoRole" hidden></span><button class="btn" id="logout" hidden style="min-height:36px;padding:4px 12px;background:transparent;color:inherit;border-color:currentColor">خروج</button></div>
+</header>
+<nav class="tabs" role="tablist" aria-label="أقسام اللوحة">
+  <button role="tab" data-tab="content" aria-selected="true">المواقع والمحتوى</button>
+  <button role="tab" data-tab="requests" aria-selected="false">طلبات الموافقة<span class="n" id="reqCount" hidden>0</span></button>
+  <button role="tab" data-tab="sup" aria-selected="false" id="supTab" hidden>صلاحيات المشرفين</button>
+  <button role="tab" data-tab="team" aria-selected="false">الفريق والصلاحيات</button>
+  <button role="tab" data-tab="history" aria-selected="false">سجل النشر</button>
+</nav>
+<div id="gate"></div><div id="banner"></div>
+
+<style>
+.view{display:none}.view.on{display:block}
+.work{display:grid;grid-template-columns:300px minmax(0,1fr) 330px;gap:0;min-height:calc(100vh - 150px)}
+.side,.insp{padding:16px;border-inline-end:1px solid var(--line);background:var(--alt);overflow:auto;max-height:calc(100vh - 150px)}
+.insp{border-inline-end:0;border-inline-start:1px solid var(--line)}
+.side h2,.insp h2{font-size:17px;margin:4px 0 10px}
+.seg{display:flex;gap:4px;margin:10px 0}.seg button{flex:1;min-height:40px;border:1px solid var(--line);background:var(--tile);border-radius:8px;font-weight:700;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--brown);color:light-dark(#fff,#1d1a17);border-color:transparent}
+.list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.list button{width:100%;text-align:start;border:1px solid transparent;background:var(--tile);border-radius:8px;padding:8px 10px;font-size:14px;line-height:1.45;display:flex;gap:8px;align-items:baseline}
+.list button:hover{border-color:var(--line)}.list button.on{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.list .tg{flex:none;font-size:11px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--alt);color:var(--muted);direction:ltr}
+.list .h1 .tg,.list .h2 .tg{background:var(--gold);color:#1d1a17}
+.list .lvl3{padding-inline-start:22px}.list .lvl4,.list .lvl5,.list .lvl6{padding-inline-start:36px}
+.list .chg{flex:none;width:8px;height:8px;border-radius:50%;background:var(--gold);align-self:center}
+.list .del{text-decoration:line-through;opacity:.6}
+.stage{display:flex;flex-direction:column;background:light-dark(#e9e5de,#0c0b0a)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--tile)}
+.bar .sp{flex:1}
+.frame{flex:1;position:relative;min-height:560px}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.frame .load{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted)}
+.field{margin:12px 0}.field>label,.field>.lb{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.range{display:flex;gap:10px;align-items:center}.range input{flex:1;accent-color:var(--gold)}
+.range output{min-width:52px;text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sw{display:flex;align-items:center;gap:8px}.sw input[type=color]{width:48px;height:44px;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--tile)}
+.vars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.vars label{display:flex;align-items:center;gap:6px;font-size:13px;justify-content:space-between}
+.vars input{width:40px;height:36px;border:1px solid var(--line);border-radius:6px;padding:1px}
+.orig{font-size:13px;color:var(--muted);background:var(--tile);border:1px dashed var(--line);border-radius:8px;padding:8px 10px;max-height:90px;overflow:auto}
+.lock{font-size:13px;color:var(--bad)}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+@media(max-width:1100px){.work{grid-template-columns:260px minmax(0,1fr)}.insp{grid-column:1/-1;border-inline-start:0;border-top:1px solid var(--line);max-height:none}}
+@media(max-width:700px){.work{grid-template-columns:1fr}.side{max-height:340px;border-inline-end:0}.frame{min-height:480px}}
+</style>
+<section class="view on" id="v-content">
+  <div class="work">
+    <aside class="side" aria-label="المواقع والعناصر">
+      <div class="field"><label for="site">الموقع</label><select id="site"></select></div>
+      <div class="seg" role="group" aria-label="طريقة العرض"><button id="segH" aria-pressed="true">العناوين</button><button id="segA" aria-pressed="false">كل العناصر</button><button id="segC" aria-pressed="false">المعدّل</button></div>
+      <input type="search" id="q" placeholder="ابحث في نصوص الموقع">
+      <div class="row" style="margin-top:8px"><button class="btn small" id="copyH" style="min-height:36px;padding:4px 12px">نسخ قائمة العناوين</button><span class="small muted" id="cnt"></span></div>
+      <ul class="list" id="list"></ul>
+    </aside>
+    <div class="stage">
+      <div class="bar">
+        <label class="row small" style="gap:6px"><input type="checkbox" id="pickMode" checked style="width:20px;height:20px">وضع التحديد بالنقر</label>
+        <span class="sp"></span>
+        <span class="small muted" id="draftInfo">لا تعديلات في المسودة</span>
+        <button class="btn" id="discard" disabled>تجاهل المسودة</button>
+        <button class="btn pri" id="commit" disabled>نشر التعديلات</button>
+      </div>
+      <div class="frame"><div class="load" id="frameLoad">جارٍ تحميل الموقع…</div><iframe id="frame" name="cms-preview" title="معاينة الموقع"></iframe></div>
+    </div>
+    <aside class="insp" aria-label="المحرر">
+      <h2>إعدادات الموقع كاملاً</h2>
+      <div class="field"><span class="lb">حجم الخط في الموقع كله</span>
+        <div class="range"><input type="range" id="zoom" min="80" max="140" step="5" value="100"><output id="zoomOut">100%</output></div></div>
+      <div class="field"><span class="lb">ألوان الموقع</span><div class="vars" id="vars"></div>
+        <p class="small muted" id="varsNote" style="margin:6px 0 0">تظهر هنا ألوان هوية الموقع المعرّفة في تصميمه.</p></div>
+      <div id="siteLock" class="lock" hidden>صلاحيتك لا تشمل الخط والألوان.</div>
+      <hr>
+      <h2 id="elTitle">العنصر المحدد</h2>
+      <p class="small muted" id="elHint">انقر أي نص في المعاينة، أو اختر عنواناً من القائمة.</p>
+      <div id="ed" hidden>
+        <div class="field"><span class="lb">النص الأصلي</span><div class="orig" id="origTxt"></div></div>
+        <div class="field"><label for="txt">النص الجديد</label><textarea id="txt"></textarea>
+          <p class="small muted" style="margin:4px 0 0">تعديل النص يزيل التنسيق الداخلي للعنصر (روابط أو تغميق داخل الفقرة).</p></div>
+        <div class="field"><span class="lb">حجم الخط</span><div class="range"><input type="range" id="fs" min="10" max="64" step="1" value="16"><output id="fsOut">الأصلي</output></div></div>
+        <div class="field row">
+          <div class="sw"><input type="color" id="c" value="#1d1a17" aria-label="لون النص"><span class="small">لون النص</span></div>
+          <div class="sw"><input type="color" id="bg" value="#ffffff" aria-label="لون الخلفية"><span class="small">الخلفية</span></div>
+        </div>
+        <div class="row"><button class="btn" id="resetStyle">إلغاء التنسيق</button><button class="btn" id="resetEl">إرجاع العنصر للأصل</button><button class="btn bad" id="delEl">حذف العنصر</button></div>
+        <hr>
+        <h2>إضافة عنصر جديد بعده</h2>
+        <div class="field row"><select id="addTag" style="width:auto;flex:1"><option value="p">فقرة</option><option value="h2">عنوان رئيسي</option><option value="h3">عنوان فرعي</option><option value="h4">عنوان صغير</option><option value="li">بند في قائمة</option><option value="blockquote">اقتباس</option></select></div>
+        <div class="field"><textarea id="addTxt" placeholder="اكتب نص العنصر الجديد"></textarea></div>
+        <button class="btn pri" id="addBtn">إضافة إلى المسودة</button>
+        <div id="elLock" class="lock" hidden></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<style>
+.wrap{max-width:1100px;margin:0 auto;padding:24px max(3vw,16px)}
+.wrap h2{font-size:24px;margin:0 0 6px;line-height:1.2}
+.cards{display:grid;gap:12px;margin-top:16px}
+.card{background:var(--tile);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{margin:0;font-size:17px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin:4px 0 10px}
+.st{font-weight:700;font-size:13px;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.st.pending{background:light-dark(#fdf3dc,#3a2e12);color:light-dark(#8a5a00,#f5c66b)}.st.approved{background:light-dark(#e3f5e8,#10301b);color:var(--ok)}.st.rejected{background:light-dark(#fde8e6,#3a1512);color:var(--bad)}
+.chg{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}
+.chg li{padding:8px 10px;border-radius:8px;background:var(--alt);font-size:14px}
+.chg .was{color:var(--muted);text-decoration:line-through}
+.chg .now{color:var(--ink);font-weight:500}
+.dot{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line);vertical-align:middle}
+.warn{color:var(--bad);font-weight:700;font-size:14px}
+.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px;margin-top:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 14px}
+.chk{display:flex;gap:8px;align-items:center;min-height:36px;font-size:14px}.chk input{width:20px;height:20px;accent-color:var(--gold)}
+.steps{margin:10px 0 0;padding-inline-start:20px;font-size:15px}
+</style>
+<section class="view" id="v-requests"><div class="wrap">
+  <h2 id="reqTitle">طلبات الموافقة</h2>
+  <p class="muted" id="reqSub">كل تعديل يقترحه مدير أو مشرف يصل هنا، ولا يظهر في الموقع إلا بعد موافقتك.</p>
+  <div class="seg" role="group" aria-label="تصفية" style="max-width:460px"><button data-f="pending" aria-pressed="true">بانتظار الموافقة</button><button data-f="approved" aria-pressed="false">المعتمدة</button><button data-f="rejected" aria-pressed="false">المرفوضة</button></div>
+  <div class="row" style="margin-top:10px"><button class="btn" id="reqRefresh">تحديث القائمة</button><span class="small muted" id="reqTime"></span></div>
+  <div class="cards" id="reqs"></div>
+</div></section>
+
+<section class="view" id="v-team"><div class="wrap">
+  <h2>الفريق والصلاحيات</h2>
+  <p class="muted">أضف مديراً أو مشرفاً ببريده وكلمة مرور تختارها له، وحدد له صلاحية عامة على كل المواقع أو محدودة بمواقع وأعمال بعينها. جميع تعديلاتهم تمر عليك للموافقة قبل النشر.</p>
+  <div id="keyBox"></div>
+  <div id="addMember"></div>
+  <div class="cards" id="staffList"></div>
+</div></section>
+
+<style>
+.mx{width:100%;border-collapse:separate;border-spacing:0;margin-top:16px;font-size:14px;background:var(--tile);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.mx th,.mx td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.mx thead th{background:var(--alt);font-size:13px;line-height:1.35;font-weight:700;min-width:92px}
+.mx th.nm,.mx td.nm{text-align:start;min-width:170px}
+.mx tr:last-child td{border-bottom:0}
+.mx th.all,.mx td.all{background:light-dark(#fbf5e8,#2a2215)}
+.mx input{width:24px;height:24px;accent-color:var(--gold);cursor:pointer}
+.mx input:disabled{cursor:not-allowed;opacity:.35}
+.mx .acts{font-size:12px;color:var(--muted);text-align:start;min-width:150px}
+.mx .who{font-weight:700}.mx .sub{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.sumrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pill{padding:6px 12px;border-radius:999px;background:var(--alt);border:1px solid var(--line);font-size:13px}
+@media(max-width:600px){.mx thead th{min-width:70px}}
+</style>
+<section class="view" id="v-sup"><div class="wrap">
+  <h2>صلاحيات المشرفين</h2>
+  <p class="muted">حدد لكل مشرف المواقع التي يدخلها: موقع واحد، أو عدة مواقع، أو كل المواقع. يُحفظ التغيير تلقائياً بعد ثوانٍ من آخر نقرة. لا يظهر للمشرف إلا المواقع المسموحة له، وكل ما يقترحه فيها ينتظر موافقتك.</p>
+  <div class="seg" role="group" aria-label="من يظهر" style="max-width:420px"><button data-r="supervisor" aria-pressed="true">المشرفون</button><button data-r="manager" aria-pressed="false">المديرون</button><button data-r="" aria-pressed="false">الجميع</button></div>
+  <p class="small muted" id="supSave" style="min-height:20px"></p>
+  <div id="supBox"></div>
+</div></section>
+
+<section class="view" id="v-history"><div class="wrap">
+  <h2>سجل النشر</h2>
+  <p class="muted">كل نشر يُحفظ في سجل GitHub، فتستطيع الرجوع إلى ما قبله.</p>
+  <div class="cards" id="hist"></div>
+</div></section>
+
+<style>
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;z-index:50;padding:16px}
+.dlg.on{display:grid}
+.dlg .box{background:var(--tile);border-radius:16px;padding:20px;max-width:560px;width:100%;max-height:90vh;overflow:auto}
+.dlg h3{margin:0 0 8px;font-size:19px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:700;z-index:60;display:none;max-width:90vw}
+.toast.on{display:block}
+</style>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="box"><h3 id="dlgT"></h3><div id="dlgB"></div><div class="row" style="margin-top:14px;justify-content:flex-end" id="dlgF"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<style>
+.login{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:var(--brown)}
+.login[hidden]{display:none}
+.login form{background:var(--tile);border-radius:18px;padding:28px;max-width:420px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.login h2{margin:0 0 6px;font-size:26px;line-height:1.15}
+.login .err{color:var(--bad);font-weight:700;min-height:24px;margin:8px 0 0}
+</style>
+<div class="login" id="login"><form id="loginForm" novalidate>
+  <h2>لوحة تحكم مواقع النعيم</h2>
+  <p class="muted" style="margin:0 0 14px">ادخل ببريدك وكلمة المرور التي أعطاك إياها الأدمن.</p>
+  <div class="field"><label for="lgEmail">البريد الإلكتروني</label><input type="text" id="lgEmail" inputmode="email" autocomplete="username" dir="ltr"></div>
+  <div class="field"><label for="lgPw">كلمة المرور</label><input type="password" id="lgPw" autocomplete="current-password" dir="ltr"></div>
+  <button class="btn pri" style="width:100%" id="lgBtn">دخول</button>
+  <p class="err" id="lgErr" role="alert"></p>
+  <p class="small muted" style="margin:6px 0 0">الأدمن: أول دخول بكلمة مرور لوحة الإدارة الحالية مع بريدك، فيُعتمد بريدك للمرات القادمة.</p>
+</form></div>
+
+
+<script src="panel.js"></script>
+</body>
+</html>
