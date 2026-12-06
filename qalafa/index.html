@@ -272,6 +272,13 @@ footer{padding:36px 0;font-size:13px}
 .hero .wrap{min-height:calc(88svh - 56px);padding-block:40px}
 .rv:nth-child(2){transition-delay:.08s}.rv:nth-child(3){transition-delay:.16s}.rv:nth-child(4){transition-delay:.24s}.rv:nth-child(5){transition-delay:.32s}.rv:nth-child(6){transition-delay:.4s}
 @media(max-width:600px){.sec{padding:54px 0}.wrap{padding-inline:16px}}
+:root{--mo:#e0b765}
+
+/* ===== حركة وتفاعل ===== */
+.mo-bar{position:fixed;top:0;inset-inline:0;height:3px;z-index:200;transform-origin:100% 50%;transform:scaleX(0);background:var(--mo,#e0b765);pointer-events:none}
+.mo-tilt{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;will-change:transform}
+.mo-hero-par{transition:transform .1s linear}
+@media(prefers-reduced-motion:reduce){.mo-bar{display:none}}
 </style>
 <link rel="stylesheet" href="../shared/suite.css">
 </head>
@@ -632,5 +639,27 @@ const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links
 links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));s&&spy.observe(s)});
 </script>
 <script src="../shared/suite.js" data-root="../" data-app="qalafa" data-nav=".nav .wrap" data-links="#links" data-strip="1"></script>
+<script>
+/* حركة وتفاعل: شريط التقدم، عدّ الأرقام، ميلان البطاقات، حركة الواجهة */
+(()=>{
+ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;if(RM)return;
+ const bar=document.createElement('div');bar.className='mo-bar';document.body.appendChild(bar);
+ const par=[...document.querySelectorAll('.hero .frame,.hero .art,.hero .grove')];par.forEach(e=>e.classList.add('mo-hero-par'));
+ let tk=0;const onS=()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const h=document.documentElement,m=h.scrollHeight-innerHeight;bar.style.transform='scaleX('+(m>0?scrollY/m:0)+')';const y=Math.min(scrollY,700);par.forEach((e,i)=>e.style.transform='translateY('+(y*(i%2?.12:.18))+'px)')})};
+ addEventListener('scroll',onS,{passive:true});onS();
+ /* عدّ الأرقام */
+ const nums=[...document.querySelectorAll('.stat b,.kpi b')].filter(b=>/\d/.test(b.textContent));
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const b=e.target,t=b.textContent,parts=t.split(/(\d+)/);const t0=performance.now(),D=1200;const step=n=>{const p=Math.min(1,(n-t0)/D),k=1-Math.pow(1-p,3);b.textContent=parts.map(s=>/^\d+$/.test(s)&&!(s.length===4&&+s>1800)?Math.round(+s*k):s).join('');if(p<1)requestAnimationFrame(step);else b.textContent=t};requestAnimationFrame(step)}),{threshold:.6});
+ nums.forEach(b=>io.observe(b));
+ /* ميلان البطاقات */
+ if(matchMedia('(hover: hover) and (pointer: fine)').matches){
+  document.querySelectorAll('.card,.lcard,.wood,.ship,.garden,.role,.kind,.prog,.xp,.field,.step,.ph,.rank,.tool,.stat').forEach(c=>{
+   c.classList.add('mo-tilt');
+   c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(800px) rotateX('+(-y*5)+'deg) rotateY('+(x*6)+'deg) translateY(-4px)'});
+   c.addEventListener('pointerleave',()=>{c.style.transform=''});
+  });
+ }
+})();
+</script>
 </body>
 </html>
