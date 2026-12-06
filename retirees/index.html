@@ -265,6 +265,13 @@ fieldset.cons input{width:auto;margin:0}
 .soon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
 .soon .st{display:inline-block;margin-top:10px;font-size:.75em;font-weight:900;background:var(--sand);border-radius:999px;padding:2px 12px;color:var(--amber)}
 @media(max-width:820px){.soon{grid-template-columns:minmax(0,1fr)}}
+.msr{display:block;max-width:420px;margin:34px auto 0}.msr input{width:100%;box-sizing:border-box;font:inherit;padding:12px 16px;border-radius:999px;border:1px solid var(--line,#d2d2d7);background:var(--card,#fff);color:inherit;text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:22px}
+.mlist span{background:var(--card,#fff);border-radius:14px;padding:11px 14px;font-weight:700;font-size:15.5px;display:flex;gap:10px;align-items:center;min-width:0;overflow-wrap:anywhere}
+.mlist span i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#14858b;color:#fff;font-size:12px}
+.mcount{text-align:center;color:var(--muted);margin-top:14px;font-size:14px}
+@media(max-width:480px){.mlist{grid-template-columns:minmax(0,1fr)}}
 </style>
 <link rel="stylesheet" href="../shared/suite.css">
 </head>
@@ -280,6 +287,7 @@ fieldset.cons input{width:auto;margin:0}
       <a href="#diwan">الديوانية</a>
       <a href="#bank">بنك الخبرات</a>
       <a href="#groups">مجموعات العمل</a>
+      <a href="#members">الأعضاء</a>
       <a href="#join">شارك معنا</a>
       <a href="#contact">تواصل معنا</a>
     </div>
@@ -442,6 +450,19 @@ fieldset.cons input{width:auto;margin:0}
     <div class="prog p2 rv"><h3>قاعدة المتطوعين</h3><p>من يرغب في التطوع، ومتى، وفي أي مجال.</p></div>
     <div class="prog p3 rv"><h3>الإرشاد</h3><p>متقاعد يرافق شاباً في دراسته أو عمله أو مشروعه.</p></div>
     <div class="prog p4 rv"><h3>جلسات نقل المعرفة</h3><p>لقاءات وورش يقدمها أصحاب الخبرة لأبناء النعيم والبرهامة.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="members" style="background:var(--cream)">
+  <div class="wrap center rv">
+    <span class="kick">أهل الملتقى</span>
+    <h2 class="h2">46 اسماً.. والباب مفتوح</h2>
+    <p class="lead">القائمة الأولية للمسجلين في ملتقى متقاعدي النعيم. إذا ورد اسمك بخطأ أو تحب تضيف اسمك، تواصل مع فريق الملتقى.</p>
+  </div>
+  <div class="wrap">
+    <label class="msr"><span class="sr">ابحث عن اسم</span><input id="mQ" type="search" placeholder="ابحث عن اسم…" autocomplete="off"></label>
+    <div class="mlist" id="mList"></div>
+    <p class="mcount" id="mCount"></p>
   </div>
 </section>
 
@@ -625,5 +646,12 @@ const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.
 links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));s&&spy.observe(s)});
 </script>
 <script src="../shared/suite.js" data-root="../" data-app="retirees" data-nav=".nav .wrap" data-links="#links" data-strip="1"></script>
+<script>
+(()=>{const N=["السيد عباس السيد على مدن", "ابراهيم حسن عبد الله الشيخ", "ابراهيم سلطان السلاطنة", "ابراهيم عبد الله الوطني", "احمد حسن احمد حسن", "احمد علي حسن نوح", "جمال صالح جواد دهنيم", "جواد جاسم رضي", "حبيب على نوع ال نوح", "حسن عبد العزيز الماضي", "حمزة أحمد على أحمد", "حمزة عبد المحسن جاسم", "حنان عبد المحسن عبد الله حماد", "ارضي مكي يوسف الاسكافي", "رهبر سعيد احمد فضل", "زهير عيسى العلم", "نسب احمد عبد الله عبد اللطيف", "سارة حماد", "سامي احمد آل نوح", "سعيد احمد مرهون", "عباس جاسم عبد الله السلاطنة", "عباس جعفر منصور على", "عبد الحميد حسن الماضي", "عبد الرضا حسن رجب", "عبد الرضا عبدالله حيدر", "عبدالله جاسم عبد المحسن جاسم علي", "عبد الله عباس جاسم السلاطنة", "عبد الله على حبيب الستراوي", "عبد الواحد إبراهيم الاسكافي", "على ابراهيم علي عيسى", "علي جاسم عبد المحسن جاسم على", "علي محمد حسين الغسرة", "علي منصور على الناصر", "غازي عبد المحسن جاسم على", "فاضل عباس احمد الحداد", "فراس عبد المحسن جاسم على", "كامل جعفر رضي عبدالله", "محمد تقي إبراهيم الاسكافي", "محمد حبيب علاوي", "محمد عبد الله محمد الأحمدي", "محمد غازي عبدالمحسن جاسم", "مهدي حسن على حسن الكليتي", "نزار غازي عبدالمحسن جاسم", "ياسر عبد الله ابراهيم الوطني", "محسن ابراهيم التيتون", "عبد الحسين منصور احمد"];const L=document.getElementById('mList'),Q=document.getElementById('mQ'),C=document.getElementById('mCount');
+const nz=t=>t.replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim();
+const E=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const draw=()=>{const q=nz(Q.value);const r=N.map((n,i)=>[n,i+1]).filter(x=>!q||nz(x[0]).includes(q));L.innerHTML=r.map(x=>`<span><i>${x[1]}</i>${E(x[0])}</span>`).join('');C.textContent=q?`${r.length} من ${N.length}`:`${N.length} اسماً · القائمة الأولية`};
+Q.addEventListener('input',draw);draw();})();
+</script>
 </body>
 </html>

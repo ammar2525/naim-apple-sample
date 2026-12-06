@@ -50,7 +50,7 @@ function init(){
  addEventListener('keydown',function(e){if(e.key==='Escape')close()});
  // شريط المركز
  if(STRIP){var st=document.createElement('div');st.className='suite-strip';
-  st.innerHTML='<div class="in"><a class="home" href="'+ROOT+'index.html"><img src="'+ROOT+'shared/img/symbol-color.webp" alt="">مركز تمكين شباب النعيم</a><span aria-hidden="true">‹</span><span>'+(cur?cur[1]:'')+'</span><nav class="apps" aria-label="تطبيقات المركز">'+APPS.slice(1).filter(function(a){return a[0]!==APP}).map(function(a){return '<a href="'+href(a)+'">'+a[1]+'</a>'}).join('')+'</nav></div>';
+  st.innerHTML='<div class="in"><a class="home" href="'+href(APPS[0])+'"><img src="'+ROOT+'shared/img/symbol-color.webp" alt="">مركز تمكين شباب النعيم ولجانه</a><span aria-hidden="true">‹</span><span>'+(cur?cur[1]:'')+'</span><nav class="apps" aria-label="تطبيقات المركز">'+APPS.slice(1).filter(function(a){return a[0]!==APP}).map(function(a){return '<a href="'+href(a)+'">'+a[1]+'</a>'}).join('')+'</nav></div>';
   var n=nav.closest('nav,header')||nav;n.parentNode.insertBefore(st,n)}
  paint();
 }
