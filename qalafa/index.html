@@ -210,6 +210,68 @@ footer b{color:#fff;display:block;font-size:18px;margin-bottom:6px}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* ===== تنسيق مدمج ===== */
+body{font-size:15.5px;line-height:1.75}
+.wrap{max-width:1040px}
+.sec{padding:72px 0}
+.kick{font-size:13px;margin-bottom:6px}
+.h2{font-size:clamp(24px,3vw,34px)}
+.lead{font-size:clamp(15px,1.3vw,17px);margin-top:10px}
+.src,.note{font-size:13px}
+.stats{padding:0 0 48px}
+.stats .grid{gap:12px}
+.stat{padding:18px 16px;border-radius:16px;transition:transform .3s,background .3s}
+.stat:hover{transform:translateY(-3px);background:rgba(255,255,255,.1)}
+.stat b{font-size:clamp(24px,2.6vw,32px)}
+.stat span{font-size:13.5px}
+.define,.woods,.sgrid,.ranks,.lgrid,.stage{margin-top:30px}
+.define,.woods,.sgrid,.lgrid{gap:14px}
+.card,.lcard{padding:22px;border-radius:20px}
+.card h3,.lcard h3{font-size:18px}
+.card p,.lcard p{font-size:15px}
+.word{font-size:clamp(30px,3.6vw,42px)}
+.word small{font-size:15px}
+.canvas{border-radius:20px}
+.info h3{font-size:clamp(20px,2vw,24px)}
+.info p{font-size:15px}
+.steps button{width:36px;height:36px;font-size:14px}
+.nav2 button{padding:8px 16px;font-size:14px}
+.rank{padding:18px 14px;border-radius:16px;transition:transform .3s,box-shadow .3s}
+.rank:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(60,40,10,.1)}
+.rank h3{font-size:16.5px}.rank p{font-size:14px}.rank:before{font-size:24px}
+.tabs{margin-top:24px}.tabs button{padding:7px 15px;font-size:14px}
+.tgrid{gap:10px;margin-top:16px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.tool{padding:16px;border-radius:16px;transition:transform .3s,background .3s}
+.tool:hover{transform:translateY(-3px);background:rgba(255,255,255,.11)}
+.tool h3{font-size:16px}.tool p{font-size:14px}
+.wood{min-height:160px;padding:20px;border-radius:20px;transition:transform .35s,box-shadow .35s}
+.wood:hover{transform:translateY(-5px) rotate(-.4deg);box-shadow:0 18px 36px rgba(60,40,10,.22)}
+.wood h3{font-size:18px}.wood p{font-size:14px}
+.ship{padding:18px;border-radius:20px}
+.ship svg{height:84px;margin-bottom:8px;transition:transform .5s}
+.ship:hover svg{transform:translateX(-8px) rotate(-2deg)}
+.ship h3{font-size:18px}.ship p{font-size:14px}
+.search{margin-top:24px;padding:8px 18px}
+.gloss{gap:10px;margin-top:18px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.term{padding:12px 14px;border-radius:14px;transition:transform .25s,box-shadow .25s}
+.term:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(60,40,10,.08)}
+.term b{font-size:15.5px}.term p{font-size:13.5px}
+.secret{font-size:13.5px}
+.tl{margin-top:30px}.ev b{font-size:16px}.ev p{font-size:15px}.ev{padding-bottom:20px}
+.ev:before{transition:transform .3s,background .3s}.ev:hover:before{transform:scale(1.3);background:var(--gold)}
+.fam{margin-top:24px;gap:8px}.fam span{padding:6px 14px;font-size:14px;transition:transform .2s}
+.fam span:hover{transform:translateY(-2px)}
+.people{margin-top:22px;gap:12px}.people .card h3{font-size:16px}.people .card p{font-size:14px}
+.cf{padding:14px 16px}.cf div{font-size:14px}
+.refs{font-size:14px}
+footer{padding:36px 0;font-size:13px}
+.card{transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-3px);box-shadow:0 1px 0 var(--line),0 18px 36px rgba(60,40,10,.09)}
+.pill{padding:10px 20px;font-size:15px}
+.hero .wrap{min-height:calc(88svh - 56px);padding-block:40px}
+.rv:nth-child(2){transition-delay:.08s}.rv:nth-child(3){transition-delay:.16s}.rv:nth-child(4){transition-delay:.24s}.rv:nth-child(5){transition-delay:.32s}.rv:nth-child(6){transition-delay:.4s}
+@media(max-width:600px){.sec{padding:54px 0}.wrap{padding-inline:16px}}
 </style>
 <link rel="stylesheet" href="../shared/suite.css">
 </head>
