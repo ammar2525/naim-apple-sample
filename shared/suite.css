@@ -63,3 +63,8 @@ body.suite-lock{overflow:hidden}
 :root:not([data-theme=dark]) .suite-back button,:root:not([data-theme=dark]) .suite-back a{background:rgba(255,255,255,.92);color:#1d1d1f}
 @media(max-width:480px){.suite-back{inset-inline-start:12px;gap:6px}.suite-back .sb-prev{max-width:46vw;font-size:13px}}
 @media print{.suite-back{display:none}}
+
+.suite-main{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));inset-inline-end:16px;z-index:160;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 12px;border-radius:12px;text-decoration:none;color:#f1ead6;font:700 13.5px Qomra,"SF Arabic",Tahoma,sans-serif;background-color:#0e3b3a;background-image:linear-gradient(45deg,rgba(255,255,255,.06) 25%,transparent 25% 75%,rgba(255,255,255,.06) 75%),linear-gradient(-45deg,rgba(255,255,255,.06) 25%,transparent 25% 75%,rgba(255,255,255,.06) 75%);background-size:10px 10px;border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 24px -10px rgba(0,0,0,.45);transition:transform .2s,box-shadow .2s}
+.suite-main svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.suite-main:hover{transform:translateY(-2px);box-shadow:0 14px 28px -10px rgba(0,0,0,.5)}
+@media print{.suite-main{display:none}}

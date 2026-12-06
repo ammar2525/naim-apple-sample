@@ -76,3 +76,7 @@ function backNav(nav){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+
+/* زر «الرئيسية» الثابت: يرجع إلى الصفحة الرئيسية لمركز النعيم الثقافي والتراثي */
+(function(){function mk(){if(document.querySelector('.suite-main'))return;var a=document.createElement('a');a.className='suite-main';a.href='https://ammar2525.github.io/naim-apple-sample/#home';a.setAttribute('aria-label','الرئيسية: مركز النعيم الثقافي والتراثي');a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>الرئيسية</span>';document.body.appendChild(a)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mk);else mk()})();

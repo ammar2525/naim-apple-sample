@@ -287,7 +287,7 @@ body{font-weight:500}
 #year .kick{color:#cfe3a8!important}
 @media(max-width:600px){#year>.wrap{margin-inline:12px}}
 </style>
-<link rel="stylesheet" href="../shared/suite.css">
+<link rel="stylesheet" href="../shared/suite.css?v=20261206j">
 </head>
 <body>
 
@@ -569,7 +569,7 @@ const links=[...document.querySelectorAll('#links a')];
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));s&&spy.observe(s)});
 </script>
-<script src="../shared/suite.js" data-root="../" data-app="zeraa" data-nav=".nav .wrap" data-links="#links" data-strip="1"></script>
+<script src="../shared/suite.js?v=20261206j" data-root="../" data-app="zeraa" data-nav=".nav .wrap" data-links="#links" data-strip="1"></script>
 <script>
 /* حركة وتفاعل: شريط التقدم، عدّ الأرقام، ميلان البطاقات، حركة الواجهة */
 (()=>{
