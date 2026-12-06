@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('na-theme')||'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>النعيم والبحر · حكاية الإنسان والسفينة واللؤلؤ</title>
+<style>
+@font-face{font-family:Qomra;src:url(../shared/fonts/itfQomraArabic-Regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Qomra;src:url(../shared/fonts/itfQomraArabic-Medium.ttf);font-weight:500;font-display:swap}
+@font-face{font-family:Qomra;src:url(../shared/fonts/itfQomraArabic-Bold.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:Qomra;src:url(../shared/fonts/itfQomraArabic-Black.ttf);font-weight:900;font-display:swap}
+:root{color-scheme:light;--bg:light-dark(#fffaf2,#000);--alt:light-dark(#f4ede2,#101011);--tile:light-dark(#fff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);--muted:light-dark(#6e6e73,#a1a1a6);--line:light-dark(rgba(0,0,0,.09),rgba(255,255,255,.12));--sea:#0d2a3f;--deep:#081c2b;--gold:#b8862b;--gold2:#e0b765;--wave:#2b6c8f}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 Qomra,"SF Arabic","Noto Kufi Arabic",Tahoma,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p{margin:0}
+h1,h2{font-weight:900;text-wrap:balance;line-height:1.25}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1100px;margin-inline:auto;padding-inline:22px}
+.sec{padding:clamp(70px,10vw,110px) 0}
+.alt{background:var(--alt)}
+.kick{display:inline-block;color:var(--gold);font-weight:700;font-size:15px;margin-bottom:10px}
+.h2{font-size:clamp(30px,4.6vw,50px)}
+.lead{font-size:clamp(17px,1.8vw,21px);color:var(--muted);max-width:740px;margin-top:14px}
+.center{text-align:center}.center .lead{margin-inline:auto}
+.note{display:flex;gap:10px;align-items:flex-start;background:light-dark(#fff6e0,#2a2110);border:1px solid light-dark(#f0dca8,#5a4520);border-radius:14px;padding:12px 16px;font-size:14.5px;color:light-dark(#6b4c12,#f0d9a6);margin-top:22px;line-height:1.7}
+.note b{flex:none}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--gold);color:#fff;border:0;transition:.25s}
+.pill:hover{background:var(--gold2);color:var(--deep)}
+.pill.ghost{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+.pill.ghost:hover{background:#fff;color:var(--deep)}
+
+.nav{position:sticky;top:0;z-index:50;background:rgba(8,28,43,.82);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);color:#fff}
+.nav .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;white-space:nowrap}
+.brand img{width:26px;height:26px;object-fit:contain}
+.links{display:flex;gap:2px;margin-inline-start:auto;flex-wrap:wrap;justify-content:flex-end}
+.links a{text-decoration:none;font-size:14px;padding:5px 10px;border-radius:999px;color:rgba(255,255,255,.78);white-space:nowrap;transition:.2s}
+.links a:hover,.links a.on{background:rgba(255,255,255,.14);color:#fff}
+@media(max-width:1100px){.links a{padding:5px 7px;font-size:13px}}
+
+.hero{background:radial-gradient(120% 90% at 20% 0%,#1b5274 0%,var(--sea) 45%,var(--deep) 100%);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{min-height:calc(100svh - 92px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-block:70px 140px}
+.hero .kick{color:var(--gold2)}
+.hero h1{font-size:clamp(44px,7.4vw,96px)}
+.hero h1 span{color:var(--gold2)}
+.hero p{font-size:clamp(18px,1.9vw,22px);color:rgba(255,255,255,.78);margin-top:18px;max-width:700px}
+.hero .tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:26px}
+.hero .tabs span{border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:4px 14px;font-size:14px;color:rgba(255,255,255,.85)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px;justify-content:center}
+.waves{position:absolute;inset:auto 0 0;height:110px;pointer-events:none}
+.waves path{animation:drift 12s linear infinite}
+.waves path:nth-child(2){animation-duration:18s;animation-direction:reverse}
+@keyframes drift{to{transform:translateX(-200px)}}
+.moon{position:absolute;top:60px;left:8%;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7e0,#e0b765 60%,transparent 62%);opacity:.5;filter:blur(.3px)}
+
+.goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.goal{background:var(--tile);border-radius:22px;padding:22px;display:flex;gap:14px;align-items:flex-start}
+.goal b{flex:none;width:36px;height:36px;border-radius:11px;background:var(--sea);color:var(--gold2);display:grid;place-items:center;font-family:system-ui,sans-serif}
+@media(max-width:900px){.goals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.goals{grid-template-columns:minmax(0,1fr)}}
+
+.levels{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:36px}
+.lv{border-radius:18px;padding:16px 14px;background:var(--tile);border-top:5px solid var(--c);font-size:14.5px;line-height:1.6}
+.lv b{display:block;color:var(--c);font-size:13px;margin-bottom:4px}
+@media(max-width:980px){.levels{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.levels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.three div{background:var(--tile);border-radius:18px;padding:18px;font-size:15px}
+.three b{display:block;color:var(--gold);margin-bottom:4px}
+@media(max-width:760px){.three{grid-template-columns:minmax(0,1fr)}}
+
+.chs{display:grid;gap:12px;margin-top:40px}
+.ch{background:var(--tile);border-radius:24px;overflow:hidden;border:1px solid var(--line)}
+.ch>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 18px}
+.ch>summary::-webkit-details-marker{display:none}
+.ch .n{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:22px;background:linear-gradient(160deg,var(--c1),var(--c2));font-family:system-ui,sans-serif}
+.ch small{color:var(--gold);font-weight:700;font-size:13px}
+.ch h3{font-size:clamp(18px,2vw,22px);font-weight:900;line-height:1.35}
+.ch .pl{width:34px;height:34px;border-radius:50%;background:var(--alt);display:grid;place-items:center;font-size:20px;transition:transform .3s}
+.ch[open] .pl{transform:rotate(45deg)}
+.ch .bd{padding:0 18px 20px}
+.subs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sub{background:var(--alt);border-radius:16px;padding:14px 16px}
+.sub h4{font-size:16px;font-weight:800;line-height:1.45;margin-bottom:4px}
+.sub p{font-size:15px;color:var(--muted);line-height:1.8}
+.ch ul{margin:6px 0 0;padding-inline-start:20px}
+.ch li{margin-bottom:6px}
+.outs{margin-top:14px;background:light-dark(#eef4f8,#0f1d27);border-radius:16px;padding:14px 16px;font-size:14.5px}
+.outs b{color:var(--wave)}
+.outs span{display:inline-block;background:var(--tile);border-radius:999px;padding:2px 12px;margin:4px 0 0 6px;font-size:13.5px}
+@media(max-width:760px){.subs{grid-template-columns:minmax(0,1fr)}.ch>summary{grid-template-columns:46px minmax(0,1fr) auto;gap:12px;padding:14px}.ch .n{width:46px;height:46px;font-size:19px}}
+
+.crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:36px}
+.role{background:var(--tile);border-radius:20px;padding:18px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center}
+.role svg{width:52px;height:52px;color:var(--wave)}
+.role h3{font-size:19px;font-weight:900}
+.role p{color:var(--muted);font-size:14.5px;line-height:1.6}
+@media(max-width:900px){.crew{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.crew{grid-template-columns:minmax(0,1fr)}}
+.ico *{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.season{display:flex;flex-wrap:wrap;gap:0;margin-top:36px;border-radius:22px;overflow:hidden;box-shadow:0 20px 40px -30px rgba(0,0,0,.4)}
+.season>div{flex:1 1 150px;padding:22px 16px;color:#fff;text-align:center;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.season b{font-size:20px;font-weight:900}
+.season small{opacity:.85;font-size:13.5px}
+.arc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.arc div{background:var(--tile);border-radius:18px;padding:18px}
+.arc b{color:var(--gold)}
+@media(max-width:600px){.arc{grid-template-columns:minmax(0,1fr)}}
+
+.journey{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:26px;margin-top:40px;align-items:start}
+.steps{display:grid;gap:8px}
+.steps button{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;text-align:start;border:0;background:var(--tile);border-radius:16px;padding:10px 14px;transition:background .2s}
+.steps button i{width:40px;height:40px;border-radius:12px;background:var(--alt);display:grid;place-items:center;font-style:normal;font-weight:900;color:var(--wave);font-family:system-ui,sans-serif}
+.steps button b{font-size:16.5px}
+.steps button[aria-pressed=true]{background:var(--sea);color:#fff}
+.steps button[aria-pressed=true] i{background:var(--gold2);color:var(--deep)}
+.panel{position:sticky;top:90px;background:radial-gradient(120% 100% at 100% 0%,#1d5a7d,#0d2a3f 60%,#081c2b);color:#fff;border-radius:26px;padding:28px;min-height:320px;display:flex;flex-direction:column;gap:12px}
+.panel .pearl{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#f3ead7 35%,#d7c9ad 70%,#a8977a);box-shadow:0 10px 30px rgba(255,255,255,.18),inset -6px -8px 16px rgba(0,0,0,.15);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.panel h3{font-size:26px;font-weight:900;color:var(--gold2)}
+.panel p{color:rgba(255,255,255,.85)}
+.panel .chips{display:flex;flex-wrap:wrap;gap:6px}
+.panel .chips span{background:rgba(255,255,255,.12);border-radius:999px;padding:3px 12px;font-size:14px}
+@media(max-width:860px){.journey{grid-template-columns:minmax(0,1fr)}.panel{position:static;order:-1}}
+
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
+.tset{background:var(--tile);border-radius:22px;padding:22px}
+.tset h3{font-size:20px;font-weight:900;margin-bottom:10px;color:var(--c)}
+.tset .cl{display:flex;flex-wrap:wrap;gap:6px}
+.tset .cl span{border:1px solid var(--line);background:var(--alt);border-radius:999px;padding:3px 12px;font-size:14.5px;font-weight:700}
+.tset p{color:var(--muted);font-size:14px;margin-top:12px}
+@media(max-width:900px){.tools{grid-template-columns:minmax(0,1fr)}}
+
+.arts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:36px}
+.art{border-radius:22px;padding:22px;color:#fff;min-height:200px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;position:relative;overflow:hidden}
+.art h3{font-size:26px;font-weight:900}
+.art p{font-size:14.5px;opacity:.88;line-height:1.65}
+.art svg{position:absolute;top:16px;left:16px;width:56px;height:56px;opacity:.5}
+@media(max-width:900px){.arts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.arts{grid-template-columns:minmax(0,1fr)}}
+.song{margin-top:16px;background:var(--tile);border-radius:20px;padding:18px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.song b{font-size:22px;color:var(--wave)}
+
+.gtools{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:30px}
+.gtools input{font:inherit;padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:var(--tile);color:var(--ink);width:min(420px,100%)}
+.gchips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+.gchips button{border:1px solid var(--line);background:var(--tile);border-radius:999px;padding:5px 14px;font-weight:700;font-size:14px}
+.gchips button[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
+.gl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:24px}
+.term{background:var(--tile);border-radius:18px;padding:16px 18px}
+.term b{font-size:19px;font-weight:900;color:var(--wave)}
+.term small{display:inline-block;font-size:12px;font-weight:700;color:var(--gold);margin-inline-start:6px}
+.term p{color:var(--muted);font-size:14.5px;line-height:1.65;margin-top:2px}
+@media(max-width:900px){.gl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.gl{grid-template-columns:minmax(0,1fr)}}
+
+.share{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:24px;margin-top:36px;align-items:start}
+.form{background:var(--tile);border-radius:24px;padding:24px;display:grid;gap:12px}
+.form label{display:grid;gap:5px;font-weight:700;font-size:14.5px}
+.form input,.form select,.form textarea{font:inherit;font-weight:400;padding:11px 13px;border-radius:13px;border:1px solid var(--line);background:var(--alt);color:var(--ink);width:100%}
+.form textarea{min-height:100px;resize:vertical}
+.form .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.form .cons{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px;line-height:1.7}
+.form .cons input{width:auto;margin-top:6px}
+.out{position:sticky;top:90px;background:var(--sea);color:#fff;border-radius:24px;padding:22px;font-size:14.5px;line-height:1.9;white-space:pre-wrap}
+.out h3{color:var(--gold2);font-size:18px;margin-bottom:8px}
+.out button{margin-top:14px}
+@media(max-width:860px){.share{grid-template-columns:minmax(0,1fr)}.out{position:static}.form .row{grid-template-columns:minmax(0,1fr)}}
+
+.refs{margin-top:30px;display:grid;gap:8px}
+.refs a{color:var(--wave);overflow-wrap:anywhere}
+.refs li{margin-bottom:6px}
+footer{background:var(--deep);color:rgba(255,255,255,.7);font-size:13.5px;padding:26px 0 40px}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer a{color:var(--gold2);text-decoration:none}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* صيد الأسماك */
+.fish{background:radial-gradient(120% 100% at 0% 0%,#1d5a7d 0%,#0d2a3f 55%,#081c2b 100%);color:#fff}
+.fish .lead{color:rgba(255,255,255,.78)}
+.fish .kick{color:var(--gold2)}
+.coast{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
+.coast div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:18px}
+.coast b{display:block;color:var(--gold2);font-size:17px;margin-bottom:4px}
+.coast p{font-size:14.5px;color:rgba(255,255,255,.82);line-height:1.75}
+@media(max-width:900px){.coast{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.coast{grid-template-columns:minmax(0,1fr)}}
+.fsub{font-size:clamp(22px,3vw,30px);font-weight:900;margin:64px 0 6px;text-align:center}
+.fsub+p{text-align:center;color:rgba(255,255,255,.75);max-width:640px;margin:0 auto}
+.hz{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;margin-top:30px;align-items:center}
+.hzfig{position:relative;border-radius:26px;overflow:hidden;background:#e9dcc0;aspect-ratio:3/2;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.hzfig svg{position:absolute;inset:0;width:100%;height:100%}
+.hzfig .wat{transition:height 1.6s cubic-bezier(.4,0,.2,1)}
+.hzfig .fh{transition:transform 1.8s cubic-bezier(.4,0,.2,1)}
+.hzfig .pt{transition:stroke .3s,stroke-width .3s}
+.hzfig .pt.on{stroke:#e0b765!important;stroke-width:9!important}
+.tide{display:inline-flex;background:rgba(255,255,255,.1);border-radius:999px;padding:4px;margin-bottom:14px}
+.tide button{border:0;background:transparent;color:rgba(255,255,255,.75);font-weight:700;border-radius:999px;padding:8px 16px;font-size:15px}
+.tide button[aria-pressed=true]{background:#e0b765;color:#081c2b}
+.hzparts{display:grid;gap:8px}
+.hzparts button{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;text-align:start;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;border-radius:16px;padding:12px 14px;transition:background .2s}
+.hzparts button b{color:var(--gold2);font-size:16.5px}
+.hzparts button span{grid-column:1 / -1;font-size:14px;color:rgba(255,255,255,.8);line-height:1.7;display:none}
+.hzparts button[aria-pressed=true]{background:rgba(224,183,101,.16);border-color:#e0b765}
+.hzparts button[aria-pressed=true] span{display:block}
+.tidetx{font-size:14px;color:rgba(255,255,255,.8);margin-top:10px;min-height:2.4em}
+@media(max-width:860px){.hz{grid-template-columns:minmax(0,1fr)}}
+.gear{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:26px}
+.gear div{background:rgba(255,255,255,.07);border-radius:18px;padding:16px;border-top:4px solid #e0b765}
+.gear b{display:block;font-size:16.5px}
+.gear small{display:block;color:var(--gold2);font-size:12.5px;font-weight:700}
+.gear p{font-size:13.8px;color:rgba(255,255,255,.8);margin-top:6px;line-height:1.7}
+@media(max-width:1000px){.gear{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.gear{grid-template-columns:minmax(0,1fr)}}
+.mkt{display:flex;flex-wrap:wrap;gap:0;margin-top:26px;counter-reset:m}
+.mkt div{flex:1 1 170px;padding:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);position:relative;counter-increment:m}
+.mkt div:before{content:counter(m);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#e0b765;color:#081c2b;font-weight:900;font-size:13px;margin-bottom:6px;font-family:system-ui,sans-serif}
+.mkt b{display:block}
+.mkt p{font-size:13.8px;color:rgba(255,255,255,.8);line-height:1.7}
+.mkt div:first-child{border-radius:0 18px 18px 0}.mkt div:last-child{border-radius:18px 0 0 18px}
+@media(max-width:700px){.mkt div{border-radius:14px!important;margin-bottom:6px}}
+.units{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.units div{background:rgba(224,183,101,.12);border-radius:16px;padding:14px 16px}
+.units b{color:var(--gold2);font-size:20px;display:block}
+.units span{font-size:14px;color:rgba(255,255,255,.85)}
+@media(max-width:700px){.units{grid-template-columns:minmax(0,1fr)}}
+.cal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+.cal div{border-radius:22px;padding:18px;color:#fff;display:flex;flex-direction:column;gap:8px}
+.cal h4{margin:0;font-size:19px}
+.cal small{opacity:.85;font-weight:700}
+.cal .fs{display:flex;flex-wrap:wrap;gap:5px}
+.cal .fs span{background:rgba(255,255,255,.18);border-radius:999px;padding:2px 10px;font-size:13.5px;font-weight:700}
+.cal p{font-size:13.5px;opacity:.88;line-height:1.7}
+@media(max-width:900px){.cal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.cal{grid-template-columns:minmax(0,1fr)}}
+.keep{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:26px}
+.keep div{background:rgba(255,255,255,.07);border-radius:18px;padding:16px}
+.keep b{color:var(--gold2);display:block;font-size:16.5px}
+.keep p{font-size:13.8px;color:rgba(255,255,255,.82);line-height:1.75;margin-top:4px}
+@media(max-width:900px){.keep{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.keep{grid-template-columns:minmax(0,1fr)}}
+.voices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px}
+.voice{background:rgba(255,255,255,.06);border-radius:20px;padding:18px 20px;border-inline-start:4px solid #e0b765}
+.voice q{display:block;font-size:16px;line-height:1.9;quotes:none}
+.voice small{display:block;margin-top:8px;color:var(--gold2);font-weight:700;font-size:13px}
+.prov{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.prov div{flex:1 1 260px;background:rgba(224,183,101,.12);border-radius:18px;padding:14px 16px}
+.prov b{display:block;font-size:17px;color:var(--gold2)}
+.prov span{font-size:14px;color:rgba(255,255,255,.82)}
+@media(max-width:760px){.voices{grid-template-columns:minmax(0,1fr)}}
+.fam{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+.fam div{background:rgba(255,255,255,.06);border-radius:18px;padding:16px;font-size:14px;color:rgba(255,255,255,.82)}
+.fam b{display:block;color:#fff;font-size:16px;margin-bottom:4px}
+@media(max-width:760px){.fam{grid-template-columns:minmax(0,1fr)}}
+.vbadge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;background:rgba(211,84,0,.25);color:#ffc89a;margin-top:6px}
+.fish .note{background:rgba(224,183,101,.12);border-color:rgba(224,183,101,.35);color:#f0d9a6}
+</style>
+<link rel="stylesheet" href="../shared/suite.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="../shared/img/symbol-color.webp" alt="">النعيم والبحر</a>
+    <div class="links" id="links">
+      <a href="#about">الفكرة</a><a href="#chapters">الأبواب</a><a href="#crew">الطاقم</a><a href="#season">المواسم</a><a href="#pearl">رحلة اللؤلؤة</a><a href="#fish">صيد الأسماك</a><a href="#tools">الأدوات</a><a href="#arts">الفنون</a><a href="#gloss">المعجم</a><a href="#share">شارك بروايتك</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="moon" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="kick">مركز تمكين شباب النعيم · مركز النعيم الثقافي والتراثي</span>
+    <h1>النعيم <span>والبحر</span></h1>
+    <p>حكاية الإنسان والسفينة واللؤلؤ: ذاكرة القلافة والغوص والطواشة والمجتمع البحري في مناطق النعيم الخمس.</p>
+    <div class="tabs"><span>القلافة</span><span>بناء السفن</span><span>الغوص</span><span>اللؤلؤ والطواشة</span><span>المجتمع البحري</span><span>الذاكرة والتراث</span></div>
+    <div class="ctas"><a class="pill" href="#chapters">تصفّح الأبواب السبعة</a><a class="pill ghost" href="#pearl">تتبّع رحلة اللؤلؤة</a></div>
+  </div>
+  <svg class="waves" viewBox="0 0 1600 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q100 30 200 60 T400 60 T600 60 T800 60 T1000 60 T1200 60 T1400 60 T1600 60 T1800 60 V110 H0Z" fill="rgba(255,255,255,.07)"/><path d="M0 75 Q100 50 200 75 T400 75 T600 75 T800 75 T1000 75 T1200 75 T1400 75 T1600 75 T1800 75 V110 H0Z" fill="var(--bg)"/></svg>
+</header>
+
+<section class="sec" id="about">
+  <div class="wrap center rv">
+    <span class="kick">مدخل</span>
+    <h2 class="h2">لم يكن البحر مجرد مساحة تحيط بالجزيرة.</h2>
+    <p class="lead">كان مجالاً للعمل والرزق والتنقل والتجارة. ومن خلال السفينة اتصلت القلافة بالغوص والصيد والتجارة، وتحولت الأخشاب إلى وسيلة للمعيشة، واللؤلؤة إلى سلعة حملت اسم البحرين إلى أسواق بعيدة.</p>
+  </div>
+  <div class="wrap"><div class="goals" id="goals"></div></div>
+</section>
+
+<section class="sec alt" id="trust">
+  <div class="wrap center rv">
+    <span class="kick">منهج التوثيق</span>
+    <h2 class="h2">لكل معلومة درجة تحقق.</h2>
+    <p class="lead">المعلومات العامة عن البحرين أو الخليج لا تُنسب تلقائياً إلى النعيم، وكل اسم أو موقع أو رقم محلي يبقى في خانة التحقق حتى تدعمه وثيقة أو رواية موثقة.</p>
+  </div>
+  <div class="wrap">
+    <div class="three rv">
+      <div><b>معلومة تاريخية أو عامة</b>تُسند إلى مرجع أو وثيقة محددة، مع بيان نطاقها الزمني والجغرافي.</div>
+      <div><b>رواية شفوية محلية</b>تُنسب إلى الراوي بالاسم وتاريخ المقابلة وصلته بالحدث.</div>
+      <div><b>إعادة بناء سردية</b>يُشار صراحة إلى أنها مشهد تخيلي لا شهادة تاريخية.</div>
+    </div>
+    <div class="levels rv" id="levels"></div>
+  </div>
+</section>
+
+<section class="sec" id="chapters">
+  <div class="wrap center rv">
+    <span class="kick">الأبواب البحثية</span>
+    <h2 class="h2">سبعة أبواب. بحر واحد.</h2>
+    <p class="lead">اضغط على الباب لترى موضوعاته ومخرجاته المقترحة.</p>
+  </div>
+  <div class="wrap"><div class="chs" id="chs"></div></div>
+</section>
+
+<section class="sec alt" id="crew">
+  <div class="wrap center rv">
+    <span class="kick">طاقم سفينة الغوص</span>
+    <h2 class="h2">لكل رجل دوره وحكايته.</h2>
+    <p class="lead">كانت السفينة بيت البحارة ومكان العمل والإقامة. ومسار اكتساب الخبرة احتمال شائع، لا سلّم وظيفي ثابت في كل السفن.</p>
+  </div>
+  <div class="wrap"><div class="crew" id="crewg"></div></div>
+</section>
+
+<section class="sec" id="season">
+  <div class="wrap center rv">
+    <span class="kick">مواسم الغوص</span>
+    <h2 class="h2">من الركبة إلى القفال.</h2>
+    <p class="lead">تختلف أسماء المواسم ومددها باختلاف الروايات والفترات، ولم تكن المدد ثابتة في جميع الأعوام.</p>
+  </div>
+  <div class="wrap">
+    <div class="season rv">
+      <div style="background:#4f86a6"><b>الغوص البارد</b><small>تسمية ترد في الروايات</small></div>
+      <div style="background:#3a7396"><b>الخانجية</b><small>تسمية ترد في الروايات</small></div>
+      <div style="background:#1b5274"><b>الغوص الكبير</b><small>الموسم الأطول في الروايات</small></div>
+      <div style="background:#123a55"><b>الردة / الأرديدة</b><small>تسمية ترد في الروايات</small></div>
+      <div style="background:#0d2a3f"><b>المجنى / المجانة</b><small>تسمية ترد في الروايات</small></div>
+    </div>
+    <div class="arc rv">
+      <div><b>الركبة:</b> استعداد ووداع وإبحار، بمراسم الوداع وأهازيج المردة، ثم زمن الانتظار على الساحل.</div>
+      <div><b>القفال:</b> عودة السفن وفرحة الأهل وتسوية الحسابات بين النوخذة والبحارة.</div>
+    </div>
+    <p class="note rv"><b>ⓘ</b> ترتيب المواسم هنا للعرض فقط، ويُضبط بعد مقارنة روايات أهل النعيم.</p>
+  </div>
+</section>
+
+<section class="sec alt" id="pearl">
+  <div class="wrap center rv">
+    <span class="kick">اللؤلؤ والطواشة</span>
+    <h2 class="h2">رحلة اللؤلؤة.</h2>
+    <p class="lead">من قاع البحر إلى الأسواق البعيدة، ثم إلى الحلي. اضغط على كل محطة.</p>
+  </div>
+  <div class="wrap">
+    <div class="journey">
+      <div class="steps" id="steps" role="group" aria-label="محطات رحلة اللؤلؤة"></div>
+      <div class="panel" aria-live="polite"><div class="pearl" id="pp"></div><h3 id="pT"></h3><p id="pX"></p><div class="chips" id="pC"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec fish" id="fish">
+  <div class="wrap center rv">
+    <span class="kick">من «ملف كامل عن صيد الأسماك»</span>
+    <h2 class="h2">صيد الأسماك.. ذاكرة السيف والشراع</h2>
+    <p class="lead">قبل ردم الساحل عام 1972 كانت فرجان النعيم الشمالية والغربية تطل على البحر مباشرة، وتداخلت حياة الصيد والقلافة والتجارة في نسيج واحد يربط الساحل بسوق المنامة.</p>
+  </div>
+  <div class="wrap">
+    <div class="coast rv">
+      <div><b>سيف العماير</b><p>شريط ساحلي ضم نحو 75 عمارة لصناعة السفن وإصلاحها، ومخازن الأخشاب ومراسي قوارب الصيد.</p></div>
+      <div><b>المساني والمراسي</b><p>نقاط رملية مائلة تُسحب إليها الهواري لتفريغ حمولتها وصيانتها.</p></div>
+      <div><b>السطوات والحظور</b><p>المياه الضحلة المقابلة للساحل باتجاه السنابس والبرهامة، حيث نُصبت الحظور العائلية.</p></div>
+      <div><b>الفشوت والكواكب</b><p>مصائد قريبة وبعيدة مثل فشت الجارم وفشت العظم، و«الكواكب» عيون الماء العذب في قاع البحر.</p></div>
+    </div>
+    <div class="coast rv" style="margin-top:12px">
+      <div><b>النعيم الشمالية والغربية</b><p>واجهة العماير والمساني: خط التماس المباشر مع البحر.</p></div>
+      <div><b>البرهامة والنعيم الغربية</b><p>تداخل الساحل والبستان: طين ضحل للحظور، ونخيل يعطي الجريد والسعف والحبال والگوفات.</p></div>
+      <div><b>النعيم الوسطى والشرقية</b><p>سوق الحدادة للمسامير والمراسي والخطاطيف، ومجالس النواخذة والطواويش، وتجمع الباعة.</p></div>
+      <div><b>من البحر إلى المدينة</b><p>بعد الردم تغيّرت العلاقة المباشرة بالواجهة البحرية، وتحولت مهن وحرف كثيرة.</p></div>
+    </div>
+
+    <h3 class="fsub rv">الحَظْرة: مصيدة يصنعها المد والجزر</h3>
+    <p class="rv">جدار من جريد النخل يقود السمك وقت «السَّقِي» إلى غرفة لا يخرج منها عند «الثَّبْر». بدّل بين المد والجزر، واضغط على أجزاء الحظرة.</p>
+    <div class="hz rv">
+      <div>
+        <div class="tide" role="group" aria-label="حالة البحر"><button type="button" data-t="s" aria-pressed="true">السَّقِي (المد)</button><button type="button" data-t="t" aria-pressed="false">الثَّبْر (الجزر)</button></div>
+        <div class="hzfig" aria-label="رسم توضيحي للحظرة من أعلى">
+          <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice">
+            <defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b5274"/><stop offset="1" stop-color="#4f9cc0"/></linearGradient>
+            <pattern id="jr" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#6b4310" stroke-width="1.4"/></pattern></defs>
+            <rect width="600" height="400" fill="#e9dcc0"/>
+            <path d="M0 340 Q150 325 300 338 T600 332 V400 H0Z" fill="#d8c49a"/>
+            <rect class="wat" id="wat" x="0" y="0" width="600" height="330" fill="url(#wg)" opacity=".92"/>
+            <g fill="none" stroke="#7a4b12" stroke-linecap="round" stroke-linejoin="round">
+              <path class="pt" data-p="yad" d="M300 340 V178" stroke-width="7"/>
+              <path class="pt" data-p="hosh" d="M286 176 C190 176 170 78 288 66 M312 66 C430 78 410 176 314 176" stroke-width="7"/>
+              <path class="pt" data-p="bab" d="M288 66 L296 58 M312 66 L304 58" stroke-width="7"/>
+              <path class="pt" data-p="sir" d="M296 58 C262 52 262 14 300 12 C338 14 338 52 304 58" stroke-width="7"/>
+            </g>
+            <g id="fishes" fill="#f5e6c4" stroke="#0b2a3a" stroke-width="1.5"></g>
+            <text x="580" y="388" font-size="15" fill="#6b4310" font-family="Qomra,Tahoma">الساحل (السيف)</text>
+            <text x="580" y="30" font-size="15" fill="#fff" font-family="Qomra,Tahoma" id="seaT">البحر</text>
+          </svg>
+        </div>
+        <p class="tidetx" id="tideTx"></p>
+      </div>
+      <div class="hzparts" id="hzParts"></div>
+    </div>
+
+    <h3 class="fsub rv">عدّة الصيد</h3>
+    <p class="rv">أدوات صديقة للبيئة صُنع معظمها من خامات محلية كالنخيل والقطن.</p>
+    <div class="gear rv">
+      <div><small>مصيدة ثابتة</small><b>الحَظْرة (المَسْكَر)</b><p>جريد النخل والسعف أو الحجارة في المياه الضحلة، وتحتاج صيانة كل موسم.</p></div>
+      <div><small>قفص</small><b>القرقور</b><p>نصف كروي من عسق النخيل ثم الأسلاك (الصير)، بثقل وطُعم «اللَّعْف»: طحين وتمر أو حشائش بحرية.</p></div>
+      <div><small>شباك</small><b>الليخ والغَزْل</b><p>شباك محاكة يدوياً تختلف سعة «العين» فيها باختلاف السمك المستهدف.</p></div>
+      <div><small>خيط وسنارة</small><b>الحِداق</b><p>الصيد بالخيط و«الميدار» في الفشوت والمناطق الصخرية للصافي والهامور والشعري والكنعد.</p></div>
+      <div><small>أداة رؤية</small><b>المَنْظَر (الناظور)</b><p>صندوق خشبي قاعدته زجاج يوضع على سطح الماء لرؤية القاع وتفقد الشباك وصيد الخثاق.</p></div>
+    </div>
+
+    <h3 class="fsub rv">من السيف إلى السوق</h3>
+    <p class="rv">تجارة السمك منظومة لها أعرافها بين الصياد واليزّاف والدلال والمستهلك.</p>
+    <div class="mkt rv">
+      <div><b>صيدة الفجر على السيف</b><p>يشتري أهل الفرجان حاجتهم طازجة فور عودة الشواعي والهواري أو تفريغ الحظور عند الثبر.</p></div>
+      <div><b>اليزّاف و«الشِّروة»</b><p>وسيط يشتري حمولة القارب أو الحظرة جملة، ويتحمل مخاطرة الأسعار وسرعة التلف.</p></div>
+      <div><b>المناداة</b><p>في الفرضة والسوق يدير الدلال مزاداً علنياً يرتفع بحسب الوفرة والجودة والإقبال.</p></div>
+      <div><b>سوق المنامة</b><p>يُنقل السمك في الگوفات على عربات اليد والدواب إلى دكاكين السمّاكين.</p></div>
+      <div><b>الباعة المتجولون</b><p>ينادون على السمك في أزقة النعيم والبرهامة والقرى المجاورة.</p></div>
+    </div>
+    <div class="units rv">
+      <div><b>المَنّ ≈ 25.4 كجم</b><span>نحو 56 رطلاً، للجملة والأسماك الكبيرة.</span></div>
+      <div><b>الرَّبْعة ≈ 1.8 كجم</b><span>نحو 4 أرطال، للكميات المتوسطة.</span></div>
+      <div><b>الربطة والكومة</b><span>للأهالي: ربطة بخوص النخيل، أو كومات متقاربة بسعر موحد.</span></div>
+    </div>
+    <p class="note rv"><b>ⓘ</b> يرتفع السعر في أيام «الشمال» القوية والبرد حين يقل خروج القوارب، وينخفض في مواسم الوفرة وهدوء البحر «الحَوَال». وكانت المقايضة حاضرة: سمك مقابل الرطب والخضرة، أو نصيب من الصيد للحداد مقابل التصليح.</p>
+
+    <h3 class="fsub rv">تقويم الأسماك</h3>
+    <p class="rv">معرفة بالمواسم ربطها الصيادون بحسابات النجوم والرياح مثل الدرور وسهيل.</p>
+    <div class="cal rv">
+      <div style="background:linear-gradient(160deg,#d35400,#8a3a00)"><small>الصيف</small><h4>القيظ</h4><div class="fs"><span>الصافي</span><span>الشعري</span><span>الهامور</span><span>السبيطي</span></div><p>يكثر الصيد في الحظور والمصائد القريبة.</p></div>
+      <div style="background:linear-gradient(160deg,#b8862b,#6b4310)"><small>الخريف</small><h4>صفري</h4><div class="fs"><span>الكنعد (الچانود)</span><span>الخباط</span><span>العندق</span></div><p>هجرة الأسماك الكبيرة؛ ينشط الغزل والخيط في الأعماق.</p></div>
+      <div style="background:linear-gradient(160deg,#2b6c8f,#123a55)"><small>الشتاء</small><h4>المربعانية والبرد</h4><div class="fs"><span>الشعم</span><span>الميد</span><span>البياح</span><span>القرقفان</span></div><p>ذروة الأسماك الدسمة والإقبال المحلي.</p></div>
+      <div style="background:linear-gradient(160deg,#3f8f3a,#1f4f1d)"><small>الربيع</small><h4>السرايات</h4><div class="fs"><span>الفسكر</span><span>البدح</span><span>الروبيان</span></div><p>تقلب الرياح المفاجئ يفرض الحذر، فيعتمد السوق على الحظور القريبة.</p></div>
+    </div>
+
+    <h3 class="fsub rv">حفظ السمك قبل الثلج</h3>
+    <p class="rv">قبل الثلج الصناعي والثلاجات في منتصف القرن العشرين.</p>
+    <div class="keep rv">
+      <div><b>المالح</b><p>تُشق الأسماك الكبيرة كالكنعد والجش والعندق وتُملح وتجفف تحت الشمس، وتُخزن في الخوابي لأطباق مثل «مجبوس المالح» و«تحت العيش».</p></div>
+      <div><b>المهياوة</b><p>أسماك صغيرة كالعومة تُجفف وتُطحن وتُخلط بالملح والماء والبهارات وتُخمَّر في الفخار، وتُؤكل مع الخبز.</p></div>
+      <div><b>الصِّل</b><p>زيت من كبد سمك القرش (الجرجور) تُدهن به ألواح السفن لحمايتها من التآكل وديدان البحر.</p></div>
+      <div><b>المشوي والمقلي</b><p>يُشوى فائض اليوم على جمر السعف أو يُقلى ليبقى صالحاً لليوم التالي.</p></div>
+    </div>
+
+    <h3 class="fsub rv">من ذاكرة المجالس</h3>
+    <p class="rv">صياغات من الملف تُنسب إلى ذاكرة الأهالي، وتحتاج تسجيلاً موثقاً باسم الراوي وتاريخ المقابلة قبل النشر النهائي.</p>
+    <div class="voices rv">
+      <div class="voice"><q>«الحظرة مثل البيت، تحتاج صيانة كل موسم؛ إذا هبّت رياح الشمال وكسرت الجريد، يتعاونون الصيادين في فزعة لتجديد الخِصْف وتثبيت الأوتاد قبل السقي الجديد.»</q><small>من ذاكرة الصيادين</small><span class="vbadge">تحتاج رواية موثقة</span></div>
+      <div class="voice"><q>«كان الصياد يقايض راعي البستان بالسمك الطازج مقابل الرطب أو التمر والخضرة، ويعطي الحداد نصيبه من الصيد مقابل تصليح مسامير القارب.»</q><small>من ذاكرة الأهالي</small><span class="vbadge">تحتاج رواية موثقة</span></div>
+      <div class="voice"><q>«الخطر الحقيقي على تراث البحر في نسيان أسماء الأدوات وطريقة استخدامها؛ العمارة كانت مدرسة يتعلم فيها الصبي الصبر والدقة.»</q><small>تُنسب في الملف إلى عميد القلاليف الراحل الحاج محمد نجيب التيتون</small><span class="vbadge">يُثبَّت مصدر الاقتباس</span></div>
+      <div class="voice"><q>«في عماير النعيم كان القلاف يصلّح مجداف الصياد ويسد شقوق قاربه بالقطن والصِّل، والصياد يرد الجميل بنصيب من صيده.»</q><small>من الذاكرة الشفوية لأهالي النعيم</small><span class="vbadge">تحتاج رواية موثقة</span></div>
+    </div>
+    <div class="prov rv">
+      <div><b>«سَقِيٍ يودّي وثَبْرٍ يردّ»</b><span>تقلب الأحوال كما يتغير المد والجزر.</span></div>
+      <div><b>«سمچة في البحر ما تنباع»</b><span>لا تفاوض على رزق لم يتحقق بعد.</span></div>
+      <div><b>«اللي ما يعرف البحر يغرق فيه»</b><span>في أهمية الخبرة ومعرفة الرياح والتيارات.</span></div>
+    </div>
+
+    <h3 class="fsub rv">شجرة العائلات والمهن البحرية</h3>
+    <p class="rv">مقترح لوحة توثيقية في المركز. الأسماء الواردة في الملف أولية، ولا تُعتمد دون مصدر محلي واضح.</p>
+    <div class="fam rv">
+      <div><b>القلافة وبناء السفن</b>عائلات أدارت العماير الساحلية، ويذكر الملف منها التيتون والقلاف ومرهون.</div>
+      <div><b>النواخذة وملّاك الحظور</b>من قادوا رحلات الصيد والغوص وأشرفوا على الحظور.</div>
+      <div><b>اليزّافة والطواويش</b>حلقة الوصل التجارية بين ساحل النعيم وأسواق المنامة.</div>
+    </div>
+    <p class="note rv"><b>ⓘ</b> الملف يحيل إلى مصادر مرقمة [1، 2، 3] دون تسميتها، ويذكر ما دوّنه الراحل الحاج محمد نجيب التيتون والباحث سعيد إبراهيم القلاف. تُستكمل المراجع قبل النشر. عندك صورة أو اسم حظرة أو نوخذة؟ <a href="#share" style="color:inherit;font-weight:700">شارك بروايتك ‹</a></p>
+  </div>
+</section>
+
+<section class="sec" id="tools">
+  <div class="wrap center rv">
+    <span class="kick">العدّة</span>
+    <h2 class="h2">أدوات ثلاث حرف.</h2>
+    <p class="lead">أسماء ترد في الروايات البحرينية والخليجية، تختلف من منطقة إلى أخرى، وتحتاج إلى تثبيت محلي بالشكل والنطق والاستعمال.</p>
+  </div>
+  <div class="wrap">
+    <div class="tools">
+      <div class="tset rv" style="--c:#1b5274"><h3>الغوص</h3><div class="cl"><span>الفطام</span><span>الديين</span><span>الخبط</span><span>الحجر (الثقل)</span><span>الزيبل</span><span>اليدا</span><span>القلطة</span><span>الشمشول</span><span>السكين</span></div><p>الفطام للأنف، والديين لجمع المحار، والخبط لحماية الأصابع، والحجر لسرعة النزول، والزيبل واليدا حبال النزول والصعود، بحسب الروايات المتداولة.</p></div>
+      <div class="tset rv" style="--c:#8a5a16"><h3>القلافة</h3><div class="cl"><span>القلم</span><span>الخيط</span><span>الجدوم</span><span>المنشار</span><span>الرندة</span><span>الجيزل</span><span>المنقر</span><span>المجدح</span><span>الريشة</span><span>المقدح</span><span>المطرقة</span><span>أدوات الكلفات</span></div><p>مجموعات للقياس والتحديد، والقطع والتشكيل، والثقب، والطرق والتثبيت، وسد الفواصل.</p></div>
+      <div class="tset rv" style="--c:#6D4C9F"><h3>الطواشة</h3><div class="cl"><span>الميزان</span><span>الأوزان</span><span>المناخل</span><span>العدسة</span><span>المغرفة</span><span>دفتر الحسابات</span></div><p>أدوات محتملة لتمييز اللؤلؤ وتقدير قيمته، مع التحقق من أسمائها محلياً.</p></div>
+    </div>
+    <p class="note rv"><b>ⓘ</b> لدى لجنة القلافة عرض مفصّل لأدوات القلاف ومراحل البناء. <a href="../qalafa/index.html#tools" style="color:inherit;font-weight:700">افتح تطبيق القلافة ‹</a></p>
+  </div>
+</section>
+
+<section class="sec alt" id="arts">
+  <div class="wrap center rv">
+    <span class="kick">ذاكرة البحر</span>
+    <h2 class="h2">الفنون التي رافقت البحر.</h2>
+    <p class="lead">يُسجَّل الأداء كما يمارسه الرواة أو الفرق، لأن الإيقاع وطريقة الأداء والسياق جزء من قيمة الموروث.</p>
+  </div>
+  <div class="wrap">
+    <div class="arts" id="artsg"></div>
+    <div class="song rv"><b>«توب توب يا بحر»</b><span style="color:var(--muted)">أغنية في الذاكرة الشعبية ترتبط بالانتظار والقفال. يُوثَّق نصها وأداؤها ومصدرها.</span></div>
+  </div>
+</section>
+
+<section class="sec" id="gloss">
+  <div class="wrap center rv">
+    <span class="kick">المعجم</span>
+    <h2 class="h2">معجم أولي للمصطلحات.</h2>
+    <p class="lead">تُسجَّل المفردة كما ينطقها الراوي، مع معناها ووظيفتها وسياقها، ولا توحَّد الصيغ قبل التحقق.</p>
+  </div>
+  <div class="wrap">
+    <div class="gtools"><input id="gq" type="search" placeholder="ابحث عن مصطلح… مثل: السيب" aria-label="بحث في المعجم"></div>
+    <div class="gchips" id="gc" role="group" aria-label="التصنيف"></div>
+    <div class="gl" id="gl" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="sec alt" id="share">
+  <div class="wrap center rv">
+    <span class="kick">مساهمة المجتمع</span>
+    <h2 class="h2">عندك رواية؟ صورة؟ وثيقة؟</h2>
+    <p class="lead">الاستمارة مبنية على «استمارة مقابلة راوٍ أو صاحب خبرة بحرية». املأها لتتكوّن بطاقة جاهزة للنسخ وإرسالها إلى اللجنة.</p>
+  </div>
+  <div class="wrap">
+    <div class="share">
+      <form class="form" id="sf" onsubmit="return false">
+        <div class="row"><label>اسم الراوي<input id="sN"></label><label>المنطقة / الفريج<select id="sR"><option>النعيم الشرقي</option><option>النعيم الوسطي</option><option>النعيم الجنوبي</option><option>النعيم الغربي</option><option>البرهامة</option></select></label></div>
+        <div class="row"><label>صلة الراوي بالموضوع<select id="sK"><option>قلاف</option><option>غواص</option><option>سيب</option><option>نوخذة</option><option>طواش</option><option>فرد من أسرة بحرية</option><option>باحث</option><option>أخرى</option></select></label><label>يستند إلى رواية<input id="sS" placeholder="مثال: والدي، جدي"></label></div>
+        <label>الموضوع<select id="sT"><option>القلافة وبناء السفن</option><option>الغوص والمواسم</option><option>اللؤلؤ والطواشة</option><option>صيد الأسماك والحظور</option><option>الأخطار والنجاة</option><option>الفنون والأهازيج</option><option>الأسرة والمرأة على الساحل</option><option>المواقع والعمارات</option></select></label>
+        <label>الرواية باختصار<textarea id="sX" placeholder="الأسماء والأماكن والمصطلحات الواردة…"></textarea></label>
+        <label>هل توجد صور أو وثائق أو أدوات؟<input id="sM" placeholder="مثال: صورة لسفينة في العمارة، دفتر حسابات"></label>
+        <label class="cons"><input type="checkbox" id="sC">أوافق على تسجيل هذه الرواية واستخدامها لأغراض البحث والتوثيق والعرض الثقافي، مع حفظ حقي الأدبي في نسبتها إليّ.</label>
+      </form>
+      <div class="out" aria-live="polite"><h3>بطاقة رواية</h3><div id="so"></div><button type="button" class="pill" id="sCopy">انسخ البطاقة</button></div>
+    </div>
+    <p class="note"><b>ⓘ</b> لا تُرسل البيانات إلى أي جهة من هذه الصفحة. تُنسخ البطاقة وتُرسل يدوياً إلى اللجنة حتى تُربط قناة الاستقبال.</p>
+  </div>
+</section>
+
+<section class="sec" id="refs">
+  <div class="wrap rv">
+    <span class="kick">المراجع</span>
+    <h2 class="h2">مصادر تُثبَّت في النسخة النهائية</h2>
+    <ul class="refs">
+      <li>ملفات ترشيح طريق اللؤلؤ في البحرين لدى مركز التراث العالمي (اليونسكو). <a href="https://whc.unesco.org/document/169136" rel="noopener" target="_blank">whc.unesco.org/document/169136</a></li>
+      <li>موقع طريق اللؤلؤ التابع لهيئة البحرين للثقافة والآثار. <a href="https://pearlingpath.bh/en/history-of-pearling/" rel="noopener" target="_blank">pearlingpath.bh</a></li>
+      <li>دراسات تاريخ المنامة والبحرين في ظل الإدارة البريطانية. <a href="https://eprints.soas.ac.uk/29401/1/10731546.pdf" rel="noopener" target="_blank">eprints.soas.ac.uk</a></li>
+      <li>تقارير ICOMOS ذات الصلة بمسار اللؤلؤ ومواقع التراث.</li>
+      <li>المواد الصحفية المنشورة عن القلافة وعمارات النعيم، ومنها شهادة القلاف محمد نجيب أحمد جاسم التيتون.</li>
+      <li>الروايات الشفوية والمقابلات المحلية مع القلاليف وأبنائهم والبحارة وأسرهم.</li>
+    </ul>
+    <p class="note"><b>ⓘ</b> هذه نسخة تأسيسية مبنية على «الملف الجامع للتراث البحري في النعيم» (ديسمبر 2026). يلزم إلحاق النصوص الكاملة والوسائط الأصلية ومراجعة المراجع قبل اعتمادها للنشر العام.</p>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>النعيم والبحر · من لجان <a href="../tamkeen/index.html">مركز تمكين شباب النعيم</a></span><span>نسخة أولى للمراجعة</span></div></footer>
+
+<script src="../shared/suite.js" data-root="../" data-app="bahar" data-nav=".nav .wrap" data-links="#links" data-strip="1"></script>
+<script>
+const CH=[{"t": "الباب الأول: حين كان البحر مصدر الحياة", "subs": [{"t": "1.1 البحر في حياة أهل البحرين", "x": "كان البحر موردا للغوص والصيد وبناء السفن والنقل والتجارة، ومجالا لاكتساب الخبرة بالرياح والمواسم والمواقع الساحلية. ربطت السفن بين القرى والموانئ، وجعلت من البحر طريقا للعمل والتواصل."}, {"t": "1.2 النعيم وموقعها في الذاكرة البحرية", "x": "تتصل الذاكرة البحرية للنعيم بموقعها وبامتدادها نحو الساحل والمناطق القريبة مثل البرهامة والديه والسنابس. وترد في المصادر المنشورة إشارات إلى شهرة النعيم بالقلافة ووجود عمارات بحرية. وتبقى مهمة البحث المحلي تثبيت أسماء المواقع وحدودها ومواضع العمارات وأصحابها وفتراتها."}, {"t": "1.3 البحر بوصفه مصدرا للاقتصاد والمعيشة", "x": "تداخلت أنشطة الغوص والصيد والقلافة والطواشة والتجارة البحرية والخدمات المساندة. فالسفينة تحتاج إلى قلافين وأخشاب وحبال وأشرعة ومؤن، والغوص يحتاج إلى نواخذة وغواصين وسيوب وطواويش، والأسواق تحتاج إلى تجار ووسطاء وأصحاب خبرة."}, {"t": "1.4 المجتمع البحري والعلاقات الاجتماعية", "x": "كانت السفينة مجتمعا للعمل تتوزع فيه المسؤوليات بين النوخذة والمجدمي والغواص والسيب والرضيف والتباب والنهام وغيرهم. وامتد أثر البحر إلى الأسرة، حيث تحملت النساء والأهل مسؤوليات تدبير المنزل والإنفاق ورعاية الأبناء في غياب البحارة. كما وجدت علاقات تعاون وفزعة إلى جانب تفاوتات اقتصادية وديون وخلافات."}], "intro": [], "out": "خريطة أولية للمواقع الساحلية والعمارات؛ قائمة بالمهن البحرية؛ سجل روايات الأسر عن الغياب والركبة والقفال والرزق البحري."}, {"t": "الباب الثاني: القلافة.. حين كانت الأخشاب تتحول إلى سفن", "subs": [{"t": "2.1 نشأة القلافة وتاريخ صناعة السفن في البحرين", "x": "تطورت القلافة استجابة لحاجات المجتمع البحري؛ فالسفن وسيلة الغوص والصيد والنقل والتجارة. ازدهرت مع اتساع نشاط اللؤلؤ، واعتمدت على خبرة في اختيار الأخشاب وتشكيلها وربط الأجزاء وسد الفواصل. ومن الأخشاب المعروفة في تاريخ صناعة السفن بالمنطقة خشب الساج المستورد. وتقلصت الحرفة مع انحسار اقتصاد اللؤلؤ وظهور السفن الحديثة."}, {"t": "2.2 النعيم مركزا لصناعة السفن", "x": "تذكر مصادر صحفية وروايات منشورة شهرة النعيم بالقلافة ووجود عمارات لبناء السفن. ومن الشهادات المتداولة شهادة القلاف محمد نجيب أحمد جاسم التيتون عن عدد كبير من العمارات والقلاليف، بأرقام منقولة عن والده وجده. يجب تحديد الفترة ومقارنة الشهادة بمصادر أخرى، وعدم عرضها كإحصاء رسمي."}, {"t": "2.3 القلاف.. الإنسان والحرفة والخبرة", "x": "القلاف صاحب معرفة متخصصة ببناء السفن وصيانتها وخصائص الأخشاب وأشكال الألواح وأجزاء البدن. تنتقل الخبرة بالمرافقة والتدرج من المساعدة إلى إتقان الأعمال الدقيقة. وتشمل مهاراته القياس والتحديد والقطع والتشكيل والثقب والتثبيت وسد الفواصل وفحص الهيكل."}, {"t": "2.4 أنواع السفن الخشبية واستخداماتها", "x": "يضم الموضوع دليلا مصورا لأنواع السفن المستخدمة في البحرين والخليج، مع بيان اختلاف الحجم والبنية والوظيفة. ومن الأسماء المتداولة: البوم والسنبوك والشوعي والجالبوت وغيرها. ويلزم مقابلة القلاليف والبحارة لتثبيت الأنواع التي استعملت في النعيم والفروق بينها."}, {"t": "2.5 الأخشاب ومواد بناء السفن", "x": "يعرض أنواع الأخشاب ومصادرها وطرق اختيارها وتخزينها، والمواد المستخدمة في التثبيت وسد الفواصل والطلاء والحماية. ويربط كل مادة بوظيفتها واسمها الشعبي، مع توثيق ما إذا كان الاسم متداولا في النعيم أو منقولا من معجم أوسع."}, {"t": "2.6 مراحل بناء السفينة من البداية حتى الإبحار", "x": "يعرض التسلسل العملي: الاتفاق على المواصفات، تجهيز المواد، رسم القياسات، بناء العارضة والهيكل، تركيب الأضلاع والألواح، تثبيت الأجزاء، سد الفواصل، تجهيز السطح والصاري ومكونات الحركة، ثم الفحص والإنزال والتجربة. يراجع التسلسل مع قلافين أو أبناء قلافين."}, {"t": "2.7 أدوات القلافة ومصطلحاتها", "x": "تشمل الأدوات مجموعات القياس والتحديد والقطع والتشكيل والثقب والطرق والتثبيت وسد الفواصل. وترد أسماء مثل القلم والخيط والجدوم والمنشار والرندة والجيزل والمنقر والمجدح والريشة والمقدح والمطرقة وأدوات الكلفات. كما ترد أسماء لأجزاء السفينة ومراحل العمل. القائمة أولية وتحتاج إلى مطابقة محلية."}, {"t": "2.8 ورش القلافة ومواقع العمل", "x": "العمارة مكان صناعة السفن وإصلاحها، وترتبط عادة بموقع قريب من الساحل لتسهيل جلب الأخشاب وإنزال السفن. وتشير روايات منشورة إلى عمارات في النعيم، ومنها عمارة عبدالله بن بحر وعمارة التيتون. المطلوب خريطة ميدانية تربط أسماء العمارات بمواضعها القديمة والحديثة وتحدد درجة اليقين."}, {"t": "2.9 القلافون والعائلات البحرية في النعيم", "x": "ترد في المواد المنشورة أسماء أولية لقلافين وعائلات ارتبطت بالحرفة، ومنها عائلة التيتون وأسماء أخرى مثل مكي عبدالنبي وعبدالأمير وعيال بوعلي. ليست هذه قائمة نهائية، ولا تستكمل الأنساب أو الأدوار بالاستنتاج. ينشأ سجل للاسم والعائلة والمنطقة ومكان العمل والفترة والتخصص والمعلم والمصدر."}, {"t": "2.10 قصص وروايات من ذاكرة القلافة", "x": "يضم قصص الاتفاق على بناء السفينة وعلاقة القلاف بالنوخذة وتعلم الصنعة والفزعة بين الحرفيين وندرة الخشب وإنزال السفينة وانتقال الورش. تسجل كل قصة باسم الراوي ومصدرها، ويفصل المشهد القصصي المعاد بناؤه عن الرواية المنقولة."}, {"t": "2.11 تراجع القلافة وتحولاتها وبقاء الموروث", "x": "تراجعت القلافة مع انحسار اقتصاد اللؤلؤ وتغير وسائل النقل والمواد، وواجهت العمارات ضغوط التوسع العمراني وانتقال الورش ونقص المعلمين. بقيت المعرفة في ذاكرة القلاليف وأسرهم وبعض الورش والمقتنيات. يقترح ركن دائم للقلافة وتوثيق الأدوات والأسماء والمواقع ومراحل العمل بالصوت والصورة."}], "intro": [], "out": "سجل تاريخي للعماير ومواقع صناعة السفن؛ قاعدة بيانات للقلافين والنجارين؛ معجم مصور للأدوات وأجزاء السفن؛ دليل أنواع السفن؛ ملف مصور لمراحل البناء؛ أرشيف صور ومقاطع وشهادات؛ خريطة للعمارات؛ نماذج مصغرة للسفن."}, {"t": "الباب الثالث: الغوص على اللؤلؤ.. رحلة البحث عن الرزق", "subs": [{"t": "3.1 الغوص.. حين كان البحر مصدر الرزق وميدان الحياة", "x": "كان الغوص منظومة اقتصادية واجتماعية تتطلب سفينة وطاقما ونظاما للعمل. شارك فيها النوخذة والمجدمي والغواص والسيب والرضيف والتباب والنهام وغيرهم. وكانت السفينة بيت البحارة ومكان العمل والإقامة، وارتبطت الرحلة بالمواسم والركبة والقفال."}, {"t": "3.2 مواسم الغوص.. الركبة والقفال والرحلة بينهما", "x": "تختلف أسماء المواسم ومددها باختلاف الروايات والفترات. وترد تسميات مثل الغوص البارد والخانجية والغوص الكبير والردة والأرديدة والمجنى أو المجانة. الركبة استعداد ووداع وإبحار، والقفال عودة وتسوية حسابات. المدد التاريخية لم تكن ثابتة في جميع الأعوام."}, {"t": "3.3 طاقم سفينة الغوص.. لكل رجل دوره وحكايته", "x": "يتناول النوخذة والمجدمي والغواص والسيب والرضيف والتباب والنهام والطباخ والمطوع. ويعرض مسار اكتساب الخبرة بوصفه احتمالا شائعا لا سلما وظيفيا ثابتا في كل السفن."}, {"t": "3.4 أدوات الغوص.. عدة الغواص وأسرار النزول إلى قاع البحر", "x": "تشمل الأدوات التي ترد في الروايات الخليجية والبحرينية الفطام والديين والخبط والحجر أو الثقل والزيبل واليدا والقلطة والشمشول والسكين. تختلف التسميات والتفاصيل من منطقة إلى أخرى، ولذلك يلزم التحقق المحلي."}, {"t": "3.5 حياة الغواص اليومية في قاع البحر وعلى ظهر السفينة", "x": "يتناول اليوم البحري الاستيقاظ والاستعداد والعمل في المغاص والنزلات المتكررة وفترات الراحة والطعام والشراب والصلاة وفتح المحار والسمر والنوم. كما يعرض التعب والجفاف والأمراض ومحدودية الرعاية الصحية والاتصال بالأهل. أي جدول يومي تقريبي لا يمثل جميع السفن."}, {"t": "3.6 الأخطار والتحديات التي واجهت الغواصين", "x": "من الأخطار نفاد النفس وصعوبة الصعود وتأخر السيب أو فقدان الاتصال والإجهاد والإصابات ومشكلات الأذن والضغط، إضافة إلى الطقس والحرارة والجفاف والأمراض والحوادث البحرية. كما تركت الديون والالتزامات المالية وغياب البحار آثارا على الأسرة."}, {"t": "3.7 الحياة الاجتماعية على سفن الغوص", "x": "كانت السفينة مجتمعا صغيرا تحكمه المسؤوليات والتعاون والانضباط، وتظهر فيه الصداقة والفزعة كما تظهر الخلافات والتفاوت. وترتبط الحياة البحرية بالفنون والأهازيج والمجالس والقهوة والسمر، مع التمييز بين فنون العمل والفنون الاجتماعية."}, {"t": "3.8 الركبة والقفال.. بين لحظة الوداع وفرحة العودة", "x": "يصور استعداد الأسرة والسفينة للركبة، ومراسم الوداع وأهازيج المردة، ثم زمن الانتظار وصولا إلى القفال والعودة والحسابات. وتذكر أغنية «توب توب يا بحر» في الذاكرة الشعبية، على أن يوثق نصها وأداؤها ومصدرها."}, {"t": "3.9 الغوص والمرأة والأسرة.. الحياة على الساحل في غياب الرجال", "x": "يتناول مسؤوليات المرأة والأسرة في تدبير المعيشة ورعاية الأبناء ومواجهة الديون والانتظار، وما حفظته النساء من أغاني وذكريات ومقتنيات. اختلفت ظروف الأسر بحسب مواردها ومكانتها وعدد البحارة فيها."}], "intro": [], "out": "سجل غواصي النعيم ونواخذتها والسيوب؛ تقويم موسمي مع بيان اختلاف التسميات؛ معجم مصور للأدوات والأدوار؛ تسجيلات لأهازيج الركبة والقفال؛ قصص أسرية؛ لوحة تعليمية عن يوم الغواص ومخاطر الغوص."}, {"t": "الباب الرابع: اللؤلؤ والطواشة.. من قاع البحر إلى الأسواق", "subs": [{"t": "4.1 رحلة اللؤلؤة.. من قاع البحر إلى الأسواق", "x": "تبدأ رحلة اللؤلؤة من المحارة ثم تدخل في سلسلة من الفرز والتقدير والشراء والتداول، وقد تنتقل من الغواص والنوخذة إلى الطواش والتاجر والأسواق المحلية والخارجية."}, {"t": "4.2 الطواش.. مهنة الخبرة والمساومة ومعرفة اللؤلؤ", "x": "الطواش صاحب خبرة في تمييز اللؤلؤ وتقدير قيمته والتفاوض على شرائه. تعرض أدواته المحتملة كالميزان والأوزان والمناخل والعدسة والمغرفة ودفتر الحسابات، مع التحقق من الأسماء محليا."}, {"t": "4.3 تجار اللؤلؤ الكبار.. الثروة والنفوذ والعلاقات التجارية", "x": "يفرق الموضوع بين الطواش الذي يشتري اللؤلؤ ويبيعه والتاجر الكبير الذي يملك رأس المال والشبكات. لا تنسب عائلات تجارية معروفة في المنامة والمحرق إلى النعيم دون وثائق أو روايات محلية مستقلة."}, {"t": "4.4 أسواق اللؤلؤ ومراكز التجارة في البحرين", "x": "كانت المنامة مركزا رئيسيا لتداول اللؤلؤ، وارتبطت المحرق بالغوص والسفن والبيوت التجارية. وترد أسواق مثل سوق الطواويش وسوق المسقف والقيصرية والميناء. وصف هذه الأسواق لا يثبت وجود سوق لؤلؤ في النعيم."}, {"t": "4.5 من البحرين إلى العالم.. طرق تصدير اللؤلؤ ورحلة التجارة الدولية", "x": "اتصلت تجارة اللؤلؤ بموانئ وأسواق منها بومباي وبوشهر وبلاد فارس وتركيا وباريس. تذكر الوثائق أرقاما ونسبا تاريخية يجب نقلها مع السنة والمصدر ومعنى الرقم، والتمييز بين اللؤلؤ المستخرج محليا والمتداول عبر البحرين."}, {"t": "4.6 اللؤلؤ في حياة الناس.. من الثروة التجارية إلى المجوهرات والزينة", "x": "انتقل اللؤلؤ من المحارة إلى الحلي، فدخل في العقود والقلائد والأساور والأقراط والخواتم. يبحث الموضوع في دور الصاغة والنساء والأسر في اختيار الحلي وحفظها وتوارثها، مع توثيق الصور والمقتنيات وأسماء الصاغة محليا."}, {"t": "4.7 انحسار تجارة اللؤلؤ.. نهاية عصر وبداية تحول اقتصادي", "x": "تضافرت عوامل تراجع التجارة، ومنها انتشار اللؤلؤ المستزرع والكساد العالمي وتراجع الطلب. أثر الانحسار في الغواصين والنواخذة والطواويش والقلاليف والحرف المساندة. وجاء اكتشاف النفط عام 1932 ضمن تحول اقتصادي تدريجي، لا بديلا فوريا."}, {"t": "4.8 ذاكرة اللؤلؤ في البحرين.. ما بقي من عصر الغوص والتجارة", "x": "يحفظ التراث البحري في الفنون والمصطلحات والمهارات والأدوات والقصص والمواقع والمقتنيات. توثق فنون الفجري والميداف والمردة وأداء النهام مع بيان سياق كل أداء وعدم الخلط بين الأنماط."}], "intro": [], "out": "سجل الطواويش والتجار المحليين بعد التحقق؛ خريطة مسارات التجارة؛ معجم أدوات الطواش؛ أرشيف صور الحلي واللؤلؤ؛ ملف أثر تراجع اللؤلؤ على الأسر والمهن."}, {"t": "الباب الخامس: الإنسان في مواجهة البحر", "subs": [{"t": "5.1 البحر مدرسة الحياة.. الإنسان الذي تعلم مواجهة المجهول", "x": "أكسب البحر العاملين فيه الصبر والشجاعة والتعاون والانضباط والخبرة والثقة والأمانة والتدبير وتحمل المسؤولية. تظهر هذه القيم في العلاقة بين الغواص والسيب وفي عمل الطاقم وفي تحمل الأسرة أعباء الغياب. ولا ينبغي تصوير المجتمع البحري بصورة مثالية؛ فقد وجدت تفاوتات وخلافات وديون."}, {"t": "5.2 الأخطار البحرية.. حين يواجه الإنسان قوة الطبيعة", "x": "تتوزع الأخطار بين تقلبات الطقس والرياح والأمواج، وأعطال السفن وتسرب المياه والانقلاب والاصطدام وفقدان الاتجاه، ومخاطر الغوص مثل نفاد النفس وصعوبة الصعود والإجهاد والإصابات، ومخاطر الحياة على ظهر السفينة كالحرارة والجفاف والأمراض ومحدودية الرعاية. يعرض الموضوع أساليب الاستعداد والوقاية القائمة على خبرة النوخذة وفحص السفينة وتنظيم العمل ومراقبة الغواص والتعاون."}, {"t": "5.3 النجاة والإنقاذ.. كيف كان البحارة يتعاملون مع الحوادث؟", "x": "يخصص لتوثيق ممارسات الإنقاذ والمساعدة المتبادلة ودور الطاقم عند تعطل السفينة أو فقدان أحد البحارة أو تأخر الغواص. لا تقدم طريقة إنقاذ محلية باعتبارها ممارسة ثابتة إلا بعد شهادات موثقة."}, {"t": "5.4 الفقد والانتظار وأثر البحر على الأسرة", "x": "يتناول أثر الحوادث والفقد والغياب الطويل على الأسرة وما يرتبط به من قلق وانتظار وتدبير اقتصادي واجتماعي. تعامل القصص بحساسية، وتحصل موافقة واضحة قبل نشر الأسماء أو الصور."}, {"t": "5.5 البحر في الذاكرة.. من التجربة إلى الحكمة", "x": "يجمع الأمثال والتعابير والحكم المرتبطة بالبحر، ويوثق العبارة باللهجة الأصلية ثم يشرح معناها وسياق استعمالها ومصدرها."}], "intro": [], "out": "سجل قصص النجاة والحوادث والفقد؛ مقابلات عن الاستعداد والإنقاذ؛ مواد تعليمية عن السلامة التاريخية؛ سجل أمثال وحكم بحرية محلية."}, {"t": "الباب السادس: ذاكرة البحر.. الفنون والعادات والموروث", "subs": [], "intro": ["يجمع هذا الباب الموروث غير المادي الذي رافق البحر: الفنون والأهازيج والإيقاعات والمصطلحات والاحتفالات والعادات والأطعمة والملابس والقصص. ويسجل الأداء كما يمارسه الرواة أو الفرق، لأن الإيقاع وطريقة الأداء والسياق جزء من قيمة الموروث.", "الفجري والفنون المرتبطة بمجتمع الغوص والسمر، مع توثيق سياق الأداء.", "الميداف وما يتصل بالتجديف والعمل البحري.", "المردة وأهازيج الركبة والقفال.", "النهام وأدواره في السفينة وأشكال الأداء.", "الأمثال والتعابير والمصطلحات البحرية باللهجة المحلية.", "العادات المرتبطة بالاستعداد للسفر والعودة واستقبال البحارة.", "المقتنيات والأدوات والملابس والأطعمة المرتبطة بالرحلة البحرية."], "out": ""}, {"t": "الباب السابع: أفول الغوص وتحول المجتمع البحري", "subs": [], "intro": ["يرصد هذا الباب التحول من اقتصاد اللؤلؤ إلى أنماط معيشة وعمل جديدة، وتأثير ذلك في السفن والعمارات والقلاليف والبحارة والطواويش والأسر. ويتناول التغير الاقتصادي والعمراني والاجتماعي بوصفه مسارا تدريجيا متعدد الأسباب، ثم يتتبع ما بقي من المهن والذاكرة والمهارات.", "أسباب تراجع الغوص وتجارة اللؤلؤ وترتيبها زمنيا.", "تغير سوق العمل والانتقال إلى المهن الحديثة.", "مصير القلاليف والعمارات ومواقع العمل الساحلية.", "تحول السفن والمواد ووسائل النقل.", "أثر التغير في الأسر والديون والعلاقات الاجتماعية.", "بقاء الموروث في الذاكرة والمقتنيات والفنون والمواقع."], "out": ""}];
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const GO=['حفظ الذاكرة البحرية للنعيم وربطها بتاريخ البحرين البحري الأوسع.','توثيق القلافة وبناء السفن: الإنسان والمكان والأدوات والمراحل والمصطلحات.','تسجيل ذاكرة الغوص واللؤلؤ والطواشة وما ارتبط بها من علاقات اقتصادية واجتماعية.','جمع الروايات الشفوية والصور والوثائق والمقتنيات وحفظ بيانات مصدر كل مادة.','تحويل البحث إلى مادة تعليمية ومتحفية ورقمية قابلة للتفاعل والتحديث.','إشراك كبار السن والأسر والباحثين والحرفيين والشباب في التوثيق.'];
+$('goals').innerHTML=GO.map((g,i)=>`<div class="goal rv"><b>${i+1}</b><span>${g}</span></div>`).join('');
+const LV=[['موثّق','بوثيقة أصلية أو مصدر أولي واضح.','#1e7a3c'],['مؤيَّد','بأكثر من رواية مستقلة أو مصدر موثوق.','#3f8f3a'],['رواية واحدة','رواية شفوية واحدة معروفة المصدر.','#B8862B'],['منشور','معلومة منشورة تحتاج إلى تحقق محلي.','#D35400'],['فرضية','فرضية بحثية أو تحديد مكاني غير محسوم.','#8E8E93'],['تخيّلي','إعادة بناء تخيلية لأغراض العرض والتفسير.','#6D4C9F']];
+$('levels').innerHTML=LV.map((l,i)=>`<div class="lv" style="--c:${l[2]}"><b>${i+1} · ${l[0]}</b>${l[1]}</div>`).join('');
+const GR=[['#8a5a2b','#471C03'],['#1b5274','#0d2a3f'],['#2b8bb8','#123a55'],['#c79a4a','#8a5a16'],['#a0453a','#5e1f17'],['#6D4C9F','#3c2763'],['#5d6b75','#2c343a']];
+const ORD=['الباب الأول','الباب الثاني','الباب الثالث','الباب الرابع','الباب الخامس','الباب السادس','الباب السابع'];
+$('chs').innerHTML=CH.map((c,i)=>{const [k,t]=c.t.split(': ');const body=c.subs.length?`<div class="subs">${c.subs.map(s=>`<div class="sub"><h4>${esc(s.t)}</h4><p>${esc(s.x)}</p></div>`).join('')}</div>`:`<p>${esc(c.intro[0])}</p><ul>${c.intro.slice(1).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+ const outs=c.out?`<div class="outs"><b>المخرجات المقترحة:</b><br>${c.out.split('؛').map(x=>`<span>${esc(x.trim().replace(/\.$/,''))}</span>`).join('')}</div>`:'';
+ return `<details class="ch rv" id="sea${i+1}" style="--c1:${GR[i][0]};--c2:${GR[i][1]}"><summary><span class="n">${i+1}</span><span><small>${k}</small><h3>${esc(t)}</h3></span><span class="pl" aria-hidden="true">+</span></summary><div class="bd">${body}${outs}</div></details>`}).join('');
+if(/^#sea\d$/.test(location.hash)){const d=document.querySelector(location.hash);if(d)d.open=true}
+addEventListener('hashchange',()=>{if(/^#sea\d$/.test(location.hash)){const d=document.querySelector(location.hash);if(d){d.open=true;d.classList.add('in')}}});
+
+const SV=p=>`<svg class="ico" viewBox="0 0 52 52">${p}</svg>`;
+const CR=[['النوخذة','ربان السفينة وصاحب قيادتها ومسؤوليتها.',SV('<circle cx="26" cy="16" r="7"/><path d="M14 44c0-8 5-13 12-13s12 5 12 13"/><path d="M17 12h18"/>')],
+['المجدمي','من كبار الطاقم، ينظّم العمل ويتابعه.',SV('<circle cx="26" cy="16" r="7"/><path d="M14 44c0-8 5-13 12-13s12 5 12 13"/><path d="M38 24l6-6M41 18h3v3"/>')],
+['الغواص','ينزل إلى قاع البحر لجمع المحار.',SV('<circle cx="26" cy="12" r="6"/><path d="M26 18v16M18 26h16M20 44l6-10 6 10"/><path d="M10 48h32"/>')],
+['السيب','يتابع حبل الغواص ويساعده على الصعود.',SV('<circle cx="18" cy="14" r="6"/><path d="M8 44c0-8 4-13 10-13s10 5 10 13"/><path d="M28 24c8 0 10 6 14 10v14"/>')],
+['الرضيف','من أفراد طاقم الغوص، وتختلف تفاصيل دوره بحسب الرواية.',SV('<circle cx="26" cy="16" r="7"/><path d="M14 44c0-8 5-13 12-13s12 5 12 13"/>')],
+['التباب','الصبي أو المتدرب الذي يؤدي أعمالاً مساعدة.',SV('<circle cx="26" cy="20" r="6"/><path d="M17 44c0-7 4-11 9-11s9 4 9 11"/>')],
+['النهام','مؤدي الغناء البحري المرتبط بإيقاع العمل وحياة السفينة.',SV('<circle cx="22" cy="16" r="7"/><path d="M10 44c0-8 5-13 12-13s12 5 12 13"/><path d="M36 10c3 3 3 9 0 12M41 6c5 5 5 15 0 20"/>')],
+['الطباخ','يتولى طعام الطاقم طوال الرحلة.',SV('<path d="M12 26h28v4a14 14 0 0 1-28 0z"/><path d="M20 20c0-4 4-4 4-8M28 20c0-4 4-4 4-8"/>')],
+['المطوع','يرد اسمه ضمن طاقم سفينة الغوص في الروايات.',SV('<path d="M12 12h12a4 4 0 0 1 4 4v24a3 3 0 0 0-3-3H12zM40 12H32a4 4 0 0 0-4 4"/><path d="M40 12v25H31"/>')]];
+$('crewg').innerHTML=CR.map(c=>`<div class="role rv">${c[2]}<div><h3>${c[0]}</h3><p>${c[1]}</p></div></div>`).join('');
+
+const PS=[['المحارة','تبدأ الرحلة من المحارة في المغاص، يجمعها الغواص في الديين ويصعد بها.',['المغاص','الغواص','الديين']],
+['فتح المحار','يُفتح المحار على ظهر السفينة، ويُفرز ما فيه من لؤلؤ.',['ظهر السفينة','الفرز']],
+['النوخذة','يحفظ النوخذة الحصيلة ويتولى بيعها، وتُسوّى الحسابات مع البحارة عند القفال.',['الحسابات','القفال']],
+['الطواش','صاحب خبرة في تمييز اللؤلؤ وتقدير قيمته والتفاوض على شرائه.',['الميزان','المناخل','العدسة']],
+['التاجر الكبير','يملك رأس المال والشبكات. لا تُنسب عائلات تجارية في المنامة والمحرق إلى النعيم دون وثائق مستقلة.',['رأس المال','الشبكات']],
+['أسواق البحرين','كانت المنامة مركزاً رئيسياً لتداول اللؤلؤ، وارتبطت المحرق بالغوص والسفن والبيوت التجارية.',['سوق الطواويش','سوق المسقف','القيصرية','الميناء']],
+['إلى العالم','اتصلت تجارة اللؤلؤ بموانئ وأسواق بعيدة.',['بومباي','بوشهر','بلاد فارس','تركيا','باريس']],
+['الحُلي','انتقل اللؤلؤ إلى العقود والقلائد والأساور والأقراط والخواتم، وتوارثته الأسر.',['الصاغة','العقود','الخواتم']],
+['الانحسار','اللؤلؤ المستزرع والكساد العالمي وتراجع الطلب، ثم اكتشاف النفط عام 1932 ضمن تحول تدريجي لا بديلاً فورياً.',['اللؤلؤ المستزرع','الكساد','1932']]];
+let pi=0;
+function drawP(){$('steps').innerHTML=PS.map((p,i)=>`<button type="button" aria-pressed="${i===pi}" data-i="${i}"><i>${i+1}</i><b>${p[0]}</b></button>`).join('');$('pT').textContent=PS[pi][0];$('pX').textContent=PS[pi][1];$('pC').innerHTML=PS[pi][2].map(x=>`<span>${x}</span>`).join('');$('pp').style.transform=`scale(${.55+pi*.06}) rotate(${pi*20}deg)`}
+$('steps').onclick=e=>{const b=e.target.closest('button');if(!b)return;pi=+b.dataset.i;drawP()};drawP();
+
+const AR=[['الفجري','من الفنون المرتبطة بمجتمع الغوص والسمر، مع توثيق سياق الأداء.','#0d2a3f'],['الميداف','ما يتصل بالتجديف والعمل البحري.','#1b5274'],['المردة','أهازيج الركبة والقفال ووداع السفن.','#8a5a16'],['النهام','صوت السفينة: أدواره وأشكال أدائه.','#5e1f17']];
+$('artsg').innerHTML=AR.map(a=>`<div class="art rv" style="background:linear-gradient(160deg,${a[2]},#081c2b)"><svg class="ico" viewBox="0 0 52 52"><path d="M10 34c6-10 10 10 16 0s10 10 16 0"/><path d="M10 24c6-10 10 10 16 0s10 10 16 0" opacity=".5"/></svg><h3>${a[0]}</h3><p>${a[1]}</p></div>`).join('');
+
+const GL=[['السَّقِي والثَّبْر','المد (ارتفاع البحر) والجزر (انحساره).','f'],['الحَظْرة (المسكر)','مصيدة ساحلية ثابتة من جريد النخل تعمل بالمد والجزر.','f'],['اليد','جدار الحظرة الطويل الذي يعترض السمك ويوجهه إلى الداخل.','f'],['الحوش (البدن)','الساحة الوسطى في الحظرة.','f'],['السِّر','الغرفة المغلقة في نهاية الحظرة لا يخرج منها السمك عند الثبر.','f'],['الخِصْفة','نسيج من سعف النخيل أو القصب يشكّل جدران الحظرة.','f'],['الصِّير (السيم)','أسلاك مجدولة حلت محل حبال الليف في الحظور والقراقير.','f'],['القرقور','قفص صيد نصف كروي، والجمع قراقير.','f'],['اللَّعْف','الطُّعم الذي يوضع في القرقور.','f'],['الليخ والغَزْل','شباك صيد محاكة يدوياً.','f'],['الحِداق','الصيد بالخيط والسنارة.','f'],['الميدار','السنارة.','f'],['المَنْظَر','صندوق خشبي بقاع زجاجي لرؤية القاع.','f'],['اليزّاف','وسيط يشتري الصيد جملة ويوزعه.','f'],['الشِّروة','شراء الحمولة كاملة دفعة واحدة.','f'],['الگوفة','سلة خوصية لنقل السمك، والجمع گوفات.','f'],['الحَوَال','هدوء البحر وموسم الوفرة.','f'],['المهياوة','صلصة من السمك الصغير المجفف المخمر.','f'],['الصِّل','زيت كبد القرش لدهن ألواح السفن.','q'],['الجِلْفاط','حشو الفراغات بين ألواح القارب بالقطن والزيت.','q'],['المَردي','عصا طويلة لدفع القارب في المياه الضحلة.','f'],['الأستاد','كبير القلاليف والمشرف على تصميم السفينة.','q'],['الدَّقل والفرمن','صاري الشراع والعارضة التي يثبت عليها الشراع.','v'],['الهوري','قارب صيد صغير، والجمع هواري.','v'],['السيف','الساحل.','f'],['المساني','نقاط رملية مائلة تُسحب إليها القوارب.','f'],['السطوة','المياه الضحلة.','f'],['الفشت','مرتفع بحري ضحل، والجمع فشوت.','f'],['الكواكب','عيون الماء العذب في قاع البحر.','f'],['القلافة','حرفة بناء السفن الخشبية وإصلاحها.','q'],['القلاف','الحرفي المتخصص في صناعة السفن وصيانتها، ويُنطق «گلاف»، والجمع «قلاليف».','q'],['العمارة','موقع أو ورشة بناء السفن وإصلاحها، والجمع «عماير».','q'],['النوخذة','ربان السفينة أو صاحب قيادتها ومسؤوليتها.','c'],['المجدمي','أحد كبار أفراد الطاقم ويتولى تنظيم العمل ومتابعته.','c'],['الغواص','البحار الذي ينزل إلى قاع البحر لجمع المحار.','c'],['السيب','من يتولى متابعة حبل الغواص ومساعدته على الصعود.','c'],['الرضيف','أحد أفراد طاقم الغوص، وتختلف تفاصيل دوره بحسب الرواية.','c'],['التباب','الصبي أو المتدرب الذي يؤدي أعمالاً مساعدة.','c'],['النهام','مؤدي الغناء البحري المرتبط بإيقاع العمل أو حياة السفينة.','c'],['الطواش','تاجر أو مشترٍ للؤلؤ وصاحب خبرة في تقديره.','p'],['الركبة','الاستعداد والوداع والإبحار في بداية الموسم.','s'],['القفال','العودة وتسوية الحسابات في نهاية الموسم.','s'],['الفطام','أداة غوص تُذكر في الروايات (للأنف)، وتحتاج تثبيتاً محلياً.','t'],['الديين','أداة غوص لجمع المحار، تحتاج تثبيتاً محلياً.','t'],['الخبط','أداة غوص لحماية الأصابع في الروايات، تحتاج تثبيتاً محلياً.','t'],['الزيبل','حبل يرد في روايات الغوص، يحتاج تثبيتاً محلياً.','t'],['اليدا','حبل يرد في روايات الغوص، يحتاج تثبيتاً محلياً.','t'],['القلطة','أداة غوص ترد في الروايات، تحتاج تثبيتاً محلياً.','t'],['الشمشول','يرد في روايات الغوص، يحتاج تثبيتاً محلياً.','t'],['الجدوم','أداة قلافة، يوثّق شكلها واستعمالها المحلي.','t'],['الرندة','أداة قلافة للتشكيل والتسوية.','t'],['الجيزل','أداة قلافة تحتاج توثيقاً محلياً.','t'],['المنقر','أداة قلافة تحتاج توثيقاً محلياً.','t'],['المجدح','أداة قلافة للثقب، تحتاج توثيقاً محلياً.','t'],['الكلفات','سد فواصل ألواح السفينة، مصطلح يلزم ضبط معناه محلياً.','q'],['التلقيط','مصطلح مرتبط بأعمال بناء السفن في بعض الروايات.','q'],['السجاج','مصطلح مرتبط بأعمال بناء السفن في بعض الروايات.','q'],['الدركال','مصطلح مرتبط بأعمال بناء السفن في بعض الروايات.','q'],['الشونة','مصطلح مرتبط بأعمال بناء السفن في بعض الروايات.','q'],['التنقيع','مصطلح مرتبط بأعمال بناء السفن في بعض الروايات.','q'],['البوم','من أنواع السفن الخشبية المتداولة في الخليج.','v'],['السنبوك','من أنواع السفن الخشبية المتداولة في الخليج.','v'],['الشوعي','من أنواع السفن الخشبية المتداولة في الخليج.','v'],['الجالبوت','من أنواع السفن الخشبية المتداولة في الخليج.','v'],['الساج','خشب مستورد معروف في تاريخ صناعة السفن بالمنطقة.','q']];
+const GC=[['*','الكل'],['f','الصيد'],['q','القلافة'],['v','السفن'],['c','الطاقم'],['t','الأدوات'],['s','المواسم'],['p','اللؤلؤ']];
+let gcat='*';
+$('gc').innerHTML=GC.map((g,i)=>`<button type="button" data-v="${g[0]}" aria-pressed="${i===0}">${g[1]}</button>`).join('');
+const norm=s=>s.replace(/[ًٌٍَُِّْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/^ال/,'');
+function drawG(){const q=norm($('gq').value.trim());const L=GL.filter(g=>(gcat==='*'||g[2]===gcat)&&(!q||norm(g[0]).includes(q)||norm(g[1]).includes(q)));const cn=Object.fromEntries(GC);$('gl').innerHTML=L.length?L.map(g=>`<div class="term"><b>${g[0]}</b><small>${cn[g[2]]}</small><p>${g[1]}</p></div>`).join(''):'<p style="grid-column:1/-1;text-align:center;color:var(--muted)">لا نتائج. هل تعرف هذا المصطلح؟ <a href="#share">شاركنا به</a>.</p>'}
+$('gq').oninput=drawG;$('gc').onclick=e=>{const b=e.target.closest('button');if(!b)return;gcat=b.dataset.v;$('gc').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawG()};drawG();
+
+function card(){const v=id=>$(id).value.trim();return `الراوي: ${v('sN')||'—'}\nالمنطقة: ${v('sR')}\nالصلة بالموضوع: ${v('sK')}${v('sS')?'\nيستند إلى: '+v('sS'):''}\nالموضوع: ${v('sT')}\nالرواية: ${v('sX')||'—'}\nالمرفقات: ${v('sM')||'لا يوجد'}\nالموافقة على النشر: ${$('sC').checked?'نعم':'لم تُمنح بعد'}\nدرجة التحقق المبدئية: رواية شفوية واحدة معروفة المصدر\nتاريخ التسجيل: ${new Date().toLocaleDateString('ar-BH')}`}
+const upd=()=>{$('so').textContent=card()};$('sf').addEventListener('input',upd);$('sf').addEventListener('change',upd);upd();
+$('sCopy').onclick=async()=>{try{await navigator.clipboard.writeText(card());$('sCopy').textContent='تم النسخ ✓';setTimeout(()=>$('sCopy').textContent='انسخ البطاقة',1800)}catch(e){$('sCopy').textContent='انسخ يدوياً'}};
+
+
+/* الحظرة التفاعلية */
+{
+const HP=[['yad','اليد','الجدار الطويل من جريد النخل يمتد من الساحل، يعترض طريق الأسماك وقت المد ويوجهها إلى داخل المصيدة.'],['hosh','الحوش (البدن)','الساحة الوسطى الواسعة التي تدخلها الأسماك بعد تجاوز اليد.'],['bab','الباب','فتحة ضيقة بزاوية هندسية تسمح بدخول السمك وتمنع خروجه.'],['sir','السِّر','الغرفة الضيقة المغلقة في النهاية؛ تدخلها الأسماك ولا ترجع منها عند الثبر.'],['khs','الخِصْفة والصير','الخصفة نسيج من السعف أو القصب يُربط بالحبال لتشكيل الجدران، ثم حلّ «الصير» (الأسلاك) محل حبال الليف.']];
+const pp=document.getElementById('hzParts');
+pp.innerHTML=HP.map((h,i)=>`<button type="button" data-p="${h[0]}" aria-pressed="${i===0}"><b>${h[1]}</b><span>${h[2]}</span></button>`).join('');
+const mark=p=>{document.querySelectorAll('.hzfig .pt').forEach(x=>x.classList.toggle('on',p==='khs'||x.dataset.p===p));pp.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p))};
+pp.onclick=e=>{const b=e.target.closest('button');if(b)mark(b.dataset.p)};mark('yad');
+const FS=[[230,300,268,30],[360,280,300,44],[200,240,318,28],[400,230,286,22],[330,310,306,38],[250,210,294,48]];
+const g=document.getElementById('fishes');
+g.innerHTML=FS.map((f,i)=>`<g class="fh" id="fh${i}"><ellipse cx="0" cy="0" rx="13" ry="6"/><path d="M12 0 L22 -6 L22 6Z"/></g>`).join('');
+const wat=document.getElementById('wat'),tx=document.getElementById('tideTx');
+function tide(t){document.querySelectorAll('.tide button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
+ wat.setAttribute('height',t==='s'?330:72);
+ FS.forEach((f,i)=>{const el=document.getElementById('fh'+i);el.setAttribute('transform',t==='s'?`translate(${f[0]} ${f[1]}) rotate(${i%2?200:-20})`:`translate(${f[2]} ${f[3]}) rotate(${i*60})`)});
+ tx.textContent=t==='s'?'السَّقِي: يرتفع الماء فيغمر الحظرة، وتسبح الأسماك مع المد فتعترضها «اليد» وتقودها إلى الحوش.':'الثَّبْر: ينحسر الماء نحو البحر، فتبقى الأسماك محبوسة في «السِّر» حتى يأتي الصياد لجمعها.'}
+document.querySelector('.tide').onclick=e=>{const b=e.target.closest('button');if(b)tide(b.dataset.t)};tide('s');
+}
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const nl=[...document.querySelectorAll('#links a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nl.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>so.observe(s));
+</script>
+</body>
+</html>

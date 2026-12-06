@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('na-theme')||'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>مركز تمكين شباب النعيم</title>
+<style>
+@font-face{font-family:Qomra;src:url(../shared/fonts/itfQomraArabic-Regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Qomra;src:url(../shared/fonts/itfQomraArabic-Medium.ttf);font-weight:500;font-display:swap}
+@font-face{font-family:Qomra;src:url(../shared/fonts/itfQomraArabic-Bold.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:Qomra;src:url(../shared/fonts/itfQomraArabic-Black.ttf);font-weight:900;font-display:swap}
+:root{color-scheme:light;--bg:light-dark(#ffffff,#000);--alt:light-dark(#f5f5f7,#101011);--tile:light-dark(#ffffff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);--muted:light-dark(#6e6e73,#a1a1a6);--line:light-dark(#d2d2d7,#38383a);--gold:#B8862B;--goldbg:#CE9C35;--brown:#471C03}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Qomra,"SF Arabic","Noto Kufi Arabic",Tahoma,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p{margin:0}
+h1,h2{font-weight:900;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--goldbg);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1080px;margin-inline:auto;padding-inline:22px}
+.sec{padding:clamp(72px,11vw,130px) 0}
+.alt{background:var(--alt)}
+.eyebrow{color:var(--gold);font-weight:700;font-size:17px;margin-bottom:8px}
+.big{font-size:clamp(34px,6vw,60px);line-height:1.12}
+.sub{color:var(--muted);font-size:clamp(18px,2.2vw,23px);line-height:1.55;margin-top:14px;max-width:700px}
+.center{text-align:center}.center .sub{margin-inline:auto}
+.pill{display:inline-flex;align-items:center;min-height:46px;padding:0 24px;border-radius:999px;background:var(--goldbg);color:#fff;font-weight:700;text-decoration:none;border:0;transition:background .2s}
+.pill:hover{background:#b8862b}
+.link{color:var(--gold);font-weight:700;text-decoration:none}
+.link:hover{text-decoration:underline}
+.ctas{display:flex;gap:22px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:28px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;background:light-dark(#f3ead8,#2a2215);color:#8a5a16;vertical-align:middle}
+.tag.ok{background:light-dark(#e6f4ea,#13261a);color:light-dark(#1e7a3c,#7fd39a)}
+.tag.dr{background:light-dark(#eef0f6,#1d2230);color:light-dark(#4a5677,#a9b6dc)}
+
+/* شريط زجاجي */
+nav.top{position:sticky;top:0;z-index:20;background:light-dark(rgba(255,255,255,.75),rgba(22,22,23,.75));backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid light-dark(rgba(0,0,0,.08),rgba(255,255,255,.1))}
+nav.top .wrap{display:flex;align-items:center;gap:10px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:17px;line-height:1.15;white-space:nowrap}
+.brand img{height:40px;width:40px;object-fit:contain}
+.brand small{display:block;font-size:11.5px;font-weight:700;color:var(--gold)}
+.ln{display:flex;gap:6px;margin-inline-start:auto}
+.ln a{flex:none;text-decoration:none;font-size:14.5px;font-weight:700;color:var(--ink);padding:7px 12px;border-radius:13px;background:var(--tile);border:1.5px solid light-dark(#e3dccd,#3a3a3c);box-shadow:0 4px 0 light-dark(#e3dccd,#3a3a3c);transition:transform .12s,box-shadow .12s,background .2s,color .2s}
+.ln a:hover{transform:translateY(2px);box-shadow:0 2px 0 light-dark(#e3dccd,#3a3a3c)}
+.ln a.on{background:#CE9C35;border-color:#8a5a16;color:#fff;box-shadow:0 1px 0 #8a5a16;transform:translateY(3px)}
+@media(max-width:1020px){.ln a{padding:7px 9px;font-size:13.5px}}
+.ln a.xs{display:none}
+@media(max-width:980px){nav.top #links.suite-hide-links{display:none!important}nav.top .suite-tools .menu-b{display:grid}nav.top .suite-tools{margin-inline-start:auto}}
+@media(max-width:400px){.brand{font-size:15px}.brand img{width:34px;height:34px}}
+
+/* الغلاف */
+.hero{position:relative;border-bottom:1px solid var(--line);overflow:hidden}
+.hero .stick{min-height:calc(100svh - 68px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:40px;max-width:1160px;margin-inline:auto;padding:40px 22px;position:relative}
+.hero .glow{position:absolute;inset:0;background:radial-gradient(45% 60% at 25% 60%,rgba(206,156,53,.16),transparent 70%),radial-gradient(35% 45% at 85% 20%,rgba(27,82,116,.10),transparent 70%)}
+.hero .txt{position:relative;z-index:2}
+.hero h1{font-size:clamp(44px,7.4vw,96px);line-height:1.06}
+.hero h1 span{color:var(--gold)}
+.hero .sub{margin-top:22px}
+.hero .ctas{justify-content:flex-start;margin-top:40px}
+.hero .sym{position:relative;width:min(440px,100%);justify-self:center;z-index:1;filter:drop-shadow(0 24px 30px rgba(71,28,3,.12));animation:symIn 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes symIn{from{opacity:0;transform:translateY(30px) scale(.96)}}
+.hero .chips4{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.hero .chips4 a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:700;padding:6px 14px;border-radius:999px;background:var(--alt);border:1px solid var(--line)}
+.hero .chips4 i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+@media(max-width:820px){.hero .stick{grid-template-columns:minmax(0,1fr);text-align:center;gap:18px;padding-top:26px;min-height:0;padding-bottom:64px}.hero .ctas,.hero .chips4{justify-content:center}.hero .sub{margin-inline:auto}.hero .sym{width:min(230px,58vw);grid-row:1}}
+
+/* عبارة تضيء */
+.lit{font-size:clamp(26px,4.2vw,46px);font-weight:900;line-height:1.4;max-width:900px;margin-inline:auto;text-align:center}
+.lit span{color:light-dark(#d2d2d7,#3a3a3c);transition:color .3s}
+.lit span.on{color:var(--ink)}
+.lit span.g.on{color:var(--gold)}
+
+/* بطاقات */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:44px}
+.tile{background:var(--tile);border-radius:26px;padding:26px 24px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;text-align:start;border:0}
+.sec:not(.alt) .tile{background:var(--alt)}
+.tile:hover{transform:scale(1.015);box-shadow:0 24px 50px -28px rgba(0,0,0,.25)}
+.tile h3{font-size:clamp(21px,2.2vw,26px);font-weight:900;line-height:1.25}
+.tile p{color:var(--muted);font-size:15.5px}
+.tile .more{color:var(--gold);font-weight:700;margin-top:auto;font-size:15px}
+.tile .ic{width:48px;height:48px;color:var(--gold)}
+.ico *{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.bento{grid-template-columns:minmax(0,1fr)}}
+
+/* اللجان */
+.coms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:48px}
+.com{position:relative;border-radius:30px;overflow:hidden;color:#fff;text-decoration:none;min-height:400px;padding:32px 30px;display:flex;flex-direction:column;gap:12px;isolation:isolate;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.com:hover{transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.com .k{font-size:14px;font-weight:700;opacity:.85}
+.com h3{font-size:clamp(26px,3vw,36px);font-weight:900;line-height:1.15}
+.com p{opacity:.85;font-size:16px;max-width:440px}
+.com .st{display:flex;gap:22px;flex-wrap:wrap;margin-top:auto;padding-top:14px}
+.com .st b{display:block;font-size:30px;font-weight:900;line-height:1;font-family:"SF Pro Display",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.com .st small{font-size:13px;opacity:.8}
+.com .go{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;margin-top:16px;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);padding:9px 18px;border-radius:999px;font-weight:700;font-size:15px}
+.com .art{position:absolute;z-index:-1;left:22px;bottom:22px;width:30%;max-width:190px;pointer-events:none;opacity:.95}
+.com>h3,.com>p,.com>.k{max-width:66%}
+.com.q{background:radial-gradient(120% 90% at 20% 0%,#1b5274 0%,#0d2a3f 50%,#081c2b 100%)}
+.com.q .art{border-radius:20px;box-shadow:0 24px 40px rgba(0,0,0,.4);transform:rotate(-4deg);bottom:70px}
+.com.z{background:radial-gradient(120% 90% at 20% 0%,#3f8f3a 0%,#2f6b2f 45%,#16331a 100%)}
+.com.z .art{bottom:0;width:34%;filter:drop-shadow(0 20px 30px rgba(0,0,0,.35))}
+.com.r{background:radial-gradient(120% 90% at 20% 0%,#14858b 0%,#0e5e63 50%,#0b3a3d 100%)}
+.com.h{background:radial-gradient(120% 90% at 20% 0%,#d6b26b 0%,#9c6b1e 50%,#471C03 100%)}
+.com.r .art{filter:brightness(0) invert(1);opacity:.25;bottom:60px}
+.com.h .art{filter:brightness(0) invert(1);opacity:.55;bottom:80px;width:34%}
+.com.wide{grid-column:1 / -1;min-height:300px}
+.com.wide p{max-width:560px}
+@media(max-width:820px){.coms{grid-template-columns:minmax(0,1fr)}.com{min-height:360px;padding:26px 22px}.com>h3,.com>p,.com>.k{max-width:none}.com .art{opacity:.22!important;width:40%!important;bottom:20px!important}.com.z .art{opacity:.35!important}}
+
+/* البحر */
+.sea{background:radial-gradient(120% 100% at 80% 0%,#1d5a7d 0%,#0d2a3f 55%,#081c2b 100%);color:#fff;position:relative;overflow:hidden}
+.sea .eyebrow{color:#e0b765}
+.sea .sub{color:rgba(255,255,255,.75)}
+.chap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:44px}
+.chap a{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);text-decoration:none;transition:background .25s,transform .25s}
+.chap a:hover{background:rgba(255,255,255,.14);transform:translateY(-3px)}
+.chap small{color:#e0b765;font-weight:700;font-size:13px}
+.chap b{font-size:17.5px;line-height:1.4}
+.sea .pill{background:#e0b765;color:#081c2b}
+.sea .link{color:#e0b765}
+.waves{position:absolute;inset:auto 0 0;height:80px;pointer-events:none;opacity:.5}
+.waves path{animation:drift 14s linear infinite}
+@keyframes drift{to{transform:translateX(-200px)}}
+
+
+/* الفعاليات */
+.evbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:34px}
+.seg{display:inline-flex;background:var(--alt);border-radius:999px;padding:4px;gap:2px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:8px 18px;font-weight:700;font-size:15px;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--tile);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.fchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.fchips button{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--tile);font-weight:700;font-size:14px}
+.fchips button i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.fchips button[data-v="*"] i{display:none}
+.fchips button[aria-pressed=true]{background:var(--c,#B8862B);border-color:var(--c,#B8862B);color:#fff}
+.fchips button[aria-pressed=true] i{background:#fff}
+.evs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:30px}
+.evc{display:grid;grid-template-columns:78px minmax(0,1fr);gap:16px;background:var(--alt);border-radius:22px;padding:18px;align-items:start;border-inline-start:5px solid var(--c)}
+.evc .dt{border-radius:16px;background:var(--tile);text-align:center;padding:10px 4px;line-height:1.15}
+.evc .dt b{display:block;font-size:28px;font-weight:900;color:var(--c);font-family:"SF Pro Display",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.evc .dt small{display:block;font-size:12.5px;font-weight:700;color:var(--muted)}
+.evc .dt.tbd b{font-size:18px;padding:6px 0}
+.evc h3{font-size:19px;font-weight:900;line-height:1.35}
+.evc p{color:var(--muted);font-size:15px;margin-top:4px}
+.evc .meta{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;font-size:13px;font-weight:700;color:var(--muted)}
+.evc .meta span{display:inline-flex;align-items:center;gap:5px}
+.evc .ty{color:var(--c)}
+.evc .del{border:0;background:none;color:var(--muted);font-size:13px;text-decoration:underline;padding:0}
+.evempty{grid-column:1 / -1;text-align:center;color:var(--muted);padding:30px;background:var(--alt);border-radius:22px}
+.evadd{max-width:820px;margin:26px auto 0;background:var(--alt);border-radius:22px;padding:4px 18px}
+.evadd summary{cursor:pointer;font-weight:800;color:var(--gold);padding:14px 0;list-style:none}
+.evadd summary::-webkit-details-marker{display:none}
+.evadd .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-bottom:16px}
+.evadd label{display:grid;gap:5px;font-weight:700;font-size:14px}
+.evadd .full{grid-column:1 / -1}
+.evadd input,.evadd select{font:inherit;font-weight:400;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--tile);color:var(--ink);width:100%}
+@media(max-width:760px){.evs{grid-template-columns:minmax(0,1fr)}.evadd .g{grid-template-columns:minmax(0,1fr)}.evc{grid-template-columns:64px minmax(0,1fr);gap:12px;padding:14px}.evc .dt b{font-size:24px}}
+
+/* البرامج */
+.progs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
+.prog{background:var(--tile);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:8px;border:1px solid transparent}
+.sec:not(.alt) .prog{background:var(--alt)}
+.prog .ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:#fff;background:var(--c,#B8862B)}
+.prog .ic svg{width:24px;height:24px}
+.prog h3{font-size:19px;font-weight:900;line-height:1.35}
+.prog p{color:var(--muted);font-size:15px}
+.prog .tag{align-self:flex-start;margin-top:auto}
+@media(max-width:900px){.progs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.progs{grid-template-columns:minmax(0,1fr)}}
+
+/* المسيرة */
+.tl{max-width:760px;margin:46px auto 0;position:relative;padding-inline-start:34px}
+.tl:before{content:"";position:absolute;inset-block:8px;inset-inline-start:9px;width:2px;background:linear-gradient(var(--gold),light-dark(#e3dccd,#3a3a3c))}
+.ev{position:relative;padding:0 0 30px}
+.ev:before{content:"";position:absolute;inset-inline-start:-31px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--gold)}
+.ev .y{font-family:"SF Pro Display",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-weight:800;color:var(--gold);font-size:20px}
+.ev h3{font-size:20px;font-weight:900;margin-top:2px}
+.ev p{color:var(--muted);font-size:15.5px;margin-top:4px}
+
+/* المناطق */
+.regs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:44px}
+.reg{background:var(--tile);border-radius:22px;padding:22px 14px;text-align:center;text-decoration:none;border-top:5px solid var(--rc);transition:transform .3s}
+.reg:hover{transform:translateY(-4px)}
+.reg b{display:block;font-size:19px;font-weight:900}
+.reg small{color:var(--rc);font-weight:700;font-size:13px}
+@media(max-width:820px){.regs{grid-template-columns:repeat(2,minmax(0,1fr))}.reg:last-child{grid-column:1 / -1}}
+
+/* انضم */
+.join{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:26px;margin-top:44px;align-items:start}
+.form{background:var(--alt);border-radius:26px;padding:26px;display:grid;gap:14px}
+.form label{display:grid;gap:6px;font-weight:700;font-size:15px}
+.form input,.form select{font:inherit;font-weight:400;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--tile);color:var(--ink);width:100%}
+.form .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.form .chk{display:flex;flex-wrap:wrap;gap:8px}
+.form .chk label{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;background:var(--tile);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+.form .chk input{width:auto}
+.card{position:sticky;top:96px;border-radius:26px;padding:28px;color:#fff;background:radial-gradient(120% 100% at 0% 0%,#d6b26b 0%,#9c6b1e 45%,#471C03 100%);min-height:300px;display:flex;flex-direction:column;gap:10px;box-shadow:0 30px 60px -30px rgba(71,28,3,.6)}
+.card .hd{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px;opacity:.9}
+.card .hd img{width:34px;height:34px}
+.card .nm{font-size:30px;font-weight:900;line-height:1.2;margin-top:18px}
+.card .rg{opacity:.85}
+.card .cs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.card .cs span{background:rgba(255,255,255,.18);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}
+.card .ft{margin-top:auto;font-size:12.5px;opacity:.75}
+@media(max-width:820px){.join{grid-template-columns:minmax(0,1fr)}.card{position:static}.form .row{grid-template-columns:minmax(0,1fr)}}
+
+footer{background:var(--alt);color:var(--muted);font-size:13.5px;padding:26px 0 40px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer a{color:var(--gold);text-decoration:none}
+
+/* ورقة القراءة */
+.rsheet{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.35);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s;display:flex;align-items:flex-end;justify-content:center}
+.rsheet.open{opacity:1;visibility:visible;transition:opacity .35s}
+.rsheet .panel{background:var(--bg);width:min(820px,100%);max-height:90svh;overflow-y:auto;border-radius:28px 28px 0 0;padding:0 clamp(20px,5vw,52px) 46px;transform:translateY(100%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.rsheet.open .panel{transform:none}
+.rsheet .bar{position:sticky;top:0;margin:0 calc(-1*clamp(20px,5vw,52px)) 10px;padding:14px clamp(20px,5vw,52px);display:flex;align-items:center;justify-content:space-between;background:var(--bg);border-bottom:1px solid var(--line)}
+.rsheet .bar small{color:var(--gold);font-weight:700}
+.rsheet .x{width:36px;height:36px;border-radius:50%;border:0;background:var(--alt);font-size:18px}
+.rsheet h2{font-size:clamp(26px,4vw,38px);margin:10px 0 14px}
+.rsheet .body p{margin:0 0 14px;font-size:18px;line-height:1.9}
+.rsheet .body ul{padding-inline-start:20px;margin:0 0 14px}
+.rsheet .body li{margin-bottom:8px}
+body.lock{overflow:hidden}
+
+.rv{opacity:0;transform:translateY(36px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* profile & governance */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
+.fact{background:var(--alt);border-radius:20px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.sec.alt .fact{background:var(--tile)}
+.fact small{color:var(--muted);font-weight:700;font-size:13px}
+.fact b{font-size:clamp(19px,2vw,24px);font-weight:900;line-height:1.3;overflow-wrap:anywhere}
+.fact i{font-style:normal;font-size:12px;color:var(--muted);margin-top:auto}
+.fact i::before{content:"●";color:var(--fc,#B8862B);margin-inline-end:5px;font-size:9px;vertical-align:2px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.panel2{background:var(--alt);border-radius:26px;padding:26px}
+.sec.alt .panel2{background:var(--tile)}
+.panel2 h3{font-size:22px;font-weight:900;margin-bottom:10px}
+.nums{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;gap:8px}
+.nums li{counter-increment:n;display:flex;gap:10px;align-items:flex-start;font-size:15.5px}
+.nums li::before{content:counter(n);flex:none;width:26px;height:26px;border-radius:50%;background:#CE9C35;color:#fff;font-weight:900;font-size:13px;display:grid;place-items:center;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:light-dark(#f3ead8,#2a2215);color:light-dark(#6b4310,#e8c98d);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14.5px}
+.fields{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:20px}
+.fld{background:var(--alt);border-radius:20px;padding:18px;border-top:4px solid var(--c)}
+.fld h4{font-size:17px;font-weight:900;margin-bottom:4px}
+.fld p{font-size:14px;color:var(--muted);line-height:1.6}
+.dirh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:56px}
+.dirh h3{font-size:clamp(24px,3vw,32px);font-weight:900}
+.dfl{display:flex;flex-wrap:wrap;gap:6px}
+.dfl button{border:1px solid var(--line);background:var(--tile);color:var(--ink);font:inherit;font-weight:700;font-size:14px;border-radius:999px;padding:6px 14px;cursor:pointer}
+.dfl button[aria-pressed=true]{background:#CE9C35;border-color:#CE9C35;color:#fff}
+.dir{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.dcard{background:var(--alt);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;border:1px solid transparent}
+.sec.alt .dcard{background:var(--tile)}
+a.dcard:hover{border-color:#CE9C35}
+.dcard h4{font-size:17.5px;font-weight:900;line-height:1.4}
+.dcard p{font-size:14.5px;color:var(--muted);line-height:1.6}
+.dcard .tag{align-self:flex-start}
+.rules{margin-top:18px;font-size:14.5px;color:var(--muted)}
+.rules summary{cursor:pointer;font-weight:700;color:var(--gold)}
+.rules ul{margin:10px 0 0;padding-inline-start:20px}
+.projs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
+.pj{background:var(--alt);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.pj h3{font-size:20px;font-weight:900}
+.pj p{color:var(--muted);font-size:15px}
+.pj .need{margin-top:auto;font-size:13.5px;border-top:1px dashed var(--line);padding-top:10px;color:var(--muted)}
+.pj .need b{color:var(--ink)}
+.refs{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:15px}
+.refs a{color:var(--gold);font-weight:700}
+.faq{max-width:860px;margin:40px auto 0;display:grid;gap:10px}
+.faq details{background:var(--tile);border-radius:18px;padding:16px 20px}
+.faq summary{cursor:pointer;font-weight:900;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";color:var(--gold);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq p{color:var(--muted);margin-top:8px;font-size:15.5px}
+.contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:980px;margin:44px auto 0}
+.ct{background:var(--tile);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit;min-width:0}
+.ct small{color:var(--muted);font-weight:700}
+.ct b{font-size:18px;overflow-wrap:anywhere}
+a.ct b{color:var(--gold)}
+.fnote{font-size:14px;color:var(--muted);margin-top:14px}
+@media(max-width:1000px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.dir,.projs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.two,.contact{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.dir,.projs{grid-template-columns:minmax(0,1fr)}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.panel2{padding:20px}}
+</style>
+<link rel="stylesheet" href="../shared/suite.css">
+</head>
+<body>
+<nav class="top" aria-label="الأقسام">
+  <div class="wrap">
+    <a class="brand" href="#home"><img src="../shared/img/symbol-color.webp" alt=""><span>تمكين شباب النعيم<small>النعيم والبرهامة</small></span></a>
+    <div class="ln" id="links"><a href="#about">عن المركز</a><a class="xs" href="#profile">بطاقة المركز</a><a href="#committees">اللجان</a><a href="#sea">النعيم والبحر</a><a href="#events">الفعاليات</a><a href="#programs">البرامج</a><a href="#projects">المشاريع</a><a class="xs" href="#story">المسيرة</a><a href="#regions">المناطق</a><a href="#gov">الحوكمة</a><a href="#join">انضم إلينا</a><a class="xs" href="#contact">أسئلة وتواصل</a></div>
+  </div>
+</nav>
+
+<main>
+<section class="hero" id="home">
+  <div class="glow"></div>
+  <div class="stick">
+    <div class="txt">
+      <div class="eyebrow">بيت شباب النعيم والبرهامة</div>
+      <h1>مركز تمكين<br><span>شباب النعيم</span></h1>
+      <p class="sub">نمكّن الطاقات، ونصل جيل الطموح بجيل الخبرة، ونحفظ ذاكرة المكان، في تطبيق واحد يجمع المركز ولجانه.</p>
+      <div class="ctas"><a class="pill" href="#committees">استكشف اللجان</a><a class="link" href="#join">انضم إلينا ‹</a></div>
+      <div class="chips4" aria-label="تطبيقات اللجان">
+        <a href="../qalafa/index.html" style="--c:#1b5274"><i></i>القلافة</a>
+        <a href="../zeraa/index.html" style="--c:#3f8f3a"><i></i>الزراعة</a>
+        <a href="../retirees/index.html" style="--c:#14858b"><i></i>ملتقى المتقاعدين</a>
+        <a href="../bahar/index.html" style="--c:#2b6c8f"><i></i>النعيم والبحر</a>
+      </div>
+    </div>
+    <img class="sym" src="../shared/img/symbol-color.webp" alt="">
+  </div>
+</section>
+
+<section class="sec" aria-label="رسالة">
+  <div class="wrap"><p class="lit" id="lit" data-text="من نادي النعيم عام ١٩٥٣، إلى مركز يمكّن جيلاً جديداً: *شبابٌ* يتعلّم، و*خبرةٌ* تُنقل، و*ذاكرةٌ* تُحفظ."></p></div>
+</section>
+
+<section class="sec alt" id="about">
+  <div class="wrap center rv">
+    <div class="eyebrow">عن المركز</div>
+    <h2 class="big">مركز لكل الأجيال.</h2>
+    <p class="sub">تعرّف على المركز ورؤيته ورسالته وقيمه، كما وردت في الملف التعريفي للمركز (نسخة ٦ ديسمبر ٢٠٢٦). <span class="tag dr">صياغة مقترحة تُعتمد من الإدارة</span></p>
+  </div>
+  <div class="wrap">
+    <div class="bento">
+      <button class="tile rv" type="button" data-read="who"><svg class="ic ico" viewBox="0 0 48 48"><circle cx="17" cy="16" r="6"/><circle cx="33" cy="18" r="5"/><path d="M5 40c1-8 6-12 12-12s11 4 12 12M28 40c.5-6 3-9 7-9s7 3 8 9"/></svg><h3>من نحن</h3><p>مركز شبابي بحريني لتنمية النشء والشباب، امتداد لنادي النعيم.</p><div class="more">اقرأ المزيد ‹</div></button>
+      <button class="tile rv" type="button" data-read="vision"><svg class="ic ico" viewBox="0 0 48 48"><path d="M3 24s8-13 21-13 21 13 21 13-8 13-21 13S3 24 3 24z"/><circle cx="24" cy="24" r="6"/></svg><h3>الرؤية</h3><p>بيئة شبابية فاعلة تحتضن الطاقات والمواهب وتدعم المبادرات.</p><div class="more">اقرأ المزيد ‹</div></button>
+      <button class="tile rv" type="button" data-read="mission"><svg class="ic ico" viewBox="0 0 48 48"><path d="M6 40 40 6M40 6H26M40 6v14"/><circle cx="14" cy="34" r="6"/></svg><h3>الرسالة</h3><p>تمكين النشء والشباب وتنمية قدراتهم ومهاراتهم.</p><div class="more">اقرأ المزيد ‹</div></button>
+      <button class="tile rv" type="button" data-read="values"><svg class="ic ico" viewBox="0 0 48 48"><path d="M24 42S6 31 6 18a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 13-18 24-18 24z"/></svg><h3>القيم</h3><p>ثماني قيم، من المواطنة والانتماء إلى الابتكار والاستدامة.</p><div class="more">اقرأ المزيد ‹</div></button>
+    </div>
+  </div>
+</section>
+
+
+<section class="sec" id="profile">
+  <div class="wrap center rv">
+    <div class="eyebrow">المركز في سطور</div>
+    <h2 class="big">بطاقة المركز.</h2>
+    <p class="sub">البيانات الأساسية كما وردت في الملف التعريفي، وبجانب كل بيان حالة التحقق منه.</p>
+  </div>
+  <div class="wrap">
+    <div class="facts" id="facts"></div>
+    <div class="two">
+      <div class="panel2 rv"><h3>الأهداف</h3><ol class="nums" id="goals"></ol><p class="fnote">مستندة في جوهرها إلى المادة (4) من اللائحة النموذجية للمراكز الشبابية، بصياغة موجزة.</p></div>
+      <div class="panel2 rv"><h3>القيم المؤسسية</h3><div class="chips" id="vals"></div><h3 style="margin-top:26px">من نخدم</h3><p style="color:var(--muted)">النشء والشباب أولاً، ومعهم الأسرة والمرأة وكبار السن والمتقاعدون، في مناطق النعيم الخمس: الشرقي والوسطي والجنوبي والغربي والبرهامة.</p></div>
+    </div>
+    <div class="dirh rv"><h3>مجالات العمل</h3></div>
+    <div class="fields" id="fields"></div>
+  </div>
+</section>
+
+<section class="sec alt" id="committees">
+  <div class="wrap center rv">
+    <div class="eyebrow">اللجان</div>
+    <h2 class="big">لكل لجنة تطبيقها.</h2>
+    <p class="sub">ادخل إلى تطبيق اللجنة لتتعرّف على حرفتها وأهلها وبرامجها، وتشارك بما عندك.</p>
+  </div>
+  <div class="wrap">
+    <div class="coms">
+      <a class="com q rv" href="../qalafa/index.html">
+        <img class="art" src="../shared/img/qalafa-ship.webp" alt="">
+        <span class="k">لجنة</span>
+        <h3>القلافة وصناعة السفن</h3>
+        <p>عماير ساحل النعيم، والأستاذ والقلاليف، وسبع مراحل من الجذع إلى البحر.</p>
+        <div class="st"><div><b>~75</b><small>عمارة على الساحل</small></div><div><b>+200</b><small>قلاف أيام الازدهار</small></div></div>
+        <span class="go">افتح التطبيق ‹</span>
+      </a>
+      <a class="com z rv" href="../zeraa/index.html">
+        <img class="art" src="../shared/img/palm.png" alt="">
+        <span class="k">لجنة</span>
+        <h3>الزراعة ودواليب البرهامة</h3>
+        <p>بساتين النخيل والعيون والسواقي، ورحلة الماء من العين إلى الساحل.</p>
+        <div class="st"><div><b>~800</b><small>نخلة لنعيم الكبيرة (1908)</small></div><div><b>6</b><small>أصناف نخيل مشهورة</small></div></div>
+        <span class="go">افتح التطبيق ‹</span>
+      </a>
+      <a class="com r rv" href="../retirees/index.html">
+        <img class="art" src="../shared/img/symbol-color.webp" alt="">
+        <span class="k">لجنة</span>
+        <h3>ملتقى متقاعدي النعيم</h3>
+        <p>خبرات متراكمة.. وعطاء متجدد.. وتواصل بين الأجيال: ديوانية دورية، وبنك خبرات، وجسر بين الأجيال.</p>
+        <div class="st"><div><b>7</b><small>برامج ومبادرات</small></div><div><b>5</b><small>مناطق مشاركة</small></div></div>
+        <span class="go">افتح التطبيق ‹</span>
+      </a>
+      <a class="com h rv" href="https://ammar2525.github.io/naim-apple-sample/">
+        <img class="art" src="../shared/img/logo-color.webp" alt="">
+        <span class="k">لجنة</span>
+        <h3>مركز النعيم الثقافي والتراثي</h3>
+        <p>ذاكرة المناطق الخمس في ستة أبواب: الأعلام والمهن والعادات والمؤسسات والتعليم.</p>
+        <div class="st"><div><b>5</b><small>مناطق</small></div><div><b>6</b><small>أبواب مشتركة</small></div></div>
+        <span class="go">افتح التطبيق ‹</span>
+      </a>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="dirh rv"><h3>دليل اللجان والفرق</h3><div class="dfl" id="dfl" role="group" aria-label="تصفية حسب الحالة"></div></div>
+    <p class="fnote">يعرض الدليل حالة كل لجنة بوضوح. إدراج اسم لجنة هنا لا يعني أنها قائمة أو معتمدة، وتُنشر بصفتها الرسمية بعد قرار تشكيلها واختصاصاتها.</p>
+    <div class="dir" id="dir"></div>
+    <details class="rules"><summary>قواعد عمل اللجان</summary><ul>
+      <li>تعمل اللجنة ضمن اختصاصها وقرار تشكيلها وتحت المرجعية الإدارية للمركز.</li>
+      <li>تقدم خطة عمل وموازنة تقديرية عند الاقتضاء وفق النظم المعتمدة.</li>
+      <li>لا توقع اتفاقيات ولا ترتب التزامات مالية باسم المركز إلا بتفويض وموافقة أصحاب الصلاحية.</li>
+      <li>توثق الاجتماعات والقرارات والأنشطة، وترفع تقارير دورية إلى مجلس الإدارة.</li>
+      <li>تلتزم بسياسة حماية البيانات والصور والموافقات، وتحدّث بياناتها في التطبيق من خلال مسؤول مخوّل.</li>
+    </ul></details>
+  </div>
+</section>
+
+<section class="sec sea" id="sea">
+  <div class="wrap center rv">
+    <div class="eyebrow">ملف جديد · من «الملف الجامع للتراث البحري»</div>
+    <h2 class="big">النعيم والبحر.</h2>
+    <p class="sub">حكاية الإنسان والسفينة واللؤلؤ في سبعة أبواب: القلافة والغوص والطواشة والمجتمع البحري والفنون والتحولات.</p>
+  </div>
+  <div class="wrap">
+    <div class="chap rv" id="chap"></div>
+    <div class="ctas"><a class="pill" href="../bahar/index.html">ادخل إلى النعيم والبحر</a><a class="link" href="../bahar/index.html#fish">صيد الأسماك والحظور ‹</a><a class="link" href="../bahar/index.html#gloss">المعجم البحري ‹</a></div>
+  </div>
+  <svg class="waves" viewBox="0 0 1600 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q100 10 200 40 T400 40 T600 40 T800 40 T1000 40 T1200 40 T1400 40 T1600 40 T1800 40 V80 H0Z" fill="rgba(255,255,255,.06)"/></svg>
+</section>
+
+<section class="sec" id="events">
+  <div class="wrap center rv">
+    <div class="eyebrow">فعاليات المركز وأنشطته</div>
+    <h2 class="big">ماذا يحدث في المركز؟</h2>
+    <p class="sub">الفعاليات القادمة والسابقة في مكان واحد. اختر النوع لتصفية القائمة.</p>
+  </div>
+  <div class="wrap">
+    <div class="evbar"><div class="seg" id="evWhen" role="group" aria-label="الوقت"><button type="button" data-v="up" aria-pressed="true">القادمة</button><button type="button" data-v="past" aria-pressed="false">السابقة</button><button type="button" data-v="all" aria-pressed="false">الكل</button></div></div>
+    <div class="fchips" id="evType" role="group" aria-label="نوع الفعالية"></div>
+    <div class="evs" id="evs" aria-live="polite"></div>
+    <details class="evadd">
+      <summary>＋ أضف فعالية</summary>
+      <form class="g" id="evf">
+        <label class="full">عنوان الفعالية<input id="eT" required placeholder="مثال: بطولة كرة القدم الرمضانية"></label>
+        <label>التاريخ<input id="eD" type="date"></label>
+        <label>النوع<select id="eK"></select></label>
+        <label>المكان<input id="eP" placeholder="مثال: صالة المركز"></label>
+        <label>الجهة<select id="eC"><option>إدارة المركز</option><option>لجنة القلافة</option><option>لجنة الزراعة</option><option>ملتقى متقاعدي النعيم</option><option>لجنة التراث</option></select></label>
+        <label class="full">وصف قصير<input id="eX" placeholder="سطر أو سطران"></label>
+        <div class="full" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="pill" type="submit">حفظ الفعالية</button><small style="color:var(--muted)">تُحفظ على هذا الجهاز فقط حتى تُربط بلوحة تحكم المركز.</small></div>
+      </form>
+    </details>
+  </div>
+</section>
+
+<section class="sec alt" id="programs">
+  <div class="wrap center rv">
+    <div class="eyebrow">البرامج الدائمة</div>
+    <h2 class="big">ما نفعله معاً.</h2>
+    <p class="sub">بعضها قائم ومذكور في مواد المشروع، وبعضها مقترح من الملف البحري. كل بطاقة تبيّن حالتها.</p>
+  </div>
+  <div class="wrap"><div class="progs" id="progs"></div></div>
+</section>
+
+
+<section class="sec" id="projects">
+  <div class="wrap center rv">
+    <div class="eyebrow">سجل المشاريع</div>
+    <h2 class="big">مشاريع تكبر معنا.</h2>
+    <p class="sub">لكل مشروع صفته: معتمد، قيد التنفيذ، مبادرة موسمية، أو مقترح، مع ما يلزم قبل نشره بصفة رسمية.</p>
+  </div>
+  <div class="wrap"><div class="projs" id="projs"></div></div>
+</section>
+
+<section class="sec alt" id="story">
+  <div class="wrap center rv">
+    <div class="eyebrow">المسيرة</div>
+    <h2 class="big">سبعون عاماً من العطاء.</h2>
+  </div>
+  <div class="wrap"><div class="tl" id="tl"></div></div>
+</section>
+
+<section class="sec" id="regions">
+  <div class="wrap center rv">
+    <div class="eyebrow">خمس مناطق</div>
+    <h2 class="big">بيت واحد.</h2>
+    <p class="sub">في دورات المركز تتنافس فرق الشرقي والغربي والوسطي والجنوب، تنافساً داخل البيت الواحد يحفظ خصوصية كل منطقة ولا يفرّقها. ويقترح الملف التعريفي فرقاً للمناطق ترصد الاحتياجات وتقترح المبادرات وتحصر المواهب بموافقة أصحابها. <span class="tag dr">تصور تنظيمي ينتظر الاعتماد</span></p>
+  </div>
+  <div class="wrap"><div class="regs" id="regs"></div></div>
+</section>
+
+
+<section class="sec alt" id="gov">
+  <div class="wrap center rv">
+    <div class="eyebrow">مجلس الإدارة والحوكمة</div>
+    <h2 class="big">وضوح في كل قرار.</h2>
+    <p class="sub">يعمل المركز في إطار التشريعات المنظمة للمراكز والهيئات الشبابية في مملكة البحرين، والنظام الأساسي المعتمد للمركز.</p>
+  </div>
+  <div class="wrap">
+    <div class="two">
+      <div class="panel2 rv"><h3>مجلس الإدارة</h3><p><span class="tag">الدورة الحالية ٢٠٢٥–٢٠٢٩</span></p><p style="color:var(--muted);margin-top:10px">يُنشر التشكيل الحالي (الرئيس، نائب الرئيس، أمين السر، أمين الصندوق، الأعضاء) بعد اعتماده من آخر قرار أو محضر انتخاب، مع نبذة كل عضو وصورته بموافقته.</p><ul style="color:var(--muted);margin-top:12px;padding-inline-start:20px"><li>الاختصاصات والمسؤوليات.</li><li>قرارات المجلس المنشورة أو ملخصاتها المصرح بها.</li><li>التقارير السنوية.</li></ul></div>
+      <div class="panel2 rv"><h3>مبادئ الحوكمة</h3><ol class="nums" id="govp"></ol></div>
+    </div>
+    <div class="two">
+      <div class="panel2 rv"><h3>المرجعيات</h3><ul class="refs" id="laws"></ul><p class="fnote">تحمل عناوين التشريعات اسم «وزارة شؤون الشباب والرياضة» كما صدرت. الجهة المشرفة اليوم: وزارة شؤون الشباب.</p></div>
+      <div class="panel2 rv"><h3>الخصوصية وحماية البيانات</h3><ol class="nums" id="priv"></ol></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="join">
+  <div class="wrap center rv">
+    <div class="eyebrow">انضم إلينا</div>
+    <h2 class="big">مكانك محجوز.</h2>
+    <p class="sub">اختر اللجنة التي تناسبك، وشاهد بطاقتك تتكوّن أمامك. إرسال الطلب لا يعني قبولاً تلقائياً في العضوية أو تعييناً في لجنة، وتخضع الطلبات للمراجعة.</p>
+  </div>
+  <div class="wrap">
+    <div class="join">
+      <form class="form" id="jf" onsubmit="return false">
+        <label>الاسم<input id="jName" autocomplete="name" placeholder="اسمك الكريم"></label>
+        <div class="row">
+          <label>المنطقة<select id="jReg"><option>النعيم الشرقي</option><option>النعيم الوسطي</option><option>النعيم الجنوبي</option><option>النعيم الغربي</option><option>البرهامة</option></select></label>
+          <label>الفئة<select id="jAge"><option>شاب أو شابة</option><option>طالب أو طالبة</option><option>متقاعد أو متقاعدة</option><option>ولي أمر</option><option>باحث أو صاحب خبرة</option></select></label>
+        </div>
+        <div><b style="font-size:15px">أرغب في المشاركة مع</b>
+          <div class="chk" id="jCom" style="margin-top:8px">
+            <label><input type="checkbox" value="القلافة">القلافة</label>
+            <label><input type="checkbox" value="الزراعة">الزراعة</label>
+            <label><input type="checkbox" value="ملتقى المتقاعدين">ملتقى المتقاعدين</label>
+            <label><input type="checkbox" value="التراث">التراث</label>
+            <label><input type="checkbox" value="الرياضة">الرياضة</label>
+            <label><input type="checkbox" value="التطوع">التطوع</label>
+          </div>
+        </div>
+        <label>مهارة أو هواية تحب أن تقدمها<input id="jSkill" placeholder="مثال: التصوير، النجارة، التدريس"></label>
+        <p class="tag" style="font-weight:500;font-size:13px;line-height:1.6;padding:8px 12px;border-radius:12px">نموذج تجريبي: لا تُرسل البيانات إلى أي جهة حتى يُربط بقناة تواصل المركز.</p>
+      </form>
+      <div class="card" aria-live="polite">
+        <div class="hd"><img src="../shared/img/symbol-color.webp" alt="">مركز تمكين شباب النعيم · بطاقة عضو</div>
+        <div class="nm" id="cName">اسمك هنا</div>
+        <div class="rg" id="cReg">النعيم الشرقي · شاب أو شابة</div>
+        <div class="cs" id="cCom"></div>
+        <div id="cSkill" style="opacity:.9"></div>
+        <div class="ft">عينة توضيحية</div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+
+<section class="sec alt" id="contact">
+  <div class="wrap center rv">
+    <div class="eyebrow">أسئلة وتواصل</div>
+    <h2 class="big">نحن قريبون.</h2>
+  </div>
+  <div class="wrap">
+    <div class="faq" id="faq"></div>
+    <div class="contact">
+      <div class="ct rv"><small>العنوان</small><b>مبنى ٤٢٠ · مجمع ٣١٤</b><span style="color:var(--muted)">النعيم، محافظة العاصمة</span></div>
+      <a class="ct rv" href="https://www.mya.gov.bh/ar/al-naim-youth-enabling-center" target="_blank" rel="noopener"><small>الصفحة الرسمية</small><b>وزارة شؤون الشباب ‹</b></a>
+      <a class="ct rv" href="https://www.instagram.com/mys_yc_naim/" target="_blank" rel="noopener"><small>إنستغرام</small><b dir="ltr">@mys_yc_naim</b></a>
+    </div>
+    <p class="fnote center">الهاتف والبريد الإلكتروني يُضافان بعد تجربتهما واعتمادهما من الإدارة.</p>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>مركز تمكين شباب النعيم · النعيم والبرهامة، البحرين</span><span>من لجانه: <a href="https://ammar2525.github.io/naim-apple-sample/">مركز النعيم الثقافي والتراثي</a> · نسخة أولى للمراجعة</span></div></footer>
+
+<div class="rsheet" id="rs" role="dialog" aria-modal="true" aria-label="قراءة"><div class="panel"><div class="bar"><small id="rsK">عن المركز</small><button type="button" class="x" id="rsX" aria-label="إغلاق">✕</button></div><h2 id="rsT"></h2><div class="body" id="rsB"></div></div></div>
+
+<script src="../shared/suite.js" data-root="../" data-app="hub" data-nav="nav.top .wrap" data-links="#links"></script>
+<script>
+const READ={
+ who:['من نحن',`<p>مركز تمكين شباب النعيم مركز شبابي بحريني يعمل ضمن منظومة المراكز الشبابية الخاضعة لإشراف الجهة الحكومية المختصة بشؤون الشباب في مملكة البحرين. ويهدف إلى الإسهام في تنمية النشء والشباب، واكتشاف المواهب وصقلها، وإتاحة الفرص للمشاركة في البرامج والأنشطة الثقافية والاجتماعية والرياضية والشبابية، وتعزيز روح المبادرة والمسؤولية والمشاركة المجتمعية.</p><p>ويشكل المركز مساحة منظمة لاحتضان طاقات الشباب وتطوير قدراتهم، وتوفير بيئة تتيح التعلم والمشاركة والعمل الجماعي، بالتعاون مع الجهات والمؤسسات والأفراد ذوي العلاقة.</p><p>يمتد تاريخه إلى نادي النعيم الثقافي والرياضي (١٩٥٣)، ويخدم مناطق النعيم الشرقي والوسطي والجنوبي والغربي والبرهامة، ومن مشاريعه مركز النعيم الثقافي والتراثي وملتقى متقاعدي النعيم ولجنتا القلافة والزراعة.</p><p class="tag dr">من الملف التعريفي · يُراجع قبل الاعتماد</p>`],
+ vision:['الرؤية',`<p>أن يكون مركز تمكين شباب النعيم بيئة شبابية فاعلة تحتضن الطاقات والمواهب، وتدعم المبادرات، وتسهم في تنمية المجتمع من خلال برامج مستدامة وشراكات مثمرة.</p><p class="tag dr">رؤية مقترحة في الملف التعريفي</p>`],
+ mission:['الرسالة',`<p>تمكين النشء والشباب وتنمية قدراتهم ومهاراتهم، من خلال برامج تربوية وثقافية واجتماعية ورياضية وتطوعية، وتوفير فرص المشاركة والتعلم والابتكار، وتعزيز الشراكة المجتمعية في إطار الأنظمة المعتمدة.</p><p class="tag dr">رسالة مقترحة في الملف التعريفي</p>`],
+ values:['القيم',`<ul><li>المواطنة والانتماء.</li><li>المبادرة والمسؤولية.</li><li>التعاون والعمل الجماعي.</li><li>الاحترام وتكافؤ الفرص.</li><li>التعلم والتطوير المستمر.</li><li>النزاهة والشفافية.</li><li>التطوع وخدمة المجتمع.</li><li>الابتكار والاستدامة.</li></ul><p class="tag dr">قيم مؤسسية مقترحة في الملف التعريفي</p>`]
+};
+const rs=document.getElementById('rs');let rf=null;
+const closeRS=()=>{rs.classList.remove('open');document.body.classList.remove('lock');rf&&rf.focus({preventScroll:true})};
+document.getElementById('rsX').onclick=closeRS;rs.addEventListener('click',e=>{if(e.target===rs)closeRS()});addEventListener('keydown',e=>{if(e.key==='Escape')closeRS()});
+document.querySelectorAll('[data-read]').forEach(b=>b.addEventListener('click',()=>{const r=READ[b.dataset.read];rf=b;document.getElementById('rsT').textContent=r[0];document.getElementById('rsB').innerHTML=r[1];rs.querySelector('.panel').scrollTop=0;rs.classList.add('open');document.body.classList.add('lock');setTimeout(()=>document.getElementById('rsX').focus(),300)}));
+
+// عبارة تضيء كلمة كلمة
+const lit=document.getElementById('lit');
+lit.innerHTML=lit.dataset.text.split(' ').map(w=>w.includes('*')?`<span class="g">${w.replace(/\*/g,'')}</span>`:`<span>${w}</span>`).join(' ');
+const ws=[...lit.children];
+const litOn=()=>{const r=lit.getBoundingClientRect(),vh=innerHeight;const p=Math.min(1,Math.max(0,(vh*.85-r.top)/(vh*.6)));const n=Math.round(p*ws.length);ws.forEach((s,i)=>s.classList.toggle('on',i<n))};
+addEventListener('scroll',litOn,{passive:true});litOn();
+
+// أبواب البحر
+const CH=[['الباب الأول','حين كان البحر مصدر الحياة','sea1'],['الباب الثاني','القلافة.. حين كانت الأخشاب تتحول إلى سفن','sea2'],['الباب الثالث','الغوص على اللؤلؤ.. رحلة البحث عن الرزق','sea3'],['الباب الرابع','اللؤلؤ والطواشة.. من قاع البحر إلى الأسواق','sea4'],['الباب الخامس','الإنسان في مواجهة البحر','sea5'],['الباب السادس','ذاكرة البحر.. الفنون والعادات والموروث','sea6'],['الباب السابع','أفول الغوص وتحول المجتمع البحري','sea7']];
+document.getElementById('chap').innerHTML=CH.map(c=>`<a href="../bahar/index.html#${c[2]}"><small>${c[0]}</small><b>${c[1]}</b></a>`).join('');
+
+// البرامج
+const SV=p=>`<svg class="ico" viewBox="0 0 24 24">${p}</svg>`;
+const PR=[
+ ['الدورات الرمضانية','تتنافس فيها فرق «الشرقي» و«الغربي» و«الوسطي» و«الجنوب» من مناطق النعيم.','#D35400',SV('<circle cx="12" cy="12" r="9"/><path d="M12 3c3 3 3 15 0 18M3 12h18M5 6c4 2 10 2 14 0M5 18c4-2 10-2 14 0"/>'),'ok','مذكور في مواد المشروع'],
+ ['الرحلة الترفيهية السنوية','رحلة اجتماعية وترفيهية ينظمها المركز ويستفيد منها أبناء المنطقة عاماً بعد عام.','#1F5FAD',SV('<path d="M3 17h18M5 17l2-7h10l2 7M8 10V7h8v3"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/>'),'ok','مذكور في مواد المشروع'],
+ ['ملتقى متقاعدي النعيم','ديوانية دورية، وبنك «خبرات لا تتقاعد»، وصحتك تهمنا، وجسر الأجيال، وذاكرة النعيم.','#14858b',SV('<path d="M4 20V10l8-6 8 6v10"/><path d="M9 20v-6h6v6"/>'),'','مسودة قيد الاعتماد'],
+ ['الملتقى الأسبوعي','لقاء أسبوعي في ملتقى المركز تُطرح فيه الأفكار والمبادرات.','#0E7C86',SV('<path d="M4 6h16v10H8l-4 4z"/>'),'ok','مذكور في مراسلات المركز'],
+ ['توثيق ذاكرة المكان','محاضرة «حبّات سبحة واحدة» والتصور البحثي والتوثيقي للمناطق الخمس.','#8a5a16',SV('<path d="M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zM20 5h-5a3 3 0 0 0-3 3"/>'),'ok','قائم عبر لجنة التراث'],
+ ['ورشة نماذج السفن المصغرة','يتعلم الشباب أجزاء السفينة ومراحل بنائها مع القلاليف وأبنائهم.','#1b5274',SV('<path d="M3 15h18l-3 5H6zM12 3v12M12 4l6 9h-6"/>'),'','مقترح'],
+ ['مسارات تعليمية للطلاب','بناء السفينة، يوم الغواص، رحلة اللؤلؤة، حياة الأسرة على الساحل.','#2b6c8f',SV('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>'),'','مقترح من الملف البحري'],
+ ['جمع الروايات الشفوية','فرق شبابية تسجّل مقابلات كبار السن والقلاليف وأسر البحارة بموافقتهم.','#6D4C9F',SV('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'),'','مقترح من الملف البحري'],
+ ['يوم في البستان','زيارات للبساتين والعيون الباقية وتعلّم مواسم النخلة.','#3f8f3a',SV('<path d="M12 21V11M12 11C9 7 5 7 3 9M12 11c3-4 7-4 9-2M12 11c-1-4-4-6-7-6M12 11c1-4 4-6 7-6"/>'),'','مقترح'],
+ ['احتضان فعاليات المجتمع','استضاف المركز تدشين شعار جمعية النعيم الخيرية «هوية تتجدد وعطاء مستمر» (١٢ يونيو ٢٠٢٦).','#B8862B',SV('<path d="M12 3l2.7 5.5 6 .9-4.4 4.2 1 6L12 16.8 6.7 19.6l1-6L3.3 9.4l6-.9z"/>'),'ok','مذكور في مواد المشروع']
+];
+document.getElementById('progs').innerHTML=PR.map(p=>`<div class="prog rv" style="--c:${p[2]}"><span class="ic">${p[3]}</span><h3>${p[0]}</h3><p>${p[1]}</p><span class="tag ${p[4]}">${p[5]}</span></div>`).join('');
+
+
+// المركز في سطور (من الملف التعريفي)
+const FC=[['الاسم الرسمي','مركز تمكين شباب النعيم','يُطابق مع شهادة التسجيل','#B8862B'],['بالإنجليزية','Al Naim Youth Enabling Center','تُراجع التسمية الرسمية','#B8862B'],['سنة التأسيس','٢٠٠١م','تحتاج وثيقة الإشهار','#B8862B'],['رقم القيد','٢٠','يُطابق مع سجل الوزارة','#B8862B'],['المحافظة','العاصمة','تؤيده البيانات الحكومية','#1e7a3c'],['المجمع','٣١٤','تؤيده البيانات الحكومية','#1e7a3c'],['المبنى','٤٢٠','يُراجع العنوان التفصيلي','#B8862B'],['الجهة المشرفة','وزارة شؤون الشباب','الاسم الحكومي الحالي','#1e7a3c']];
+document.getElementById('facts').innerHTML=FC.map(f=>`<div class="fact rv" style="--fc:${f[3]}"><small>${f[0]}</small><b${/[A-Za-z]/.test(f[1])?' dir="ltr" style="text-align:right"':''}>${f[1]}</b><i>${f[2]}</i></div>`).join('');
+const GOALS=['الإسهام في تنمية النشء والشباب بدنياً ونفسياً وعقلياً وثقافياً واجتماعياً.','اكتشاف المواهب ورعايتها وتشجيع الإبداع والابتكار.','إشراك الشباب في البرامج الاجتماعية والثقافية والترويحية والرياضية.','استثمار أوقات الفراغ في أنشطة نافعة وبناءة.','تعزيز القيم الوطنية وروح المواطنة والانتماء.','تنمية الوعي الثقافي والصحي.','تشجيع مشاركة المرأة في البرامج والأنشطة وفق النظام والضوابط.','بناء المهارات القيادية وتحمل المسؤولية.','تعزيز المشاركة المجتمعية والتطوعية.','تطوير الشراكات مع المؤسسات ذات العلاقة.'];
+document.getElementById('goals').innerHTML=GOALS.map(g=>`<li>${g}</li>`).join('');
+document.getElementById('vals').innerHTML=['المواطنة والانتماء','المبادرة والمسؤولية','التعاون والعمل الجماعي','الاحترام وتكافؤ الفرص','التعلم والتطوير المستمر','النزاهة والشفافية','التطوع وخدمة المجتمع','الابتكار والاستدامة'].map(v=>`<span>${v}</span>`).join('');
+const FLD=[['الشباب والناشئة','اكتشاف المواهب، القيادة، المهارات الحياتية، المعسكرات.','#14858b'],['الثقافة والمعرفة','محاضرات، ندوات، مسابقات، قراءة وكتابة ومعارض.','#6D4C9F'],['الرياضة','بطولات، دوريات، لياقة، ألعاب جماعية وفردية.','#D35400'],['التدريب والتأهيل','ورش ودورات ومهارات رقمية ومهنية وشخصية.','#1b5274'],['التطوع وخدمة المجتمع','حملات ومبادرات وفرق تطوعية ومناسبات وطنية.','#B8862B'],['الصحة والوعي','تثقيف صحي، إسعافات أولية، نشاط بدني.','#c0392b'],['الأسرة والمرأة','لقاءات أسرية وبرامج توعوية ومبادرات مشاركة.','#a0453a'],['التراث والهوية','توثيق التاريخ المحلي والموروث الشعبي والفعاليات التراثية.','#8a5a16'],['الابتكار والتكنولوجيا','مبادرات رقمية ومهارات تقنية ومسابقات ابتكار.','#1F5FAD'],['الشراكات','برامج مشتركة مع الجهات الرسمية والأهلية والتعليمية والصحية.','#3f8f3a']];
+document.getElementById('fields').innerHTML=FLD.map(f=>`<div class="fld rv" style="--c:${f[2]}"><h4>${f[0]}</h4><p>${f[1]}</p></div>`).join('');
+
+// دليل اللجان
+const ST={app:['لها تطبيق','ok'],pend:['قيد الاعتماد',''],prop:['تصنيف مقترح','dr']};
+const DIRL=[
+ ['مركز النعيم الثقافي والتراثي','دعم مشروع توثيق تاريخ النعيم وتراثها، وفق قرار الاعتماد والارتباط.','app','https://ammar2525.github.io/naim-apple-sample/'],
+ ['لجنة القلافة وصناعة السفن','حفظ حرفة القلافة وعماراتها وأدواتها ونقلها إلى الشباب.','app','../qalafa/index.html'],
+ ['لجنة الزراعة ودواليب البرهامة','البساتين والعيون ومواسم النخلة وذاكرة البرهامة الخضراء.','app','../zeraa/index.html'],
+ ['ملتقى متقاعدي النعيم','تنظيم مشاركة المتقاعدين والاستفادة من خبراتهم، وفق قرار الارتباط والتشكيل.','pend','../retirees/index.html'],
+ ['لجنة التخطيط والتطوير','إعداد ومتابعة الخطط ومؤشرات الأداء وتحسين الإجراءات.','prop'],
+ ['اللجنة الثقافية والعلمية','البرامج الثقافية والمعرفية والمحاضرات والمسابقات.','prop'],
+ ['اللجنة الرياضية والصحية','الأنشطة الرياضية والبطولات والتوعية الصحية.','prop'],
+ ['لجنة التدريب والتأهيل','الدورات والورش وبناء المهارات والقيادات.','prop'],
+ ['لجنة العمل التطوعي','تنظيم المتطوعين والمبادرات وخدمة المجتمع.','prop'],
+ ['لجنة الشباب والناشئة','استقطاب الشباب والناشئة وتنمية المواهب والمهارات.','prop'],
+ ['لجنة المرأة والأسرة','البرامج الأسرية ومبادرات مشاركة المرأة.','prop'],
+ ['لجنة الإعلام والاتصال الرقمي','الأخبار والتوثيق والمنصات والتطبيق.','prop'],
+ ['لجنة الشراكات والعلاقات','التنسيق مع الجهات وبناء التعاون المؤسسي.','prop'],
+ ['لجنة التراث والهوية','توثيق التراث والتاريخ والهوية المحلية.','prop'],
+ ['لجنة تنمية الموارد','دراسة الموارد والرعاية والفرص وفق الأنظمة.','prop']];
+const drawDir=k=>{document.getElementById('dir').innerHTML=DIRL.filter(d=>k==='all'||d[2]===k).map(d=>{const t=ST[d[2]];const inner=`<span class="tag ${t[1]}">${t[0]}</span><h4>${d[0]}</h4><p>${d[1]}</p>`;return d[3]?`<a class="dcard" href="${d[3]}">${inner}</a>`:`<div class="dcard">${inner}</div>`}).join('')};
+const DF=[['all','الكل'],['app','لها تطبيق'],['pend','قيد الاعتماد'],['prop','مقترحة']];
+const dfl=document.getElementById('dfl');
+dfl.innerHTML=DF.map((f,i)=>`<button type="button" data-k="${f[0]}" aria-pressed="${i===0}">${f[1]}</button>`).join('');
+dfl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dfl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawDir(b.dataset.k)});
+drawDir('all');
+
+// المشاريع
+const PJ=[['ملتقى متقاعدي النعيم','ملتقى يتيح للمتقاعدين التواصل والمشاركة ونقل خبراتهم والمساهمة في البرامج المجتمعية.','قرار الارتباط بالمركز، اللائحة الداخلية، فريق العمل، وآلية العضوية.','قيد الاعتماد','../retirees/index.html'],
+ ['مركز النعيم الثقافي والتراثي','توثيق تاريخ النعيم وتراثها وموروثها الاجتماعي والبحري والثقافي وحفظه للأجيال.','اعتماد المشروع، نطاقه، فريقه، الشركاء، سياسة التوثيق والنشر.','قيد التنفيذ','https://ammar2525.github.io/naim-apple-sample/'],
+ ['النعيم والبحر','ملف جامع للتراث البحري: القلافة والغوص واللؤلؤ وصيد الأسماك والحظور.','مطابقة الروايات والمصادر، وموافقات نشر الأسماء والصور.','قيد التنفيذ','../bahar/index.html'],
+ ['برامج تمكين الشباب','برامج تدريبية وتنموية تستهدف تنمية مهارات الشباب وقدراتهم.','الخطة والجهات المنفذة ومواعيد التسجيل.','مقترح'],
+ ['مبادرات التطوع','فرص للمشاركة في خدمة المجتمع وتنفيذ الحملات والأنشطة.','آلية التسجيل وساعات التطوع والإشراف.','مقترح'],
+ ['برامج التدريب والتأهيل','ورش ودورات في المهارات المهنية والحياتية والرقمية.','اعتماد المدربين والجهات والمحتوى والشهادات.','مقترح'],
+ ['الشراكات المجتمعية','أنشطة مشتركة مع المؤسسات الرسمية والأهلية والخاصة.','مذكرات التفاهم والموافقات والتفويضات.','مقترح']];
+document.getElementById('projs').innerHTML=PJ.map(p=>`<div class="pj rv"><span class="tag ${p[3]==='مقترح'?'dr':''}" style="align-self:flex-start">${p[3]}</span><h3>${p[0]}</h3><p>${p[1]}</p>${p[4]?`<a href="${p[4]}" style="color:var(--gold);font-weight:700;text-decoration:none">افتح ‹</a>`:''}<div class="need"><b>قبل النشر الرسمي:</b> ${p[2]}</div></div>`).join('');
+
+// الحوكمة
+document.getElementById('govp').innerHTML=['الالتزام بالقوانين واللوائح والنظام الأساسي للمركز.','وضوح الصلاحيات والمسؤوليات.','توثيق القرارات ومحاضر الاجتماعات.','الشفافية في عرض البرامج والإنجازات وفق الضوابط.','حفظ السجلات الإدارية والمالية.','اعتماد المصروفات والالتزامات المالية من أصحاب الصلاحية.','حماية بيانات الأعضاء والمتطوعين والمستفيدين.','لا تُنشر لجنة أو صفة أو قرار على أنه معتمد قبل صدور اعتماد رسمي.'].map(x=>`<li>${x}</li>`).join('');
+const LAW=[['المرسوم بقانون رقم (21) لسنة 1989 بشأن الجمعيات والأندية والهيئات العاملة في ميدان الشباب والرياضة، وتعديلاته.',''],['القرار رقم (2) لسنة 2018 بشأن اللائحة النموذجية للنظام الأساسي للمراكز والهيئات الشبابية.','https://www.lloc.gov.bh/Legislation/HTM/RYSA0218'],['القرار رقم (218) لسنة 2020 بتعديل بعض أحكام اللائحة النموذجية.','https://www.lloc.gov.bh/Legislation/HTM/RYSA21820'],['القرار رقم (54) لسنة 2021 بتعديل بعض أحكام اللائحة النموذجية.','https://www.lloc.gov.bh/Legislation/HTM/RYSA5421'],['القرار رقم (2) لسنة 2022 بإصدار اللائحة المالية النموذجية لمراكز تمكين الشباب.','https://www.lloc.gov.bh/Legislation/HTM/RYSA0222'],['النظام الأساسي للمركز وقرارات مجلس إدارته المعتمدة.','']];
+document.getElementById('laws').innerHTML=LAW.map(l=>`<li>${l[0]}${l[1]?` <a href="${l[1]}" target="_blank" rel="noopener">النص ‹</a>`:''}</li>`).join('');
+document.getElementById('priv').innerHTML=['جمع الحد الأدنى اللازم من البيانات لغرض واضح ومعلن.','الموافقة قبل نشر الصور أو السير أو بيانات التواصل.','لا تُعرض أرقام الهواتف الشخصية أو بيانات الأعضاء إلا بموافقة صريحة.','قصر الوصول إلى بيانات الأعضاء والمتطوعين على المخوّلين.','وسيلة لتصحيح البيانات وتحديثها.','لا تُنشر المحاضر والوثائق الداخلية والبيانات المالية التفصيلية إلا بقرار.'].map(x=>`<li>${x}</li>`).join('');
+
+// الأسئلة الشائعة
+const FAQ=[['ما هو مركز تمكين شباب النعيم؟','مركز شبابي بحريني يعمل ضمن منظومة المراكز الشبابية الخاضعة لإشراف الجهة الحكومية المختصة بشؤون الشباب، ويقدم برامج وأنشطة تسهم في تنمية قدرات النشء والشباب.'],['من يمكنه المشاركة في أنشطة المركز؟','تحدد كل فعالية الفئات المستهدفة وشروط المشاركة، وتُعلن عبر قنوات المركز الرسمية.'],['كيف أسجل في نشاط؟','من خلال قسم الفعاليات في التطبيق واتباع خطوات التسجيل المعلنة.'],['كيف أشارك في العمل التطوعي؟','من خلال قسم «انضم إلينا» أو التواصل مع المركز وفق الفرص المتاحة.'],['كيف أنضم إلى لجنة؟','تُعلن فرص المشاركة عند فتح باب الانضمام، ويخضع التشكيل لقرارات المركز وإجراءاته.'],['هل اللجان المعروضة كلها معتمدة؟','لا. يعرض دليل اللجان حالة كل لجنة بوضوح: لها تطبيق، قيد الاعتماد، أو مقترحة.'],['كيف أتواصل مع المركز؟','من خلال الصفحة الرسمية وحساب إنستغرام أدناه، وتُضاف بقية وسائل الاتصال بعد اعتمادها.']];
+document.getElementById('faq').innerHTML=FAQ.map(q=>`<details class="rv"><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+
+// المسيرة
+const TL=[
+ ['١٩٥٣','تأسيس نادي النعيم الثقافي والرياضي','عُرف لاحقاً بإنجازاته في كرة اليد، ومن رواده الأستاذ كمال الدين وغيره.'],
+ ['٢٠٠١','مركز شباب النعيم الثقافي','دُمج نادي النعيم مع أندية العاصمة تحت اسم نادي الشباب، وأُنشئ مركز شباب النعيم الثقافي.'],
+ ['—','مركز تمكين شباب النعيم','الاسم الحالي للمركز، برقم قيد ٢٠ بحسب الملف التعريفي. تاريخ اعتماد الاسم يُستكمل من الإدارة.'],
+ ['٢٠٢٥','دورة مجلس الإدارة الحالية','تمتد من ٢٠٢٥ إلى ٢٠٢٩ بحسب المعلومات المتاحة، ويُنشر التشكيل بعد اعتماده.'],
+ ['٢٠٢٦','لجان متخصصة وتطبيقات رقمية','رفع مشروع لجنة شؤون وخبرات المتقاعدين إلى مجلس الإدارة (يوليو)، وإطلاق تطبيقات لجان التراث والقلافة والزراعة، وجمع «الملف الجامع للتراث البحري».']
+];
+document.getElementById('tl').innerHTML=TL.map(t=>`<div class="ev rv"><div class="y">${t[0]}</div><h3>${t[1]}</h3><p>${t[2]}</p></div>`).join('');
+
+// المناطق
+const H='https://ammar2525.github.io/naim-apple-sample/';
+const RG=[['نعيم شرق','الشرقي','#0E7C86','east'],['نعيم وسط','الوسطي','#6D4C9F','center'],['نعيم جنوب','الجنوب','#D35400','south'],['نعيم غرب','الغربي','#1F5FAD','west'],['البرهامة','الظهير الأخضر','#3F8F3A','burhama']];
+document.getElementById('regs').innerHTML=RG.map(r=>`<a class="reg rv" href="${H}${r[3]}.html" style="--rc:${r[2]}"><b>${r[0]}</b><small>${r[1]} · ملف المنطقة ‹</small></a>`).join('');
+
+// البطاقة
+const $=id=>document.getElementById(id);
+const upd=()=>{$('cName').textContent=$('jName').value.trim()||'اسمك هنا';$('cReg').textContent=$('jReg').value+' · '+$('jAge').value;$('cCom').innerHTML=[...document.querySelectorAll('#jCom input:checked')].map(i=>`<span>${i.value}</span>`).join('');$('cSkill').textContent=$('jSkill').value.trim()?'أقدّم: '+$('jSkill').value.trim():''};
+$('jf').addEventListener('input',upd);upd();
+
+
+// الفعاليات
+const EK=[['sport','رياضة','#D35400'],['trip','رحلات','#1F5FAD'],['heritage','تراث وثقافة','#8a5a16'],['workshop','ورش وتدريب','#1b5274'],['community','مجتمع','#B8862B'],['youth','شباب وتطوع','#14858b']];
+const EV0=[
+ {t:'تدشين شعار جمعية النعيم الخيرية «هوية تتجدد وعطاء مستمر»',d:'2026-06-12',k:'community',p:'مركز تمكين شباب النعيم',c:'استضافة',x:'احتضن المركز فعالية تدشين الشعار والهوية وعرض محطات التأسيس، الساعة الثامنة مساءً.',s:'ok'},
+ {t:'الرحلة الترفيهية السنوية',d:'2026-06-12',k:'trip',p:'',c:'إدارة المركز',x:'رحلة اجتماعية وترفيهية سنوية لأبناء المنطقة، بجهود الإدارة ومتابعة العضو الإداري السيد كامل السكري.',s:'ok'},
+ {t:'طرح مقترح لجنة شؤون وخبرات المتقاعدين',d:'2026-07-27',k:'youth',p:'ملتقى مركز تمكين شباب النعيم',c:'اللقاء الأسبوعي',x:'طُرح المقترح خلال اللقاء الأسبوعي في ملتقى المركز، تمهيداً لإعداد المشروع.',s:'ok'},
+ {t:'رفع مشروع لجنة المتقاعدين (نواة) إلى مجلس الإدارة',d:'2026-07-30',k:'youth',p:'',c:'لجنة المتقاعدين',x:'طلب اعتماد اللجنة تجريبياً لمدة سنة، مع فريق تأسيسي لثلاثة أشهر.',s:'ok'},
+ {t:'إطلاق تطبيقات لجان المركز',d:'2026-12-06',k:'heritage',p:'إلكترونياً',c:'إدارة المركز',x:'النسخة الأولى من تطبيق المركز وتطبيقات لجان القلافة والزراعة والمتقاعدين.',s:'ok'},
+ {t:'الدورة الرمضانية بين فرق المناطق',d:'',k:'sport',p:'المركز',c:'إدارة المركز',x:'تنافس فرق الشرقي والغربي والوسطي والجنوب. موعد الدورة القادمة يُعلن لاحقاً.',s:'tbd'},
+ {t:'ورشة نماذج السفن المصغرة مع القلاليف',d:'',k:'workshop',p:'',c:'لجنة القلافة',x:'مقترح من الملف البحري: يتعلم الشباب أجزاء السفينة ومراحل بنائها.',s:'tbd'},
+ {t:'تدشين ديوانية متقاعدي النعيم',d:'',k:'youth',p:'',c:'ملتقى متقاعدي النعيم',x:'لقاء تعريفي ثم ديوانية دورية تجمع متقاعدي المناطق الخمس. الموعد والمكان يُعلنان بعد الاعتماد.',s:'tbd'}
+];
+const M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const EVK='naim-tamkeen-events';
+const loadMine=()=>{try{return JSON.parse(localStorage.getItem(EVK)||'[]')}catch(e){return[]}};
+let evWhen='up',evType='*';
+const _d=new Date(),today=_d.getFullYear()+'-'+String(_d.getMonth()+1).padStart(2,'0')+'-'+String(_d.getDate()).padStart(2,'0');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('evType').innerHTML=[['*','الكل','']].concat(EK).map((k,i)=>`<button type="button" data-v="${k[0]}" aria-pressed="${i===0}" style="${k[2]?'--c:'+k[2]:''}"><i></i>${k[1]}</button>`).join('');
+$('eK').innerHTML=EK.map(k=>`<option value="${k[0]}">${k[1]}</option>`).join('');
+function drawEv(){
+ const mine=loadMine().map((e,i)=>Object.assign({},e,{mine:i}));
+ let L=EV0.concat(mine).filter(e=>evType==='*'||e.k===evType).filter(e=>{const up=!e.d||e.d>=today;return evWhen==='all'||(evWhen==='up'?up:!up)});
+ L.sort((a,b)=>evWhen==='past'?(b.d||'').localeCompare(a.d||''):((a.d||'9999').localeCompare(b.d||'9999')));
+ $('evs').innerHTML=L.length?L.map(e=>{const k=EK.find(x=>x[0]===e.k)||EK[4];const dt=e.d?`<div class="dt"><b>${+e.d.slice(8)}</b><small>${M[+e.d.slice(5,7)-1]}</small><small>${e.d.slice(0,4)}</small></div>`:`<div class="dt tbd"><b>قريباً</b><small>يُحدَّد</small></div>`;
+  const st=e.mine!==undefined?'<span class="tag dr">أضفتها على هذا الجهاز</span>':e.s==='ok'?'<span class="tag ok">موثّقة</span>':'<span class="tag">مقترحة · الموعد يُحدَّد</span>';
+  return `<article class="evc rv in" style="--c:${k[2]}">${dt}<div><h3>${esc(e.t)}</h3>${e.x?`<p>${esc(e.x)}</p>`:''}<div class="meta"><span class="ty">${k[1]}</span>${e.c?`<span>${esc(e.c)}</span>`:''}${e.p?`<span>📍 ${esc(e.p)}</span>`:''}${st}${e.mine!==undefined?`<button type="button" class="del" data-del="${e.mine}">حذف</button>`:''}</div></div></article>`}).join(''):`<div class="evempty">لا توجد فعاليات ${evWhen==='up'?'قادمة':evWhen==='past'?'سابقة':''} في هذا التصنيف.</div>`;
+}
+$('evWhen').onclick=e=>{const b=e.target.closest('button');if(!b)return;evWhen=b.dataset.v;$('evWhen').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawEv()};
+$('evType').onclick=e=>{const b=e.target.closest('button');if(!b)return;evType=b.dataset.v;$('evType').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawEv()};
+$('evs').onclick=e=>{const b=e.target.closest('[data-del]');if(!b)return;const m=loadMine();m.splice(+b.dataset.del,1);localStorage.setItem(EVK,JSON.stringify(m));drawEv()};
+$('evf').onsubmit=e=>{e.preventDefault();const t=$('eT').value.trim();if(!t)return;const m=loadMine();m.push({t,d:$('eD').value,k:$('eK').value,p:$('eP').value.trim(),c:$('eC').value,x:$('eX').value.trim()});try{localStorage.setItem(EVK,JSON.stringify(m))}catch(err){}$('evf').reset();evWhen='all';$('evWhen').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==='all'));drawEv()};
+drawEv();
+
+// ظهور تدريجي + القسم الحالي
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const nl=[...document.querySelectorAll('#links a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nl.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main section[id]').forEach(s=>so.observe(s));
+</script>
+</body>
+</html>
