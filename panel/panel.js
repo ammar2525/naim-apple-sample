@@ -10,8 +10,8 @@ const RAW='https://raw.githubusercontent.com/'+REPO+'/'+BRANCH+'/';
 const DATA='panel/data/',TAG='[لوحة التحكم]';
 let SITES=[
   {id:'tamkeen',name:'مركز تمكين شباب النعيم',path:'../tamkeen/index.html',g:'مركز التمكين ولجانه'},
-  {id:'qalafa',name:'القلافة · صناعة السفن',path:'../qalafa/index.html',g:'مركز التمكين ولجانه'},
-  {id:'zeraa',name:'دواليب البرهامة · الزراعة',path:'../zeraa/index.html',g:'مركز التمكين ولجانه'},
+  {id:'qalafa',name:'القلافة · صناعة السفن',path:'../qalafa/index.html',g:'الحِرف: القلافة والزراعة'},
+  {id:'zeraa',name:'دواليب البرهامة · الزراعة',path:'../zeraa/index.html',g:'الحِرف: القلافة والزراعة'},
   {id:'bahar',name:'النعيم والبحر',path:'../bahar/index.html',g:'مركز التمكين ولجانه'},
   {id:'retirees',name:'ملتقى متقاعدي النعيم',path:'../retirees/index.html',g:'مركز التمكين ولجانه'},
   {id:'retirees-internal',name:'ملف إدارة ملتقى المتقاعدين',path:'../retirees/internal.html',g:'مركز التمكين ولجانه'},
