@@ -12,5 +12,5 @@ async function open_(pw){const base=await crypto.subtle.importKey('raw',new Text
 const f=document.getElementById('f'),e=document.getElementById('e');
 f.onsubmit=async ev=>{ev.preventDefault();e.textContent='جارٍ الفتح…';const pw=document.getElementById('p').value;try{await open_(pw);try{sessionStorage.setItem('na-int',pw)}catch(_){}}catch(_){e.textContent='كلمة السر غير صحيحة'}};
 try{const s=sessionStorage.getItem('na-int');if(s)open_(s).catch(()=>sessionStorage.removeItem('na-int'))}catch(_){}
-</script><script src="../panel/cms.js" data-site="retirees-internal"></script>
+</script><script src="../panel/cms.js?v=2" data-site="retirees-internal"></script>
 </body></html>

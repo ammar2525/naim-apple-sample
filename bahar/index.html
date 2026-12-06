@@ -645,6 +645,6 @@ const nl=[...document.querySelectorAll('#links a')];
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nl.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('section[id]').forEach(s=>so.observe(s));
 </script>
-<script src="../panel/cms.js" data-site="bahar"></script>
+<script src="../panel/cms.js?v=2" data-site="bahar"></script>
 </body>
 </html>

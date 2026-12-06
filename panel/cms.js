@@ -115,7 +115,15 @@
       else if(d.type==='cms:pickmode'){pick=!!d.on;if(!pick)[].forEach.call(document.querySelectorAll('.cms-hov'),function(x){x.classList.remove('cms-hov')})}
     });
   }
-  function boot(){setTimeout(start,700)}
+  // كثير من الصفحات تبني محتواها بعد التحميل (من ملفات JSON)، فننتظر حتى يهدأ تغيّر الصفحة قبل قراءة عناصرها
+  function boot(){
+    var t0=Date.now(),last=Date.now();
+    var mo=new MutationObserver(function(){last=Date.now()});
+    mo.observe(document.body,{childList:true,subtree:true,characterData:true});
+    (function wait(){var now=Date.now();
+      if((now-last>900&&now-t0>700)||now-t0>8000){mo.disconnect();start();return}
+      setTimeout(wait,200)})();
+  }
   if(document.readyState==='complete')boot();else window.addEventListener('load',boot);
 
   // الوضع العادي: قراءة التعديلات المعتمدة من ملف المستودع
