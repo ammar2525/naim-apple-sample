@@ -804,6 +804,7 @@
       const vs = stat('…', 'زيارة للموقع', 'home', '#B03A5B', 'الإعدادات|الإحصائيات'); S.appendChild(vs);
       const code = String((((data['content.json'] || {}).texts || {}).stats_code || {}).value || '').trim();
       if (code) fetch(`https://${code}.goatcounter.com/counter/TOTAL.json`).then(r => r.ok ? r.json() : null).then(j => { vs.querySelector('[data-n]').textContent = j && j.count ? j.count : '—'; }).catch(() => { vs.querySelector('[data-n]').textContent = '—'; }); else vs.querySelector('[data-n]').textContent = '—';
+      const ri = document.createElement('a'); ri.className = 'acp-stat'; ri.href = 'retirees/internal.html'; ri.target = '_blank'; ri.rel = 'noopener'; ri.style.setProperty('--c', '#14858b'); ri.style.textDecoration = 'none'; ri.innerHTML = '<b style="grid-row:span 2;font-size:22px">🔒</b><b style="font-size:16px">ملف إدارة الملتقى</b><small>مشفّر · يُفتح بكلمة سر</small>'; S.appendChild(ri);
     }
     const c1 = w.querySelector('[data-c1]'), c2 = w.querySelector('[data-c2]');
     const todo = card('يحتاج انتباهك'); const ul = document.createElement('ul'); ul.className = 'acp-todo';
