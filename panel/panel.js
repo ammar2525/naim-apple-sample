@@ -51,6 +51,8 @@ const fmt=t=>{try{return new Date(t).toLocaleString('ar-BH',{dateStyle:'medium',
 const isHex=v=>/^#[0-9a-f]{6}$/i.test(v||'');
 const VN={bg:'الخلفية',ink:'النص',muted:'النص الثانوي',line:'الخطوط',tile:'البطاقات',alt:'خلفية بديلة',card:'البطاقات',paper:'الورق',gold:'الذهبي',goldbg:'خلفية ذهبية',brown:'البني',cream:'الكريمي',sand:'الرملي',sand2:'رملي ثانٍ',body:'نص المتن',pale:'فاتح',accent:'لون مميز',teal:'الفيروزي',sea:'البحري',green:'الأخضر',blue:'الأزرق',navy:'الكحلي'};
 const vname=n=>{const k=n.slice(2);return VN[k]||k};
+const TAGN={h1:'عنوان رئيسي',h2:'عنوان',h3:'عنوان فرعي',h4:'عنوان صغير',h5:'عنوان صغير',h6:'عنوان صغير',p:'فقرة',li:'بند',blockquote:'اقتباس',a:'رابط',button:'زر',td:'خلية',th:'خلية',dt:'مصطلح',dd:'شرح',figcaption:'تعليق صورة',summary:'عنوان قابل للفتح'};
+const tagName=t=>TAGN[t]||'نص';
 
 /* ---------- تشفير ورفع إلى GitHub ---------- */
 const u8=s=>new TextEncoder().encode(s);
@@ -144,17 +146,21 @@ function can(act,site){if(me.owner)return true;if(!me.staff)return false;return 
 
 /* ---------- المسودة والمعاينة ---------- */
 function d(){return draft[cur]=draft[cur]||{}}
+const undoStack={};
+function snap(){const u=undoStack[cur]=undoStack[cur]||[];u.push(JSON.stringify(draft[cur]||{}));if(u.length>60)u.shift()}
+function undo(){const u=undoStack[cur];if(!u||!u.length)return;draft[cur]=JSON.parse(u.pop());if(!countCh(draft[cur]))delete draft[cur];changed();renderSites();toast('تراجعت عن آخر تعديل')}
 function effective(){return merge(pub[cur]||{},override?override.ch:draft[cur])}
 function send(){const f=$('#frame');if(!f.contentWindow||!idx)return;f.contentWindow.postMessage({type:'cms:apply',data:effective()},'*')}
 function changed(){saveDraft();send();renderList();renderDraftBar();renderEditor(true)}
 function setEdit(k,o,fields){
+  snap();
   const ed=d();ed.edits=ed.edits||{};const pubE=(pub[cur]&&pub[cur].edits&&pub[cur].edits[k])||{};
   const e=Object.assign({},ed.edits[k]||{},{o});
   Object.keys(fields).forEach(f=>{const v=fields[f];if(v===undefined){if(f in pubE)e[f]=null;else delete e[f]}else e[f]=v});
   if(!Object.keys(e).filter(f=>f!=='o').length)delete ed.edits[k];else ed.edits[k]=e;
   changed();
 }
-function setAdd(id,fields){const ed=d();ed.adds=ed.adds||{};const inPub=pub[cur]&&pub[cur].adds&&pub[cur].adds[id];
+function setAdd(id,fields){snap();const ed=d();ed.adds=ed.adds||{};const inPub=pub[cur]&&pub[cur].adds&&pub[cur].adds[id];
   if(fields===null){if(inPub)ed.adds[id]=null;else delete ed.adds[id]}else ed.adds[id]=Object.assign({},ed.adds[id]||{},fields);changed()}
 
 /* ---------- الموقع والقائمة ---------- */
@@ -194,7 +200,7 @@ function renderList(){
   const items=listItems().slice(0,600);
   $('#cnt').textContent=items.length+' عنصر';
   if(!items.length){ul.innerHTML='<li class="muted small">'+(view==='h'?'لا توجد عناوين':view==='c'?'لا توجد تعديلات بعد':'لا نتائج')+'</li>';return}
-  ul.innerHTML=items.map(i=>`<li><button data-k="${esc(i.k)}" class="${esc(i.tag)} ${i.k===sel?'on':''} ${view==='h'?'lvl'+esc(i.tag.slice(1)):''}"><span class="tg">${i.add?'+':''}${esc(i.tag)}</span><span class="${i.del?'del':''}">${esc(i.x.slice(0,110))}</span>${i.ch?'<span class="chg" title="معدّل"></span>':''}</button></li>`).join('');
+  ul.innerHTML=items.map(i=>`<li><button data-k="${esc(i.k)}" class="${esc(i.tag)} ${i.k===sel?'on':''} ${view==='h'?'lvl'+esc(i.tag.slice(1)):''}"><span class="tg">${i.add?'+ ':''}${esc(tagName(i.tag))}</span><span class="${i.del?'del':''}">${esc(i.x.slice(0,110))}</span>${i.ch?'<span class="chg" title="معدّل"></span>':''}</button></li>`).join('');
 }
 function renderDraftBar(){
   const n=override?countCh(override.ch):countCh(draft[cur]);
@@ -203,6 +209,10 @@ function renderDraftBar(){
   const c=$('#commit');c.disabled=!n||!!override||!(me.owner||me.staff);
   c.textContent=me.owner?'نشر التعديلات':'إرسال للموافقة';
   c.hidden=!!override;$('#discard').hidden=!!override;
+  $('#undo').disabled=!!override||!(undoStack[cur]&&undoStack[cur].length);$('#undo').hidden=!!override;
+  const pb=$('#pending');
+  if(!override&&n){pb.hidden=false;pb.textContent=me.owner?`لديك ${n} تعديل لم يُنشر بعد على «${siteName(cur)}». لن يراه الزوار حتى تضغط «نشر التعديلات».`:`لديك ${n} تعديل لم يُرسل بعد على «${siteName(cur)}». لن يصل للأدمن حتى تضغط «إرسال للموافقة».`}
+  else pb.hidden=true;
 }
 function renderBanner(){
   const b=$('#banner');b.innerHTML='';
@@ -223,7 +233,8 @@ function renderVars(){
   $('#zoom').value=Math.round((eff.zoom||1)*100);$('#zoomOut').textContent=$('#zoom').value+'%';$('#zoom').disabled=!okStyle;
   if(!idx||!idx.vars.length){box.innerHTML='';$('#varsNote').textContent=idx?'هذه الصفحة لا تعرّف ألواناً عامة؛ غيّر ألوان العناصر من المحرر أدناه.':'';return}
   $('#varsNote').textContent='تظهر هنا ألوان هوية الصفحة المعرّفة في تصميمها.';
-  box.innerHTML=idx.vars.map(v=>{const val=(eff.vars&&eff.vars[v.n])||v.hex;return `<label title="${esc(v.n)}"><span>${esc(vname(v.n))}</span><input type="color" data-v="${esc(v.n)}" value="${esc(isHex(val)?val:'#000000')}" ${okStyle?'':'disabled'}></label>`}).join('');
+  box.innerHTML=idx.vars.map(v=>{const ch=!!(eff.vars&&eff.vars[v.n]);const val=ch?eff.vars[v.n]:v.hex;return `<label title="${esc(v.n)}"><span>${esc(vname(v.n))}${ch&&okStyle?` <button type="button" class="rv" data-rv="${esc(v.n)}" title="إرجاع للأصل">↺</button>`:''}</span><input type="color" data-v="${esc(v.n)}" value="${esc(isHex(val)?val:'#000000')}" ${okStyle?'':'disabled'}></label>`}).join('');
+  $('#resetVars').disabled=!okStyle||!Object.keys(eff.vars||{}).length;
 }
 function renderEditor(keepText){
   if(!sel||!idx){$('#ed').hidden=true;$('#elHint').hidden=false;$('#elTitle').textContent='العنصر المحدد';renderVars();return}
@@ -231,7 +242,7 @@ function renderEditor(keepText){
   const eff=effective(),isAdd=sel.startsWith('add:');
   const it=isAdd?null:idx.items.find(i=>i.k===sel);
   const e=isAdd?((eff.adds||{})[sel.slice(4)]||{}):((eff.edits||{})[sel]||{});
-  $('#elTitle').textContent=isAdd?'عنصر مضاف ('+(e.tag||'p')+')':'العنصر المحدد ('+(it?it.tag:'')+')';
+  $('#elTitle').textContent=isAdd?'عنصر مضاف: '+tagName(e.tag||'p'):'العنصر المحدد: '+(it?tagName(it.tag):'');
   $('#origTxt').textContent=isAdd?'عنصر جديد غير موجود في الأصل':(it?it.x:'');
   if(!keepText||document.activeElement!==$('#txt'))$('#txt').value=isAdd?(e.t||''):(typeof e.t==='string'?e.t:(it?it.x:''));
   $('#fs').value=e.fs||16;$('#fsOut').textContent=e.fs?e.fs+'px':'الأصلي';
@@ -269,7 +280,7 @@ $('#c').addEventListener('change',()=>styleSet('c',$('#c').value));
 $('#bg').addEventListener('change',()=>styleSet('bg',$('#bg').value));
 $('#resetStyle').onclick=()=>{if(sel.startsWith('add:'))setAdd(sel.slice(4),{fs:null,c:null,bg:null});else setEdit(sel,curO(),{fs:undefined,c:undefined,bg:undefined})};
 $('#resetEl').onclick=()=>{if(sel.startsWith('add:')){setAdd(sel.slice(4),null);sel=null;changed();return}
-  const ed=d();ed.edits=ed.edits||{};if(pub[cur]&&pub[cur].edits&&pub[cur].edits[sel])ed.edits[sel]=null;else delete ed.edits[sel];changed()};
+  snap();const ed=d();ed.edits=ed.edits||{};if(pub[cur]&&pub[cur].edits&&pub[cur].edits[sel])ed.edits[sel]=null;else delete ed.edits[sel];changed()};
 $('#delEl').onclick=()=>{
   if(sel.startsWith('add:')){setAdd(sel.slice(4),null);sel=null;changed();return}
   const e=(effective().edits||{})[sel]||{};setEdit(sel,curO(),{del:e.del?undefined:true})};
@@ -280,8 +291,12 @@ $('#addBtn').onclick=()=>{
   $('#addTxt').value='';select('add:'+id);toast('أُضيف العنصر إلى المسودة');
 };
 $('#zoom').addEventListener('input',()=>$('#zoomOut').textContent=$('#zoom').value+'%');
-$('#zoom').addEventListener('change',()=>{d().zoom=+$('#zoom').value/100;if(d().zoom===1&&!(pub[cur]&&pub[cur].zoom))delete d().zoom;changed()});
-$('#vars').addEventListener('change',e=>{const n=e.target.getAttribute('data-v');if(!n)return;const ed=d();ed.vars=ed.vars||{};ed.vars[n]=e.target.value;changed()});
+$('#zoom').addEventListener('change',()=>{snap();d().zoom=+$('#zoom').value/100;if(d().zoom===1&&!(pub[cur]&&pub[cur].zoom))delete d().zoom;changed()});
+$('#vars').addEventListener('change',e=>{const n=e.target.getAttribute('data-v');if(!n)return;snap();const ed=d();ed.vars=ed.vars||{};ed.vars[n]=e.target.value;changed()});
+function resetVar(n){snap();const ed=d();ed.vars=ed.vars||{};if(pub[cur]&&pub[cur].vars&&pub[cur].vars[n])ed.vars[n]=null;else delete ed.vars[n];if(!Object.keys(ed.vars).length)delete ed.vars;changed()}
+$('#vars').addEventListener('click',e=>{const b=e.target.closest('[data-rv]');if(b){e.preventDefault();resetVar(b.getAttribute('data-rv'))}});
+$('#resetVars').onclick=()=>{const names=new Set([...Object.keys((pub[cur]||{}).vars||{}),...Object.keys((draft[cur]||{}).vars||{})]);if(!names.size)return;snap();const ed=d();ed.vars={};names.forEach(n=>{if(pub[cur]&&pub[cur].vars&&pub[cur].vars[n])ed.vars[n]=null});if(!Object.keys(ed.vars).length)delete ed.vars;changed();toast('رجعت ألوان الصفحة إلى الأصل')};
+$('#undo').onclick=undo;
 $('#site').onchange=()=>loadSite($('#site').value);
 $('#q').oninput=renderList;
 $('#closeEd').onclick=()=>$('#insp').classList.remove('open');
@@ -294,12 +309,12 @@ $('#copyH').onclick=()=>{
   navigator.clipboard.writeText(siteName(cur)+'\n'+t).then(()=>toast('نُسخت قائمة العناوين'),()=>toast('تعذّر النسخ؛ حدّد القائمة يدوياً'));
 };
 $('#pickMode').onchange=()=>$('#frame').contentWindow.postMessage({type:'cms:pickmode',on:$('#pickMode').checked},'*');
-$('#discard').onclick=()=>dialog('تجاهل المسودة؟',el('p',null,'ستُحذف كل التعديلات غير المنشورة على «'+siteName(cur)+'».'),[['إلغاء'],['تجاهل','bad',()=>{delete draft[cur];sel=null;changed();renderSites()}]]);
+$('#discard').onclick=()=>dialog('تجاهل المسودة؟',el('p',null,'ستُحذف كل التعديلات غير المنشورة على «'+siteName(cur)+'».'),[['إلغاء'],['تجاهل','bad',()=>{snap();delete draft[cur];sel=null;changed();renderSites()}]]);
 $('#commit').onclick=()=>{
   const ch=draft[cur];if(!countCh(ch))return;
   const box=el('div');box.appendChild(changeList(cur,ch));
   const note=el('textarea',{placeholder:me.owner?'ملاحظة للسجل (اختياري)':'سبب التعديل أو ملاحظة للأدمن (اختياري)'});box.appendChild(note);
-  if(me.owner)dialog('نشر '+countCh(ch)+' تعديل على «'+siteName(cur)+'»',box,[['إلغاء'],['نشر الآن','pri',async()=>{try{await publish(cur,ch,note.value.trim()||'نشر مباشر من الأدمن');delete draft[cur];sel=null;changed();renderSites();toast('نُشرت التعديلات؛ تظهر في الموقع خلال دقائق')}catch(e){toast(errMsg(e));return false}}]]);
+  if(me.owner)dialog('نشر '+countCh(ch)+' تعديل على «'+siteName(cur)+'»',box,[['إلغاء'],['نشر الآن','pri',async()=>{try{await publish(cur,ch,note.value.trim()||'نشر مباشر من الأدمن');delete draft[cur];sel=null;changed();renderSites();toast('نُشرت التعديلات ✓ وتظهر للزوار خلال دقيقتين إلى خمس دقائق')}catch(e){toast(errMsg(e));return false}}]]);
   else dialog('إرسال '+countCh(ch)+' تعديل للموافقة',box,[['إلغاء'],['إرسال','pri',()=>submit(cur,ch,note.value.trim())]]);
 };
 function errMsg(e){if(e&&e.status===401)return 'انتهت صلاحية المفتاح؛ سجّل الدخول من جديد';if(e&&e.status===403)return 'المفتاح لا يملك صلاحية هذا العمل';if(e&&e.status===409)return 'تعارض مع حفظ آخر؛ أعد المحاولة';return 'تعذّر الاتصال بـ GitHub، حاول مرة أخرى'}

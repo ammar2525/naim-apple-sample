@@ -110,13 +110,16 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
     </aside>
     <div class="stage">
       <div class="bar">
-        <label class="row small" style="gap:6px"><input type="checkbox" id="pickMode" checked style="width:20px;height:20px">وضع التحديد بالنقر</label>
+        <label class="row small" style="gap:6px" title="أطفئه إذا أردت فتح الروابط داخل المعاينة"><input type="checkbox" id="pickMode" checked style="width:20px;height:20px">النقر على النص يفتحه للتعديل</label>
         <span class="sp"></span>
         <span class="small muted" id="draftInfo">لا تعديلات في المسودة</span>
         <button class="btn" id="openSettings">خط وألوان الصفحة</button>
+        <button class="btn" id="undo" disabled>↶ تراجع</button>
         <button class="btn" id="discard" disabled>تجاهل المسودة</button>
         <button class="btn pri" id="commit" disabled>نشر التعديلات</button>
       </div>
+      <div class="pending" id="pending" hidden></div>
+      <p class="hint" id="hint">👆 انقر أي نص في الصفحة أدناه لتعديله، أو اختره من القائمة.</p>
       <div class="frame"><div class="load" id="frameLoad">جارٍ تحميل الموقع…</div><iframe id="frame" name="cms-preview" title="معاينة الموقع"></iframe></div>
     </div>
     <aside class="insp" id="insp" aria-label="المحرر">
@@ -124,8 +127,11 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
       <h2>إعدادات الموقع كاملاً</h2>
       <div class="field"><span class="lb">حجم الخط في الموقع كله</span>
         <div class="range"><input type="range" id="zoom" min="80" max="140" step="5" value="100"><output id="zoomOut">100%</output></div></div>
-      <div class="field"><span class="lb">ألوان الموقع</span><div class="vars" id="vars"></div>
-        <p class="small muted" id="varsNote" style="margin:6px 0 0">تظهر هنا ألوان هوية الموقع المعرّفة في تصميمه.</p></div>
+      <details class="adv"><summary>ألوان هوية الصفحة (متقدم)</summary>
+        <p class="small warnTxt">تنبيه: كل لون هنا يغيّر الصفحة كلها. لتغيير لون نص واحد، اختر النص واستخدم ألوان العنصر في الأسفل.</p>
+        <div class="vars" id="vars"></div>
+        <p class="small muted" id="varsNote" style="margin:6px 0 0"></p>
+        <button class="btn" id="resetVars" style="margin-top:8px">إرجاع كل الألوان للأصل</button></details>
       <div id="siteLock" class="lock" hidden>صلاحيتك لا تشمل الخط والألوان.</div>
       <hr>
       <h2 id="elTitle">العنصر المحدد</h2>
@@ -233,6 +239,16 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 #reqs .card h3,#hist .card h3,.mx thead th:not(.nm):not(.all):not(.acts),.pill,[data-lim] .grid2 .chk{color:var(--site)}
 .mx thead th:not(.nm):not(.all):not(.acts){font-weight:700}
 </style>
+<style>
+.pending{margin:0;padding:12px 16px;background:light-dark(#fff4cf,#3a2e10);border-bottom:2px solid var(--gold);font-weight:700;font-size:15px;line-height:1.5}
+.pending[hidden]{display:none}
+.hint{margin:0;padding:8px 16px;background:var(--tile);border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.adv{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--tile);margin:12px 0}
+.adv summary{cursor:pointer;font-weight:700;font-size:14px;min-height:28px}
+.warnTxt{color:var(--bad);margin:8px 0}
+.vars label{position:relative}
+.vars .rv{border:0;background:none;color:var(--blue);font-size:12px;cursor:pointer;padding:0 4px}
+</style>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="box"><h3 id="dlgT"></h3><div id="dlgB"></div><div class="row" style="margin-top:14px;justify-content:flex-end" id="dlgF"></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 <style>
@@ -270,6 +286,6 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 </form></div>
 
 
-<script src="panel.js?v=20261206m"></script>
+<script src="panel.js?v=20261206n"></script>
 </body>
 </html>
