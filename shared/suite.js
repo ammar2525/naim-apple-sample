@@ -53,6 +53,26 @@ function init(){
   st.innerHTML='<div class="in"><a class="home" href="'+href(APPS[0])+'"><img src="'+ROOT+'shared/img/symbol-color.webp" alt="">مركز تمكين شباب النعيم ولجانه</a><span aria-hidden="true">‹</span><span>'+(cur?cur[1]:'')+'</span><nav class="apps" aria-label="تطبيقات المركز">'+APPS.slice(1).filter(function(a){return a[0]!==APP}).map(function(a){return '<a href="'+href(a)+'">'+a[1]+'</a>'}).join('')+'</nav></div>';
   var n=nav.closest('nav,header')||nav;n.parentNode.insertBefore(st,n)}
  paint();
+ backNav(nav);
+}
+/* الرجوع بين الأبواب: تدريجي (الباب السابق) ومباشر (بداية الصفحة، الرئيسية) */
+function backNav(nav){
+ var secs=[].filter.call(document.querySelectorAll('section[id]'),function(x){return !x.parentElement.closest('section[id]')&&x.offsetHeight>40});
+ if(secs.length<2)return;
+ var bar=nav.closest('nav,header')||nav;
+ function off(){var r=bar.getBoundingClientRect();return (getComputedStyle(bar).position==='sticky'||getComputedStyle(bar).position==='fixed')?Math.max(0,r.bottom)+8:8}
+ function label(sec){if(sec===secs[0])return 'بداية الصفحة';var L=document.querySelector(LINKS),a=L&&L.querySelector('a[href="#'+sec.id+'"]');var t=a&&a.textContent.trim();if(!t){var h=sec.querySelector('h2,h1');t=h?h.textContent.trim():''}return t.length>26?t.slice(0,25)+'…':t}
+ function cur(){var o=off()+2,c=-1;secs.forEach(function(x,i){if(x.getBoundingClientRect().top<=o)c=i});return c}
+ function target(){var i=cur();if(i<0)return null;var top=secs[i].getBoundingClientRect().top;if(top<off()-120)return secs[i];return i>0?secs[i-1]:null}
+ function go(el){var y=el?el.getBoundingClientRect().top+scrollY-off()+2:0;scrollTo({top:Math.max(0,y),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});if(el&&history.replaceState)history.replaceState(null,'','#'+el.id);else if(!el&&history.replaceState)history.replaceState(null,'',location.pathname+location.search)}
+ var hub=APPS[0],isHub=APP==='hub';
+ var w=document.createElement('div');w.className='suite-back';w.setAttribute('role','navigation');w.setAttribute('aria-label','الرجوع');
+ w.innerHTML='<button type="button" class="sb-prev"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span></span></button><button type="button" class="sb-top" aria-label="بداية الصفحة" title="بداية الصفحة"><svg viewBox="0 0 24 24"><path d="M5 4h14M12 20V9M6 14l6-6 6 6"/></svg></button>'+(isHub?'':'<a class="sb-home" href="'+href(hub)+'" aria-label="الرئيسية: '+hub[1]+'" title="الرئيسية"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></a>');
+ document.body.appendChild(w);
+ var pb=w.querySelector('.sb-prev'),ps=pb.querySelector('span');
+ pb.onclick=function(){go(target())};w.querySelector('.sb-top').onclick=function(){go(null)};
+ var tk=0;function upd(){tk=0;var show=scrollY>innerHeight*.6;w.classList.toggle('on',show);var t=target();ps.textContent=t?label(t):'بداية الصفحة';pb.setAttribute('aria-label','رجوع إلى: '+ps.textContent);pb.title=pb.getAttribute('aria-label')}
+ addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
