@@ -99,7 +99,7 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
     <aside class="side" aria-label="المواقع والعناصر">
       <div class="field"><label for="site">الموقع</label><select id="site"></select></div>
       <div class="seg" role="group" aria-label="طريقة العرض"><button id="segH" aria-pressed="true">العناوين</button><button id="segA" aria-pressed="false">كل العناصر</button><button id="segC" aria-pressed="false">المعدّل</button></div>
-      <input type="search" id="q" placeholder="ابحث في نصوص الموقع">
+      <input type="search" id="q" name="cms-filter" placeholder="ابحث في نصوص الموقع" autocomplete="off" autocorrect="off" spellcheck="false">
       <div class="row" style="margin-top:8px"><button class="btn small" id="copyH" style="min-height:36px;padding:4px 12px">نسخ قائمة العناوين</button><span class="small muted" id="cnt"></span></div>
       <ul class="list" id="list"></ul>
     </aside>

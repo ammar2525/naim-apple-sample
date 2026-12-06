@@ -237,7 +237,9 @@ function renderEditor(keepText){
 function select(k,fromFrame){
   sel=k;renderList();renderEditor();
   if(!fromFrame&&$('#frame').contentWindow)$('#frame').contentWindow.postMessage({type:'cms:select',key:k},'*');
-  const b=document.querySelector('#list button.on');if(b&&fromFrame)b.scrollIntoView({block:'nearest'});
+  const b=document.querySelector('#list button.on');if(b&&fromFrame&&innerWidth>1100)b.scrollIntoView({block:'nearest'});
+  // على الشاشات الضيقة يقع المحرر أسفل المعاينة: انقل الشاشة إليه
+  if(innerWidth<=1100){const t=$('#elTitle');if(t)setTimeout(()=>t.scrollIntoView({block:'start'}),60)}
 }
 
 /* ---------- أحداث المحرر ---------- */
@@ -609,6 +611,7 @@ $('#loginForm').addEventListener('submit',async e=>{
 $('#logout').onclick=()=>{sess={};adminPw=null;try{sessionStorage.removeItem('cms-sess')}catch(e){}location.reload()};
 
 (async function boot(){
+  setTimeout(()=>{const q=$('#q');if(q&&/@/.test(q.value)){q.value='';renderList()}},800);
   renderSites();renderList();renderDraftBar();
   if(sess.role){
     try{await loadRoster();
