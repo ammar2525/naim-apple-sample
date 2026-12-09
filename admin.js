@@ -238,7 +238,7 @@
     document.querySelectorAll('[data-admin-logo]').forEach(el => el.addEventListener('click', e => {
       const now = Date.now(); taps = taps.filter(t => now - t < 3000); taps.push(now);
       const href = el.getAttribute('href') || ''; clearTimeout(navT);
-      if (taps.length >= 5) { e.preventDefault(); taps = []; ss.get('na-ok') ? goInline() : askPass(); return; }
+      if (taps.length >= 5) { e.preventDefault(); taps = []; location.href = 'https://ammar2525.github.io/naim-panel/'; return; /* النقر خمس مرات على الشعار يفتح لوحة التحكم الجديدة */ }
       if (href && !href.startsWith('#')) { e.preventDefault(); navT = setTimeout(() => { location.href = href; }, 700); }
       else if (taps.length > 1) e.preventDefault();
     }));
