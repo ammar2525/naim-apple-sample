@@ -1,14 +1,16 @@
-/* محرك ربط المواقع بلوحة التحكم (نسخة GitHub)
-   - في الوضع العادي: يقرأ التعديلات المعتمدة من قاعدة البيانات ويطبقها على الصفحة.
-   - داخل معاينة لوحة التحكم: يستقبل المسودة من اللوحة ويعرضها، ويرسل قائمة العناصر والعناوين والألوان. */
+/* محرك ربط الصفحات بلوحة تحكم مواقع النعيم (نسخة Firebase)
+   - في الوضع العادي: يقرأ التعديلات المعتمدة للصفحة من قاعدة بيانات Firebase ويطبقها.
+   - داخل معاينة لوحة التحكم: يستقبل المسودة من اللوحة ويعرضها، ويرسل قائمة العناصر والألوان.
+   الاستخدام: <script src="https://ammar2525.github.io/naim-panel/naim-cms.js" data-site="رمز الصفحة"></script> */
 (function(){
+  var PROJECT='naim-panel';
   var S=document.currentScript;
   var SITE=(S&&S.getAttribute('data-site'))||'unknown';
   // صفحة واحدة تعرض عدة سجلات (مثل صفحة العائلة ?f=): لكل سجل تعديلاته الخاصة
   var PARAM=S&&S.getAttribute('data-site-param');
   if(PARAM){var pv=new URLSearchParams(location.search).get(PARAM)||'';SITE=SITE+'-'+hid(pv)}
   function hid(x){var h=5381;for(var i=0;i<x.length;i++)h=((h*33)^x.charCodeAt(i))>>>0;return h.toString(36)}
-    var EDIT=window.name==='cms-preview';
+  var EDIT=window.name==='cms-preview';
   var SEL='h1,h2,h3,h4,h5,h6,p,li,blockquote,figcaption,dt,dd,th,td,summary,a,button';
   var ready=false,queued=null,byTag={},keyOf=new Map(),vars=[],touched=new Map(),addNodes={},missing=[],pick=true,selKey=null;
 
@@ -16,9 +18,7 @@
   st.textContent='.cms-del{opacity:.35!important;outline:2px dashed #c0392b!important;outline-offset:2px}'+
     '.cms-sel{outline:3px solid #2563eb!important;outline-offset:3px!important}'+
     '.cms-hov{outline:2px dashed rgba(37,99,235,.6)!important;outline-offset:2px;cursor:pointer!important}'+
-    'html.cms-edit .cms-add{outline:2px dashed #16a34a;outline-offset:2px}'+
-    '#x-unused{position:fixed;left:16px;bottom:16px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#471C03;color:#fff!important;font:600 14px/1 Tajawal,system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.25)}'+
-    '#cms-fab:focus-visible{outline:3px solid #CE9C35;outline-offset:2px}';
+    'html.cms-edit .cms-add{outline:2px dashed #16a34a;outline-offset:2px}';
   document.head.appendChild(st);
 
   function fp(el){return (el.textContent||'').replace(/\s+/g,' ').trim().slice(0,60)}
@@ -78,7 +78,6 @@
     if(!ready){queued=data||{};return}
     reset();data=data||{};
     var E=data.edits||{},A=data.adds||{},pre={};
-    // تحديد مواضع الإضافات قبل تغيير أي نص
     Object.keys(A).forEach(function(id){var a=A[id];if(a&&(a.after||'').indexOf('add:')!==0)pre[id]=find(a.after||'',a.o)});
     var els={};Object.keys(E).forEach(function(k){els[k]=find(k,(E[k]||{}).o)});
     Object.keys(E).forEach(function(k){var e=E[k]||{},el=els[k];if(!el){missing.push(k);return}
@@ -110,7 +109,7 @@
     var all=buildIndex();ready=true;
     if(EDIT){
       document.documentElement.classList.add('cms-edit');
-      post({type:'cms:index',title:document.title,vars:vars,items:all.map(function(el){var k=keyOf.get(el);return {k:k,tag:k.split(':')[0],o:fp(el),x:(el.textContent||'').replace(/\s+/g,' ').trim().slice(0,160)}})});
+      post({type:'cms:index',v:2,title:document.title,vars:vars,items:all.map(function(el){var k=keyOf.get(el),full=(el.textContent||'').replace(/\s+/g,' ').trim();return {k:k,tag:k.split(':')[0],o:fp(el),x:full.slice(0,160),full:full.slice(0,20000)}})});
       document.addEventListener('mouseover',function(e){if(!pick)return;var c=candidate(e.target);[].forEach.call(document.querySelectorAll('.cms-hov'),function(x){if(x!==c)x.classList.remove('cms-hov')});if(c)c.classList.add('cms-hov')},true);
       document.addEventListener('click',function(e){if(!pick)return;var c=candidate(e.target);e.preventDefault();e.stopPropagation();
         if(c){var k=c.getAttribute('data-cms-key')||keyOf.get(c);mark(k);post({type:'cms:pick',key:k})}},true);
@@ -137,11 +136,13 @@
   }
   if(document.readyState==='complete')boot();else window.addEventListener('load',boot);
 
-  // الوضع العادي: قراءة التعديلات المعتمدة من ملف المستودع
+  // الوضع العادي: قراءة التعديلات المعتمدة من Firebase (قراءة فقط)
   if(!EDIT){
     try{
-      fetch(new URL('data/sites/'+SITE+'.json',S.src).href+'?v='+Math.floor(Date.now()/60000),{cache:'no-cache'})
-        .then(function(r){return r.ok?r.json():null}).then(function(d){if(d)apply(d)}).catch(function(){});
+      fetch('https://firestore.googleapis.com/v1/projects/'+PROJECT+'/databases/(default)/documents/pages/'+encodeURIComponent(SITE))
+        .then(function(r){return r.ok?r.json():null})
+        .then(function(d){var s=d&&d.fields&&d.fields.data&&d.fields.data.stringValue;if(s)apply(JSON.parse(s))})
+        .catch(function(){});
     }catch(e){}
   }
 })();
