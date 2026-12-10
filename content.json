@@ -327,6 +327,14 @@
   "site6_url": {
    "label": "المواقع المرتبطة: رابط الموقع 6 (اتركه فارغاً ليظهر «قريباً»)",
    "value": "https://ammar2525.github.io/Al-Naeem-Cultural-/#ghuraifi"
+  },
+  "site7_t": {
+   "label": "المواقع المرتبطة: اسم الموقع 7",
+   "value": "الملف الشامل عن منطقة النعيم"
+  },
+  "site7_url": {
+   "label": "المواقع المرتبطة: رابط الموقع 7 (اتركه فارغاً ليظهر «قريباً»)",
+   "value": "https://ammar2525.github.io/naim-comprehensive/"
   }
  },
  "chapters": [
