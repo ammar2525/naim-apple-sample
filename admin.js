@@ -22,7 +22,24 @@
     if (cache[file]) { if (!pageObjs[file]) pageObjs[file] = cache[file]; return cache[file]; }
     const r = await fetch(file + '?t=' + Date.now(), { cache: 'no-store' });
     if (!r.ok) throw new Error('تعذر تحميل ' + file);
-    const o = await r.json(); if (!pageObjs[file]) pageObjs[file] = o; return cache[file] = o;
+    const o = await r.json(); if (!pageObjs[file]) pageObjs[file] = o;
+    if (file === 'ch6.json') return cache[file] = await withRegions(o);
+    return cache[file] = o;
+  }
+  /* مناطق العوائل: يختارها المدير من لوحة التحكم (قسم «مناطق العوائل») وتُحفظ في Firebase.
+     الاختيار هناك يتقدّم على ما في ch6.json، ولا يغيّر الملف نفسه. إن تعذّر الاتصال تبقى مناطق الملف كما هي. */
+  async function withRegions(o) {
+    try {
+      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 3000);
+      const r = await fetch('https://firestore.googleapis.com/v1/projects/naim-panel/databases/(default)/documents/pages/family-regions', { signal: ctl.signal, cache: 'no-store' });
+      clearTimeout(tm); if (!r.ok) return o;
+      const d = await r.json(); const raw = d && d.fields && d.fields.data && d.fields.data.stringValue; if (!raw) return o;
+      const map = JSON.parse(raw) || {}; const OK = ['', 'east', 'center', 'south', 'west', 'burhama'];
+      const nz = n => String(n || '').replace(/^آل\s+/, '').trim();
+      const c = JSON.parse(JSON.stringify(o));
+      (c.axes || []).slice(0, 2).forEach(a => (a.entries || []).forEach(e => { if (!('region' in e)) return; const v = map[nz(e.name)]; if (typeof v === 'string' && OK.includes(v)) e.region = v; }));
+      return c;
+    } catch (_) { return o; }
   }
   function apply(texts) {
     if (!texts) return;
