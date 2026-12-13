@@ -221,7 +221,7 @@ nav.top b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
 <section class="sec alt"><div class="wrap pn"><a href="ch5.html"><small>‹ الباب السابق</small><b>الحياة التعليمية والثقافية والمعرفية</b></a><a href="ch1.html"><small>الباب التالي ›</small><b>رجالات النعيم وأعلامها</b></a></div></section>
 <footer><div class="wrap" data-u="footer"></div></footer>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="قراءة"><div class="panel"><div class="bar"><small id="shKick"></small><button type="button" class="x" id="shX" aria-label="إغلاق">✕</button></div><h2 id="shTitle"></h2><div class="body" id="shBody"></div></div></div>
-<script src="admin.js?v=20261213f"></script>
+<script src="admin.js?v=20261213g"></script>
 <script>
 (async()=>{
 const K=5;
@@ -230,6 +230,8 @@ NA.apply(C.texts);
 document.querySelectorAll('[data-u]').forEach(el=>{const t=D.ui&&D.ui[el.dataset.u];if(t)el.textContent=t.value});
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const AR=n=>String(n);
+/* تنسيق البطاقة من لوحة التحكم («محتوى الأبواب»): لون وحجم الاسم والسطر القصير والمرجع */
+const SC=v=>/^#[0-9a-f]{6}$/i.test(v||'')?v:'',SZ=v=>{v=+v;return v>=10&&v<=44?v:0};const ST=(e,c,z)=>{const t=e.st||{};const cc=SC(t[c]),zz=SZ(t[z]);return cc||zz?` style="${cc?'color:'+cc+';':''}${zz?'font-size:'+zz+'px':''}"`:''};
 const RN={"east": "نعيم شرق", "center": "نعيم وسط", "south": "نعيم جنوب", "west": "نعيم غرب", "burhama": "البرهامة"};const RC={"east": "#0E7C86", "center": "#6D4C9F", "south": "#D35400", "west": "#1F5FAD", "burhama": "#3F8F3A", "": "#8E8E93"};
 const ch=(C.chapters||[]).find(x=>x.page===location.pathname.split('/').pop())||(C.chapters||[])[K]||{};if(D.box){document.getElementById('boxT').textContent=D.box.title||'';
 const nz=n=>String(n||'').replace(/^آل\s+/,'').trim();const FM=new Map();
@@ -247,7 +249,7 @@ document.getElementById('axes').innerHTML=AX.map((a,i)=>{const n=(a.entries||[])
 const RB=a=>(a||[]).map(b=>b.t==='img'?`<figure class="b-img">${b.src?`<img src="${esc(b.src)}" alt="${esc(b.x)}" loading="lazy">`:`<div class="ph">صورة لم تُضف بعد</div>`}<figcaption>${esc(b.x)}</figcaption></figure>`:b.t==='h'?`<h3>${esc(b.x)}</h3>`:b.t==='tbl'?`<div class="scroll"><table>${(b.r||[]).map((r,i)=>`<tr>${r.map(c=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</table></div>`:`<p class="b-${b.t}">${esc(b.x)}</p>`).join('');
 const empty=(D.ui.empty||{}).value||'';
 document.getElementById('list').innerHTML=AX.map((a,i)=>`<section class="sec${i%2?' alt':''}" id="ax${i+1}"><div class="wrap"><div class="rv"><div class="eyebrow">المحور ${AR(i+1)}</div><div class="axh"><h2 class="big">${esc(a.title)}</h2></div></div>
-<div class="cards">${(a.entries||[]).length?a.entries.map((e,j)=>`<button type="button" class="ec rv" data-i="${i}" data-j="${j}" style="${'region' in e?'--c:'+RC[e.region||'']:''}">${'region' in e?`<em class="rg">${esc(e.region?RN[e.region]:'منطقة غير محددة')}</em>`:''}<b>${esc(e.name)}</b><span>${esc(e.sub)}</span><small>${esc(e.ref)}</small></button>`).join(''):`<div class="ec none"><span>${esc(empty)}</span></div>`}</div>
+<div class="cards">${(a.entries||[]).length?a.entries.map((e,j)=>`<button type="button" class="ec rv" data-i="${i}" data-j="${j}" style="${'region' in e?'--c:'+RC[e.region||'']:''}">${'region' in e?`<em class="rg">${esc(e.region?RN[e.region]:'منطقة غير محددة')}</em>`:''}<b${ST(e,'nc','ns')}>${esc(e.name)}</b><span${ST(e,'sc','ss')}>${esc(e.sub)}</span><small${ST(e,'rc','rs')}>${esc(e.ref)}</small></button>`).join(''):`<div class="ec none"><span>${esc(empty)}</span></div>`}</div>
 ${(a.regions||[]).length?`<p class="also">ورد أيضاً في صفحات المناطق:${a.regions.map(r=>`<a href="${r}.html#doors">${esc(RN[r]||r)} ‹</a>`).join('')}</p>`:''}</div></section>`).join('');
 window.NA&&NA.list&&document.querySelectorAll('#list .sec').forEach((sec,i)=>{const c=sec.querySelector('.cards');if(c&&AX[i])NA.list(c,'.ec[data-i]',AX[i].entries=AX[i].entries||[],'مدخل',el=>AX[+el.dataset.i].entries[+el.dataset.j])});
 window.NA&&NA.list&&NA.list(document.getElementById('axes'),'.ax',AX,'محور',el=>AX[[...document.querySelectorAll('#axes .ax')].indexOf(el)]);
@@ -268,6 +270,6 @@ NA.init();
 })();
 </script>
 <script>document.querySelectorAll('a.back').forEach(a=>a.addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}}))</script>
-<script src="panel/cms.js?v=4" data-site="ch6"></script>
+<script src="panel/cms.js?v=5" data-site="ch6"></script>
 </body>
 </html>
