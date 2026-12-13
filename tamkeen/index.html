@@ -900,6 +900,16 @@ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nl.forE
 document.querySelectorAll('main section[id]').forEach(s=>so.observe(s));
 }
 </script>
-<script src="../panel/cms.js?v=5" data-site="tamkeen"></script>
+<script src="../panel/cms.js?v=6" data-site="tamkeen"></script>
+<style id="sizes-match-main">
+/* توحيد أحجام الشعار والعناوين مع موقع مركز النعيم الثقافي والتراثي (بلا تغيير في المحتوى أو الألوان) */
+.boat{width:min(100%,460px)}
+@media(max-width:860px){.boat{width:min(260px,64vw)}}
+nav.top .wrap{height:80px}
+.brand img,.hbrand img{height:54px;width:auto;max-width:80px}
+.big{font-size:clamp(36px,6vw,64px);line-height:1.1}
+.sub{font-size:clamp(18px,2.2vw,24px);line-height:1.5}
+.eyebrow{font-size:17px}
+</style>
 </body>
 </html>
