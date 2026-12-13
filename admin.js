@@ -23,7 +23,7 @@
     const r = await fetch(file + '?t=' + Date.now(), { cache: 'no-store' });
     if (!r.ok) throw new Error('تعذر تحميل ' + file);
     const o = await r.json(); if (!pageObjs[file]) pageObjs[file] = o;
-    if (file === 'ch6.json') return cache[file] = await withRegions(o);
+    if (/^ch\d+\.json$/.test(file)) { const ov = await withAxes(o, file); if (file === 'ch6.json') return cache[file] = await withRegions(ov); return cache[file] = ov; }
     if (file === 'families.json') return cache[file] = await withMembers(o);
     if (file === 'content.json') return cache[file] = await withChapters(o);
     return cache[file] = o;
@@ -58,6 +58,18 @@
   }
   /* أبواب الملف الشامل: يرتّبها المدير ويعدّلها من لوحة التحكم (قسم «أبواب الملف الشامل») وتُحفظ في Firebase.
      القائمة المنشورة هناك تحلّ محل chapters في content.json عند العرض، ولا تغيّر الملف. إن تعذّر الاتصال تبقى قائمة الملف. */
+  /* محتوى الأبواب: المحاور والمداخل التي ينشرها المدير من لوحة التحكم (قسم «محتوى الأبواب») تحلّ محل axes في chN.json عند العرض.
+     لا تغيّر الملف نفسه، وإن تعذّر الاتصال يبقى محتوى الملف. */
+  async function withAxes(o, file) {
+    try {
+      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 3000);
+      const r = await fetch('https://firestore.googleapis.com/v1/projects/naim-panel/databases/(default)/documents/pages/axes-' + file.replace('.json', ''), { signal: ctl.signal, cache: 'no-store' });
+      clearTimeout(tm); if (!r.ok) return o;
+      const d = await r.json(); const raw = d && d.fields && d.fields.data && d.fields.data.stringValue; if (!raw) return o;
+      const axes = JSON.parse(raw); if (!Array.isArray(axes)) return o;
+      const c = JSON.parse(JSON.stringify(o)); c.axes = axes; return c;
+    } catch (_) { return o; }
+  }
   async function withChapters(o) {
     try {
       const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 3000);
