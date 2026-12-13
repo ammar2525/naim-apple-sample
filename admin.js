@@ -24,6 +24,7 @@
     if (!r.ok) throw new Error('تعذر تحميل ' + file);
     const o = await r.json(); if (!pageObjs[file]) pageObjs[file] = o;
     if (file === 'ch6.json') return cache[file] = await withRegions(o);
+    if (file === 'families.json') return cache[file] = await withMembers(o);
     return cache[file] = o;
   }
   /* مناطق العوائل: يختارها المدير من لوحة التحكم (قسم «مناطق العوائل») وتُحفظ في Firebase.
@@ -38,6 +39,19 @@
       const nz = n => String(n || '').replace(/^آل\s+/, '').trim();
       const c = JSON.parse(JSON.stringify(o));
       (c.axes || []).slice(0, 2).forEach(a => (a.entries || []).forEach(e => { if (!('region' in e)) return; const v = map[nz(e.name)]; if (typeof v === 'string' && OK.includes(v)) e.region = v; }));
+      return c;
+    } catch (_) { return o; }
+  }
+  /* الأفراد والمؤسسات: يضيفها المدير من لوحة التحكم (قسم «الأفراد والمؤسسات») وتُحفظ في Firebase.
+     قائمة العائلة المحفوظة هناك تحلّ محل قائمتها في families.json عند العرض، ولا تغيّر الملف. إن تعذّر الاتصال تبقى قائمة الملف. */
+  async function withMembers(o) {
+    try {
+      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 3000);
+      const r = await fetch('https://firestore.googleapis.com/v1/projects/naim-panel/databases/(default)/documents/pages/family-members', { signal: ctl.signal, cache: 'no-store' });
+      clearTimeout(tm); if (!r.ok) return o;
+      const d = await r.json(); const raw = d && d.fields && d.fields.data && d.fields.data.stringValue; if (!raw) return o;
+      const map = JSON.parse(raw) || {}; const c = JSON.parse(JSON.stringify(o)); c.items = c.items || {};
+      Object.entries(map).forEach(([k, list]) => { if (!Array.isArray(list)) return; (c.items[k] = c.items[k] || { a: [] }).members = list; });
       return c;
     } catch (_) { return o; }
   }
