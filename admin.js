@@ -25,6 +25,7 @@
     const o = await r.json(); if (!pageObjs[file]) pageObjs[file] = o;
     if (file === 'ch6.json') return cache[file] = await withRegions(o);
     if (file === 'families.json') return cache[file] = await withMembers(o);
+    if (file === 'content.json') return cache[file] = await withChapters(o);
     return cache[file] = o;
   }
   /* مناطق العوائل: يختارها المدير من لوحة التحكم (قسم «مناطق العوائل») وتُحفظ في Firebase.
@@ -53,6 +54,18 @@
       const map = JSON.parse(raw) || {}; const c = JSON.parse(JSON.stringify(o)); c.items = c.items || {};
       Object.entries(map).forEach(([k, list]) => { if (!Array.isArray(list)) return; (c.items[k] = c.items[k] || { a: [] }).members = list; });
       return c;
+    } catch (_) { return o; }
+  }
+  /* أبواب الملف الشامل: يرتّبها المدير ويعدّلها من لوحة التحكم (قسم «أبواب الملف الشامل») وتُحفظ في Firebase.
+     القائمة المنشورة هناك تحلّ محل chapters في content.json عند العرض، ولا تغيّر الملف. إن تعذّر الاتصال تبقى قائمة الملف. */
+  async function withChapters(o) {
+    try {
+      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 3000);
+      const r = await fetch('https://firestore.googleapis.com/v1/projects/naim-panel/databases/(default)/documents/pages/chapters-list', { signal: ctl.signal, cache: 'no-store' });
+      clearTimeout(tm); if (!r.ok) return o;
+      const d = await r.json(); const raw = d && d.fields && d.fields.data && d.fields.data.stringValue; if (!raw) return o;
+      const list = JSON.parse(raw); if (!Array.isArray(list) || !list.length) return o;
+      const c = JSON.parse(JSON.stringify(o)); c.chapters = list.map(x => ({ title: String(x.title || ''), desc: String(x.desc || ''), page: String(x.page || ''), color: String(x.color || '') })); return c;
     } catch (_) { return o; }
   }
   function apply(texts) {
