@@ -125,21 +125,23 @@ nav.top .wrap{display:flex;align-items:center;gap:10px;height:84px}
       <div class="eyebrow">بيت شباب النعيم والبرهامة</div>
       <h1>مركز تمكين<span>شباب النعيم</span></h1>
       <p class="sub">نمكّن الطاقات، ونصل جيل الطموح بجيل الخبرة، ونحفظ ذاكرة المكان، في تطبيق واحد يجمع المركز ولجانه.</p>
-      <div class="ctas"><a class="pill" href="#committees">استكشف اللجان</a><a class="pill ghost" href="#join">انضم إلينا</a></div>
-      <div class="stats" id="stats">
-        <div><b data-n="1953" data-plain="1">1953</b><small>بداية الحكاية مع نادي النعيم</small></div>
-        <div><b data-n="5">5</b><small>مناطق في بيت واحد</small></div>
-        <div><b data-n="4">4</b><small>لجان لها تطبيقات</small></div>
-        <div><b data-n="10">10</b><small>مجالات عمل</small></div>
-      </div>
-      <div class="chips4" aria-label="تطبيقات اللجان">
-        <a href="../qalafa/index.html" style="--c:#1b5274"><i></i>القلافة</a>
-        <a href="../zeraa/index.html" style="--c:#3f8f3a"><i></i>الزراعة</a>
-        <a href="../retirees/index.html" style="--c:#14858b"><i></i>ملتقى المتقاعدين</a>
-        <a href="../bahar/index.html" style="--c:#2b6c8f"><i></i>النعيم والبحر</a>
-      </div>
     </div>
     <div class="boat" id="boat"><img class="day" src="../shared/img/logo-full.webp" alt="شعار مركز تمكين شباب النعيم: سفينة بشراع وشاب يرفع يده فوق الموج"><img class="night" src="../shared/img/logo-full-night.webp" alt=""></div>
+    <div class="below">
+        <div class="ctas"><a class="pill" href="#committees">استكشف اللجان</a><a class="pill ghost" href="#join">انضم إلينا</a></div>
+        <div class="stats" id="stats">
+          <div><b data-n="1953" data-plain="1">1953</b><small>بداية الحكاية مع نادي النعيم</small></div>
+          <div><b data-n="5">5</b><small>مناطق في بيت واحد</small></div>
+          <div><b data-n="4">4</b><small>لجان لها تطبيقات</small></div>
+          <div><b data-n="10">10</b><small>مجالات عمل</small></div>
+        </div>
+        <div class="chips4" aria-label="تطبيقات اللجان">
+          <a href="../qalafa/index.html" style="--c:#1b5274"><i></i>القلافة</a>
+          <a href="../zeraa/index.html" style="--c:#3f8f3a"><i></i>الزراعة</a>
+          <a href="../retirees/index.html" style="--c:#14858b"><i></i>ملتقى المتقاعدين</a>
+          <a href="../bahar/index.html" style="--c:#2b6c8f"><i></i>النعيم والبحر</a>
+        </div>
+    </div>
   </div>
   <div class="sea-waves" aria-hidden="true">
     <svg class="w1" viewBox="0 0 2400 170" preserveAspectRatio="none"><path fill="#bccbda" d="M0 70 Q150 30 300 70 T600 70 T900 70 T1200 70 T1500 70 T1800 70 T2100 70 T2400 70 V170 H0Z"/></svg>
@@ -921,6 +923,12 @@ nav.top .wrap{height:80px}
 .projs{gap:12px}.pj{padding:16px 18px;border-radius:18px;gap:6px}.pj h3{font-size:17px}.pj p{font-size:13.5px}.pj .need{font-size:12.5px;padding:8px 10px;border-radius:12px}.pj a{font-size:14px}
 .ev{padding:2px 0 26px}.ev .y{font-size:clamp(22px,2.8vw,30px)}.ev h3{font-size:17px}.ev p{font-size:14px}.evc{grid-template-columns:68px minmax(0,1fr);gap:12px;padding:14px;border-radius:18px}.evc .dt b{font-size:22px}.evc h3{font-size:16.5px}.evc p{font-size:13.5px}
 @media(max-width:520px){.com{min-height:300px}.com .badge{top:auto;bottom:14px}.com .badge img{width:110px}}
+.hero .below{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 26px;border:2px solid light-dark(rgba(11,107,165,.28),rgba(120,190,235,.35));border-radius:28px;background:light-dark(rgba(255,255,255,.55),rgba(16,38,56,.55));box-shadow:0 18px 40px -24px rgba(6,50,79,.45),inset 0 0 0 6px light-dark(rgba(255,255,255,.6),rgba(255,255,255,.04));backdrop-filter:blur(6px);padding:22px 28px}
+.hero .below .ctas,.hero .below .stats,.hero .below .chips4{margin-top:0}
+.hero .below .stats{flex:1 1 380px;max-width:520px}
+.hero .stick{row-gap:22px;align-content:center}
+@media(min-width:861px){.hero .txt{align-self:stretch;display:flex;flex-direction:column;justify-content:center}.boat{min-height:340px}}
+@media(max-width:860px){.hero .below{order:3;flex-direction:column;justify-content:center;padding:20px 16px;border-radius:22px}.hero .below .stats{flex:none;width:100%;margin-inline:auto}}
 </style>
 </body>
 </html>
