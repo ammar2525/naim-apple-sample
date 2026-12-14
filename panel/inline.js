@@ -138,9 +138,9 @@
     if(ready)revert();
     [].forEach.call(document.querySelectorAll('.cms-changed'),function(x){x.classList.remove('cms-changed')});
     if(bar){bar.remove();bar=null}
-    var f=document.getElementById('cms-fab');if(f)f.style.display='';
   }
   function open(){
+    if(on)return;
     on=true;mode='edit';drawBar('جارٍ فتح التعديل المباشر…');
     (window.firebase&&firebase.firestore?Promise.resolve():load(SDK+'firebase-app-compat.js').then(function(){return load(SDK+'firebase-auth-compat.js')}).then(function(){return load(SDK+'firebase-firestore-compat.js')}))
     .then(function(){
