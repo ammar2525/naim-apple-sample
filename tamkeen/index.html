@@ -106,7 +106,7 @@ nav.top .wrap{display:flex;align-items:center;gap:10px;height:84px}
 .boat img.night{display:none}:root[data-theme=dark] .boat img.night{display:block}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-14px) rotate(1.5deg)}}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:22px;max-width:440px}
-.stats div{background:light-dark(rgba(255,255,255,.7),rgba(16,38,56,.7));border:1px solid var(--line);border-radius:14px;padding:7px 9px;backdrop-filter:blur(6px)}
+.stats div{background:light-dark(rgba(255,255,255,.55),rgba(16,38,56,.55));border:2px solid light-dark(rgba(11,107,165,.28),rgba(120,190,235,.35));box-shadow:0 12px 26px -20px rgba(6,50,79,.45),inset 0 0 0 3px light-dark(rgba(255,255,255,.6),rgba(255,255,255,.04));border-radius:16px;padding:7px 9px;backdrop-filter:blur(6px)}
 .stats b{display:block;font-size:clamp(18px,2.1vw,22px);font-weight:900;line-height:1.1;color:var(--seat)}
 .stats small{display:block;font-size:11px;color:var(--muted);font-weight:700;line-height:1.35}
 .sea-waves{position:absolute;inset:auto 0 -2px 0;height:170px;z-index:1;pointer-events:none}
@@ -903,7 +903,7 @@ document.querySelectorAll('main section[id]').forEach(s=>so.observe(s));
 <script src="../panel/cms.js?v=6" data-site="tamkeen"></script>
 <style id="sizes-match-main">
 /* توحيد أحجام الشعار والعناوين مع موقع مركز النعيم الثقافي والتراثي (بلا تغيير في المحتوى أو الألوان) */
-.boat{width:min(100%,350px);justify-self:end;align-self:center;margin-top:60px;border:2px solid light-dark(rgba(11,107,165,.28),rgba(120,190,235,.35));border-radius:28px;background:light-dark(rgba(255,255,255,.55),rgba(16,38,56,.55));box-shadow:0 18px 40px -24px rgba(6,50,79,.45),inset 0 0 0 6px light-dark(rgba(255,255,255,.6),rgba(255,255,255,.04));backdrop-filter:blur(6px)}
+.boat{width:min(100%,350px);justify-self:end;align-self:end;margin-bottom:68px;border:2px solid light-dark(rgba(11,107,165,.28),rgba(120,190,235,.35));border-radius:28px;background:light-dark(rgba(255,255,255,.55),rgba(16,38,56,.55));box-shadow:0 18px 40px -24px rgba(6,50,79,.45),inset 0 0 0 6px light-dark(rgba(255,255,255,.6),rgba(255,255,255,.04));backdrop-filter:blur(6px)}
 .boat img{inset:7%!important;width:86%!important;height:86%!important}
 @media(max-width:860px){.boat{order:2;width:min(230px,62vw);justify-self:center;align-self:auto;margin-top:6px;border-radius:22px}}
 nav.top .wrap{height:80px}
