@@ -24,15 +24,18 @@
    'html.cms-inline [data-cms-hov]{outline:2px dashed rgba(15,76,74,.55)!important;outline-offset:3px;cursor:text!important}'+
    'html.cms-inline .cms-editing{outline:3px solid #0f4c4a!important;outline-offset:4px;background:rgba(15,76,74,.06)!important;cursor:text!important}'+
    'html.cms-inline .cms-changed{box-shadow:inset 0 -3px 0 #d9a441}'+
-   '#cms-bar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147483000;direction:rtl;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;width:max-content;max-width:calc(100vw - 16px);padding:8px 10px;background:#0f2e2d;color:#fff;border-radius:18px;box-shadow:0 18px 40px -12px rgba(0,0,0,.55);font:500 14px/1.4 Tahoma,"IBM Plex Sans Arabic",sans-serif}'+
-   '#cms-bar *{box-sizing:border-box;letter-spacing:0;text-transform:none}#cms-bar button,#cms-bar a{white-space:nowrap;line-height:1.4;margin:0;box-shadow:none;font:inherit;border:0;border-radius:11px;padding:8px 13px;cursor:pointer;text-decoration:none;color:#fff;background:rgba(255,255,255,.12)}'+
+   '#cms-bar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147483000;direction:rtl;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;width:max-content;max-width:calc(100vw - 16px);padding:7px 8px 7px 12px;background:#fff;color:#10283a;border:1.5px solid #9fd3ee;border-radius:16px;box-shadow:0 12px 30px -14px rgba(5,80,130,.55);font:500 14px/1.4 Tahoma,"IBM Plex Sans Arabic",sans-serif}'+
+   '#cms-bar *{box-sizing:border-box;letter-spacing:0;text-transform:none}#cms-bar button,#cms-bar a{white-space:nowrap;line-height:1.4;margin:0;box-shadow:none;font:inherit;border:0;border-radius:10px;padding:7px 9px;cursor:pointer;text-decoration:none;color:#0a5a85;background:none}'+
+   '#cms-bar button:hover:not(:disabled),#cms-bar a:hover{background:#eef7fc}'+
    '#cms-bar button:disabled{opacity:.4;cursor:default}'+
-   '#cms-bar .cms-p{background:#d9a441;color:#1d1d1f;font-weight:700}'+
-   '#cms-bar .cms-seg{display:inline-flex;background:rgba(255,255,255,.1);border-radius:12px;padding:3px}'+
-   '#cms-bar .cms-seg button{background:none;padding:6px 11px}'+
-   '#cms-bar .cms-seg button[aria-pressed=true]{background:#fff;color:#0f2e2d;font-weight:700}'+
-   '#cms-bar .cms-m{opacity:.85;font-size:13px;padding:0 4px}'+
-   '@media(max-width:700px){#cms-bar{left:8px;right:8px;width:auto;transform:none;gap:6px}#cms-bar .cms-m{flex-basis:100%;text-align:center;order:-1}#cms-bar button,#cms-bar a{padding:7px 10px}}'+
+   '#cms-bar button:focus-visible,#cms-bar a:focus-visible{outline:2px solid #0597d8;outline-offset:2px}'+
+   '#cms-bar .cms-p{background:#0597d8;color:#fff;font-weight:700;padding:7px 16px}#cms-bar .cms-p:hover:not(:disabled){background:#0484bd}'+
+   '#cms-bar .cms-seg{display:inline-flex;background:#e6f3fb;border-radius:11px;padding:3px}'+
+   '#cms-bar .cms-seg button{padding:6px 12px;border-radius:9px}'+
+   '#cms-bar .cms-seg button[aria-pressed=true]{background:#0597d8;color:#fff;font-weight:700}'+
+   '#cms-bar .cms-m{color:#4d6577;font-size:13.5px;padding:0 2px}'+
+   '#cms-bar .cms-n{background:#fff3d6;color:#8a5a16;border-radius:999px;padding:2px 9px;font-size:13px;font-weight:700}'+
+   '@media(max-width:700px){#cms-bar{left:8px;right:8px;width:auto;transform:none;gap:6px}#cms-bar .cms-m{flex-basis:100%;text-align:center;order:-1}}'+
    '#cms-toast{position:fixed;left:50%;top:78px;transform:translateX(-50%);z-index:2147483001;direction:rtl;background:#1d1d1f;color:#fff;padding:10px 16px;border-radius:12px;font:500 14px/1.5 Tahoma,sans-serif;max-width:90vw;text-align:center}';
   document.head.appendChild(css);
 
@@ -47,15 +50,15 @@
     if(text){bar.innerHTML='<span class="cms-m"></span><button type="button" data-x>إغلاق</button>';bar.querySelector('.cms-m').textContent=text;bar.querySelector('[data-x]').onclick=close;return}
     var n=count();
     bar.innerHTML=
-      '<span class="cms-seg" role="group" aria-label="الوضع"><button type="button" data-m="edit" aria-pressed="'+(mode==='edit')+'">✎ تعديل</button><button type="button" data-m="browse" aria-pressed="'+(mode==='browse')+'">تصفّح</button></span>'+
-      '<span class="cms-m">'+(mode==='edit'?'اضغط على أي نص لتعديله':'تصفّح الصفحة وافتح «اقرأ المزيد»، ثم عد إلى التعديل')+(n?' · '+n+' تغيير':'')+'</span>'+
+      '<span class="cms-seg" role="group" aria-label="الوضع"><button type="button" data-m="edit" aria-pressed="'+(mode==='edit')+'">✎ تعديل النصوص</button><button type="button" data-m="browse" aria-pressed="'+(mode==='browse')+'">تصفّح الصفحة</button></span>'+
+      '<span class="cms-m">'+(mode==='edit'?'اضغط على أي نص لتعديله':'افتح «اقرأ المزيد» ثم عد إلى تعديل النصوص')+'</span>'+(n?'<span class="cms-n">'+n+' تغيير</span>':'')+
       '<button type="button" class="cms-p" data-s '+(n?'':'disabled')+'>'+(isAdmin()?'نشر التعديلات':'إرسال للاعتماد')+'</button>'+
-      '<button type="button" data-u '+(n?'':'disabled')+'>تراجع عن الكل</button>'+
-      '<a href="'+PANEL+'?edit='+encodeURIComponent(C.base)+'">اللوحة</a>'+
-      '<button type="button" data-x>خروج</button>';
+      '<button type="button" data-u '+(n?'':'disabled')+'>إلغاء التعديلات</button>'+
+      '<a href="'+PANEL+'?edit='+encodeURIComponent(C.base)+'">لوحة التحكم</a>'+
+      '<button type="button" data-x>خروج ✕</button>';
     [].forEach.call(bar.querySelectorAll('[data-m]'),function(b){b.onclick=function(){setMode(b.getAttribute('data-m'))}});
     bar.querySelector('[data-s]').onclick=save;
-    bar.querySelector('[data-u]').onclick=function(){if(!confirm('التراجع عن كل التعديلات التي لم تُحفظ في هذه الصفحة؟'))return;finish();revert();marks();drawBar()};
+    bar.querySelector('[data-u]').onclick=function(){if(!confirm('إلغاء كل التعديلات التي لم تُنشر في هذه الصفحة؟'))return;finish();revert();marks();drawBar()};
     bar.querySelector('[data-x]').onclick=close;
   }
   function setMode(m){finish();mode=m;document.documentElement.classList.toggle('cms-inline',m==='edit');clearHov();drawBar()}
