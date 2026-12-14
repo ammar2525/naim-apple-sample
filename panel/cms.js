@@ -242,7 +242,7 @@
           document.addEventListener('click',function(e){if(!w.contains(e.target)){m.hidden=true;a.setAttribute('aria-expanded','false')}});
           b1.onclick=function(){m.hidden=true;w.style.display='none';
             if(window.__naimInline){window.__naimInline.open();return}
-            var sc=document.createElement('script');sc.src=(S&&S.src?S.src.replace(/cms\.js(\?.*)?$/,'inline.js'):'https://ammar2525.github.io/naim-apple-sample/panel/inline.js')+'?v=1';
+            var sc=document.createElement('script');sc.src=(S&&S.src?S.src.replace(/cms\.js(\?.*)?$/,'inline.js'):'https://ammar2525.github.io/naim-apple-sample/panel/inline.js')+'?v='+Math.floor(Date.now()/60000);
             sc.onload=function(){window.__naimInline&&window.__naimInline.open()};sc.onerror=function(){w.style.display='';alert('تعذّر فتح التعديل المباشر. تأكد من الاتصال بالإنترنت.')};
             document.head.appendChild(sc)};
           document.body.appendChild(w)};
