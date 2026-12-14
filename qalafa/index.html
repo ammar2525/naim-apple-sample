@@ -281,6 +281,23 @@ footer{padding:36px 0;font-size:13px}
 @media(prefers-reduced-motion:reduce){.mo-bar{display:none}}
 </style>
 <link rel="stylesheet" href="../shared/suite.css?v=20261206k">
+<style id="hero-cards">
+/* واجهة بنمط البطاقات (على غرار موقع مركز تمكين الشباب) بألوان صفحة القلافة */
+.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 32px;align-content:center;min-height:calc(100svh - 56px);padding-block:44px 110px;position:relative;z-index:2}
+.hero .htxt,.hero .frame,.hero .below{border:2px solid rgba(224,183,101,.28);border-radius:28px;background:rgba(255,255,255,.06);box-shadow:0 18px 40px -24px rgba(0,0,0,.6),inset 0 0 0 6px rgba(255,255,255,.03);backdrop-filter:blur(6px)}
+.hero .htxt{padding:30px 32px 28px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.hero .frame{width:min(100%,470px);justify-self:end;align-self:stretch;min-height:340px;padding:22px;align-items:center}
+.hero .frame img{max-height:min(52svh,400px);width:auto;max-width:100%;border-radius:20px;box-shadow:0 26px 50px rgba(0,0,0,.4)}
+.hero .frame:after{display:none}
+.hero .below{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 26px;padding:22px 28px}
+.hero .below .ctas{margin-top:0}
+.hero .below .stats{background:none;padding:0;flex:1 1 520px;max-width:720px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.hero .below .stat{padding:10px 12px;border-radius:14px}
+.hero .below .stat b{font-size:clamp(19px,2.1vw,24px)}
+.hero .below .stat span{display:block;font-size:12.5px;line-height:1.4}
+.hero .below .stat small{font-size:11px;margin-top:3px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);text-align:center;padding-block:28px 100px}.hero .htxt{padding:22px 16px 20px;border-radius:22px}.hero .frame{order:2;justify-self:center;width:min(260px,70vw);min-height:0;padding:14px;border-radius:22px;grid-row:auto}.hero .below{order:3;flex-direction:column;justify-content:center;padding:20px 16px;border-radius:22px}.hero .below .ctas{justify-content:center}.hero .below .stats{flex:none;width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body>
 
@@ -304,31 +321,30 @@ footer{padding:36px 0;font-size:13px}
 
 <header class="hero" id="top">
   <div class="wrap">
-    <div>
+    <div class="htxt">
       <span class="kick">مركز النعيم الثقافي والتراثي</span>
       <h1>القلافة<br><span>حكاية أرض النعيم</span></h1>
       <p>على ساحل النعيم قامت عماير صناعة السفن، وفيها بنى الأستاذ والقلاليف سفناً خشبية بالخبرة والفطرة، بلا خرائط ورقية.</p>
+    </div>
+    <div class="frame"><img src="img/qalafa-ship.webp" alt="لوحة لسفينة خشبية تقليدية على الساحل"></div>
+    <div class="below">
       <div class="ctas">
         <a class="pill" href="#build">شاهد بناء السفينة ‹</a>
         <a class="pill ghost" href="#what">تعرّف على الحرفة</a>
       </div>
+      <div class="stats grid">
+        <div class="stat"><b>نحو 75</b><span>عمارة على ساحل النعيم</span><small>المصدر: مدونة إلكترونية</small></div>
+        <div class="stat"><b>5–10</b><span>حرفيين في كل عمارة</span><small>بحث القلافة</small></div>
+        <div class="stat"><b>+200</b><span>قلاف أيام الازدهار</span><small>صحيفة العرب</small></div>
+        <div class="stat"><b>1972</b><span>ردم ساحل النعيم ونقل العماير</span><small>بحث القلافة</small></div>
+      </div>
     </div>
-    <div class="frame"><img src="img/qalafa-ship.webp" alt="لوحة لسفينة خشبية تقليدية على الساحل"></div>
   </div>
   <svg class="waves" viewBox="0 0 1600 90" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 50 Q100 30 200 50 T400 50 T600 50 T800 50 T1000 50 T1200 50 T1400 50 T1600 50 T1800 50 V90 H0Z" fill="rgba(255,255,255,.06)"/>
     <path d="M0 62 Q100 44 200 62 T400 62 T600 62 T800 62 T1000 62 T1200 62 T1400 62 T1600 62 T1800 62 V90 H0Z" fill="#081c2b"/>
   </svg>
 </header>
-
-<section class="stats">
-  <div class="wrap grid">
-    <div class="stat rv"><b>نحو 75</b><span>عمارة على ساحل النعيم</span><small>المصدر: مدونة إلكترونية</small></div>
-    <div class="stat rv"><b>5–10</b><span>حرفيين في كل عمارة</span><small>بحث القلافة</small></div>
-    <div class="stat rv"><b>+200</b><span>قلاف أيام الازدهار</span><small>صحيفة العرب</small></div>
-    <div class="stat rv"><b>1972</b><span>ردم ساحل النعيم ونقل العماير</span><small>بحث القلافة</small></div>
-  </div>
-</section>
 
 <section class="sec" id="what">
   <div class="wrap center rv">
