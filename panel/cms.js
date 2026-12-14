@@ -229,7 +229,7 @@
         var addBtn=function(){if(document.getElementById('cms-fab'))return;
           var w=document.createElement('div');w.id='cms-fab';w.setAttribute('dir','rtl');
           w.style.cssText='position:fixed;bottom:72px;left:18px;z-index:9999;font:500 14px/1.4 Tahoma,sans-serif';
-          var a=document.createElement('button');a.type='button';a.textContent='✎';a.title='تحرير هذه الصفحة';a.setAttribute('aria-label','تحرير هذه الصفحة');a.setAttribute('aria-expanded','false');
+          var a=document.createElement('button');a.type='button';a.textContent='✎';a.title='تعديل النصوص في هذه الصفحة';a.setAttribute('aria-label','تعديل النصوص في هذه الصفحة');
           a.style.cssText='width:44px;height:44px;display:grid;place-items:center;background:#0f4c4a;color:#fff;font:700 20px/1 Tahoma,sans-serif;border:0;border-radius:50%;cursor:pointer;box-shadow:0 6px 16px -6px rgba(0,0,0,.5);opacity:.92';
           var m=document.createElement('div');m.hidden=true;
           m.style.cssText='position:absolute;bottom:52px;left:0;min-width:210px;background:#fff;color:#1d1d1f;border-radius:14px;box-shadow:0 14px 34px -10px rgba(0,0,0,.4);padding:6px;display:grid;gap:2px';
@@ -238,8 +238,8 @@
           var b2=document.createElement('a');b2.href=u;b2.textContent='فتح الصفحة في لوحة التحكم';b2.style.cssText=bs;
           [b1,b2].forEach(function(x){x.onmouseenter=function(){x.style.background='#eef5f4'};x.onmouseleave=function(){x.style.background='none'}});
           m.append(b1,b2);w.append(m,a);
-          a.onclick=function(){m.hidden=!m.hidden;a.setAttribute('aria-expanded',String(!m.hidden))};
-          document.addEventListener('click',function(e){if(!w.contains(e.target)){m.hidden=true;a.setAttribute('aria-expanded','false')}});
+          a.onclick=function(){b1.onclick()};  // الضغط على القلم يفتح التعديل المباشر فوراً؛ لوحة التحكم من الشريط
+          
           b1.onclick=function(){m.hidden=true;w.style.display='none';
             if(window.__naimInline){window.__naimInline.open();return}
             var sc=document.createElement('script');sc.src=(S&&S.src?S.src.replace(/cms\.js(\?.*)?$/,'inline.js'):'https://ammar2525.github.io/naim-apple-sample/panel/inline.js')+'?v='+Math.floor(Date.now()/60000);
