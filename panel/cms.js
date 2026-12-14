@@ -220,6 +220,24 @@
         .catch(function(){});
     }catch(e){}
   }
+  // عناصر للمدير العام فقط (data-admin-only): مخفية عن الجميع، وتظهر إذا كان المتصفح داخلاً إلى لوحة التحكم بحساب المدير العام
+  (function(){
+    var st=document.createElement('style');st.textContent='[data-admin-only]{display:none!important}html.naim-admin [data-admin-only]{display:revert!important}';document.head.appendChild(st);
+    if(EDIT)return;
+    var flag=false;try{flag=localStorage.getItem('naim-panel-editor')==='1'}catch(e){}
+    if(!flag)return;
+    try{if(sessionStorage.getItem('naim-admin-ok')==='1'){document.documentElement.classList.add('naim-admin');return}}catch(e){}
+    function go(){if(!document.querySelector('[data-admin-only]'))return;
+      var SDK='https://www.gstatic.com/firebasejs/10.12.2/',CFG={apiKey:"AIzaSyCApBKr89ycWYYsZ9j1c8UIb9cd-FLfo2s",authDomain:"naim-panel.firebaseapp.com",projectId:"naim-panel",storageBucket:"naim-panel.firebasestorage.app",messagingSenderId:"106036533726",appId:"1:106036533726:web:95d7837380b950ae94e54f"};
+      function ld(src){return new Promise(function(ok,no){var x=document.createElement('script');x.src=src;x.onload=ok;x.onerror=no;document.head.appendChild(x)})}
+      (window.firebase&&window.firebase.firestore?Promise.resolve():ld(SDK+'firebase-app-compat.js').then(function(){return ld(SDK+'firebase-auth-compat.js')}).then(function(){return ld(SDK+'firebase-firestore-compat.js')}))
+      .then(function(){if(!firebase.apps.length)firebase.initializeApp(CFG);return new Promise(function(ok){var u=firebase.auth().onAuthStateChanged(function(x){u();ok(x)})})})
+      .then(function(u){if(!u)return null;return firebase.firestore().collection('users').doc(u.uid).get()})
+      .then(function(d){var p=d&&d.exists?d.data():null;if(p&&p.active&&p.role==='admin'){document.documentElement.classList.add('naim-admin');try{sessionStorage.setItem('naim-admin-ok','1')}catch(e){}}})
+      .catch(function(){});
+    }
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+  })();
   // زر «تحرير هذه الصفحة»: يظهر فقط في متصفح سبق أن دخل منه مسؤول إلى لوحة التحكم
   if(!EDIT){
     try{
