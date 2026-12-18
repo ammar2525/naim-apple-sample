@@ -106,7 +106,7 @@ a{color:inherit}
 .nav2 button{padding:10px 20px;border-radius:999px;background:var(--teak);color:#fff;font-weight:700}
 .nav2 button.sec2{background:var(--card,#fff);color:var(--teak-t,var(--teak))}
 .nav2 button:disabled{opacity:.35;cursor:default}
-.canvas{position:relative}
+.canvas{position:relative}.canvas[role=button]{cursor:pointer}
 .canvas .ph{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;pointer-events:none;margin:0}
 .canvas .ph.on{opacity:1}
 .canvas .ph img{width:100%;height:100%;object-fit:cover;display:block}
@@ -386,7 +386,7 @@ footer{padding:36px 0;font-size:13px}
     <button type="button" class="stg-admin" data-admin-only onclick="openStagesAdmin()">⚙ إدارة صور ومحتوى المراحل</button>
   </div>
   <div class="wrap stage">
-    <div class="canvas rv" id="canvas"><svg viewBox="0 0 600 320" id="ship" aria-label="رسم توضيحي لمراحل بناء السفينة"></svg><div id="phs"></div><div class="dots" id="dots"></div></div>
+    <div class="canvas rv" id="canvas" onclick="this.__next&&this.__next()"><svg viewBox="0 0 600 320" id="ship" aria-label="رسم توضيحي لمراحل بناء السفينة"></svg><div id="phs"></div><div class="dots" id="dots"></div></div>
     <div class="info rv">
       <div class="num" id="sNum">المرحلة 1 من 7</div>
       <h3 id="sTitle"></h3>
@@ -426,14 +426,7 @@ footer{padding:36px 0;font-size:13px}
     <h2 class="h2">من الهند إلى ساحل النعيم</h2>
     <p class="lead">الساج والفيني والمنتيج من الهند، والمغر الأحمر من جزيرة أبو موسى، والمسامير من حدادة النعيم.</p>
   </div>
-  <div class="wrap woods">
-    <div class="wood w1 rv"><i>العمود الفقري</i><h3>الساج</h3><p>منه البيص والميل والأستير وألواح البدن؛ يقاوم الماء والديدان البحرية ويلين عند التسخين.</p></div>
-    <div class="wood w2 rv"><i>الأضلاع</i><h3>القُرط والسبيط</h3><p>أخشاب صلبة ذات تقوّس طبيعي تُصنع منها الشلامين والركب.</p></div>
-    <div class="wood w3 rv"><i>الصواري</i><h3>الفيني والجنقلي</h3><p>طويلة مستقيمة خفيفة نسبياً، منها الدقل والفرمن والمجاديف.</p></div>
-    <div class="wood w4 rv"><i>العزل</i><h3>الفتايل</h3><p>خيوط قطن أو قنب تُحشى بين الألواح فتتمدد بماء البحر وتغلق المسام.</p></div>
-    <div class="wood w5 rv"><i>اللمعان والمرونة</i><h3>الصل</h3><p>زيت يُطلى به الجزء العلوي من السفينة ليكسب الخشب مرونة ويقاوم الرطوبة.</p></div>
-    <div class="wood w6 rv"><i>حماية القاع</i><h3>الشونة</h3><p>يُطلى بها قاع السفينة المغمور لحمايته من الديدان البحرية.</p></div>
-  </div>
+  <div class="wrap woods" id="woodList"></div>
   <div class="wrap"><div class="note"><b>اختلاف المصادر:</b><span>حسب بحث القلافة: «الصل» زيت كبد سمك القرش، و«الشونة» خليط من الجير والشحم. وحسب معجم المحاضرة: «الصل» زيت من أكباد الدلفين أو الأسماك، و«الشونة» خط عند حد الماء يُدهن ما تحته بالودك.</span></div></div>
 </section>
 
@@ -465,12 +458,7 @@ footer{padding:36px 0;font-size:13px}
     <span class="kick">حياة البحر</span>
     <h2 class="h2">عادات العمارة والسفر</h2>
   </div>
-  <div class="wrap lgrid">
-    <div class="lcard rv"><h3>التكافل داخل العمارة</h3><p>يبدأ العمل صباحاً بالبسملة والدعاء، والطعام الجماعي (الريوق والغداء) داخل الورشة مظهر للأخوة بين الأستاذ والتوابع.</p></div>
-    <div class="lcard rv"><h3>أهازيج النهمة</h3><p>فن العمل الجماعي بقيادة «النهّام» لتوحيد الجهد عند سحب السفينة أو رفع الأشرعة والتجديف، ومن ألوانه: اليامال، الخطفة، المداوي، الحدادي، والفجري.</p></div>
-    <div class="lcard rv"><h3>رحلات السفر الموسمية</h3><p>تنطلق الأبوام من فرضة المنامة في أكتوبر نحو البصرة للتمور، ثم الهند للأخشاب والتوابل، فشرق أفريقيا لأعمدة القندل، وتعود في أبريل ومايو مع رياح الكوس.</p></div>
-    <div class="lcard rv"><h3>رطانة القلاليف</h3><p>لغة سرية داخل العمارة لحفظ أسرار التسعير وتقييم الخشب أو التنبيه لوجود غريب، بإدخال مقاطع ثابتة أو قلب الحروف والنطق بسرعة.</p><div class="secret">«العدة فيها منقر» تنبيه بوجود امرأة قرب العمل فيغضّ الحرفيون أبصارهم.</div></div>
-  </div>
+  <div class="wrap lgrid" id="lifeList"></div>
 </section>
 
 <section class="sec" id="story">
@@ -479,14 +467,7 @@ footer{padding:36px 0;font-size:13px}
     <h2 class="h2">من الازدهار إلى الذاكرة</h2>
   </div>
   <div class="wrap" style="max-width:760px">
-    <div class="tl">
-      <div class="ev rv"><b>1908</b><p>يذكر لوريمر بناء السفن مورد رزق رئيسياً لسكان «نعيم الكبيرة»، وصنّاع سفن في «الجبله»، دون أسماء.</p><small>لوريمر، ص 1161 و220</small></div>
-      <div class="ev rv"><b>1356هـ (1937–1938)</b><p>يصف التقرير السنوي موقع مستشفى الحكومة في حي النعيم «على الساحل قرب ساحات بناء السفن».</p><small>التقرير السنوي 1356هـ</small></div>
-      <div class="ev rv"><b>العصر الذهبي</b><p>نحو 75 عمارة نشطة، وهاجر قلاليف من النعيم إلى الكويت وعمان وقطر وأسسوا هناك عماير كبرى.</p><small>بحث القلافة</small></div>
-      <div class="ev rv"><b>1972</b><p>ردم ساحل النعيم ونقل ما تبقى من العماير إلى المنطقة الصناعية قرب شارع الملك فيصل وسوق الحدادة.</p><small>بحث القلافة</small></div>
-      <div class="ev rv"><b>يونيو 1990</b><p>رد رسمي بعدم السماح للأساتذة بمزاولة صناعة السفن، ثم أزيلت مواقع الخشب والحدادة.</p><small>محاضرة «حبّات سبحة واحدة»</small></div>
-      <div class="ev rv"><b>2026</b><p>بقيت عمارة التيتون شاهداً أخيراً حتى رحيل صاحبها.</p><small>محاضرة «حبّات سبحة واحدة»</small></div>
-    </div>
+    <div class="tl" id="storyList"></div>
   </div>
 </section>
 
@@ -498,11 +479,7 @@ footer{padding:36px 0;font-size:13px}
   </div>
   <div class="wrap">
     <div class="fam rv" id="famList"></div>
-    <div class="people">
-      <div class="card rv"><h3>الحاج محمد نجيب التيتون (بوفارس)</h3><p>ولد 1954، عمل أكثر من خمسين عاماً، وألّف «تاريخ صناعة السفن في البحرين والخليج»، ورحل عام 2026.</p></div>
-      <div class="card rv"><h3>عيسى عبدالله الناصر</h3><p>صانع نماذج السفن.</p></div>
-      <div class="card rv"><h3>موقّعو مخاطبة 1990</h3><p>عبدالله محمد علي، محمد علي إسماعيل، حسن أحمد.</p></div>
-    </div>
+    <div class="people" id="peopleList"></div>
     <div class="note"><b>ما زال ناقصاً:</b><span>«سجل أساتذة النعيم وعمايرهم». أين كانت كل عمارة بالتحديد، ومن أستاذها؟ شاركنا ما تعرفه.</span></div>
   </div>
 </section>
@@ -544,6 +521,7 @@ footer{padding:36px 0;font-size:13px}
   إعداد وتوثيق المركز · بحث «القلافة وعماير صناعة السفن في النعيم»
 </footer>
 
+<script src="sections.js?v=20261218b"></script>
 <script>
 const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -615,16 +593,18 @@ go(0);
 /* stage photos: qalafa/stages.json -> {"1":[{"src":"img/stages/1-1.webp","cap":"..."}],...}; rotate every 5s */
 let PH={},slide=0,timer=null;
 const phs=document.getElementById('phs'),dots=document.getElementById('dots');
+const canvasEl=document.getElementById('canvas');
 function showSlides(){
- clearInterval(timer);slide=0;
+ clearInterval(timer);slide=0;canvasEl.__next=null;canvasEl.removeAttribute('tabindex');canvasEl.removeAttribute('role');
  const list=(PH[cur+1]||[]).filter(x=>x&&x.src);
  phs.innerHTML=list.map(x=>`<figure class="ph"><img src="${E(x.src)}" alt="${E(x.cap||STEPS[cur][0])}" loading="lazy">${x.cap?`<figcaption>${E(x.cap)}</figcaption>`:''}</figure>`).join('');
  const n=list.length+(list.length?1:0); // drawing + photos
  dots.innerHTML=n>1?Array.from({length:n},(_,k)=>`<i class="${k?'':'on'}"></i>`).join(''):'';
  const figs=[...phs.children];
  const set=()=>{figs.forEach((f,k)=>f.classList.toggle('on',k===slide-1));[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===slide))};
- if(n>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches){slide=1;set();timer=setInterval(()=>{slide=(slide+1)%n;set()},SEC*1000)}
- else if(n>1){slide=1;set()}
+ const auto=!matchMedia('(prefers-reduced-motion:reduce)').matches,tmr=()=>{clearInterval(timer);if(auto)timer=setInterval(()=>{slide=(slide+1)%n;set()},SEC*1000)};
+ if(n>1){slide=1;set();tmr();canvasEl.tabIndex=0;canvasEl.setAttribute('role','button');canvasEl.setAttribute('aria-label','الصورة التالية (اضغط Enter)');
+  canvasEl.__next=()=>{slide=(slide+1)%n;set();tmr()}}
 }
 const _go=go;go=function(i){_go(i);showSlides()};
 let SEC=5;
@@ -644,49 +624,7 @@ async function applyStages(cfg){
 fetch('stages.json?v='+Date.now()).then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{PH=j||{};showSlides();
  return fetch(FS+'pages/qalafa-stages').then(r=>r.ok?r.json():null).then(d=>{const s=d&&d.fields&&d.fields.data&&d.fields.data.stringValue;if(s)return applyStages(JSON.parse(s))})}).catch(()=>{});
 
-/* ===== ranks ===== */
-const RANKS=[
- ['الأستاد','كبير القلاليف','المهندس والمصمم والمشرف العام؛ يحدد قياسات السفينة وتوازنها بالفطرة والخبرة، ويتعاقد مع التاجر أو النوخذة.'],
- ['المجدمي','نائب الأستاد','رئيس العمال الميداني؛ يوزّع المهام اليومية ويراقب دقة النجارة والتثبيت.'],
- ['القلاف','الحرفي المتمرس','ينحت بالجدوم، وينشر الألواح، ويركّب الأضلاع والألواح الخارجية.'],
- ['القلفاط','مختص الكلفات','يحشو الشقوق بخيوط القطن والزيت ويعزل بدن السفينة.'],
- ['التابع','المتدرب','يناول الأدوات ويجهّز المسامير ويشعل النار لتليين الألواح، ويتدرج في الصنعة.']];
-document.getElementById('rankList').innerHTML=RANKS.map(r=>`<div class="rank rv"><h3>${E(r[0])}</h3><em>${E(r[1])}</em><p>${E(r[2])}</p></div>`).join('');
-
-/* ===== tools ===== */
-const TOOLS={
- 'القطع والنحت':[['الجدوم (القدوم)','أداة تشبه الفأس الصغيرة لنحت الجذوع وتشكيل انحناءات الهيكل.'],['منشار الشراح','منشار كبير يعمل عليه شخصان لشق الجذوع إلى ألواح طويلة.'],['منشار التدوير','منشار رفيع لقص القطع الدائرية والمنحنية.'],['المناقر','أزاميل لحفر التجاويف وتجهيز أماكن الوصلات والمسامير؛ منها «الجبيب» و«منقر الكلفات».']],
- 'القياس والتوازن':[['الهندازة','أداة يضبط بها الأستاذ زاوية ميلان المقدمة والمؤخرة.'],['البلد (الشاقول)','خيط يتدلى منه ثقل معدني لضبط استقامة الهيكل.'],['المطمار','خيط مغموس بالمغرة يُضرب على الخشب لرسم خطوط القص.'],['الجوني','الزاوية لضبط استواء الهيكل.'],['القلم والمغر','جريدة نخل يخطط بها القلاف، ورمل أحمر من جزيرة أبو موسى.']],
- 'الثقب والتثبيت':[['المجدح (المقدح)','مثقاب يدوي يُدار بقوس خشبي ووتر جلدي؛ ومن المجادح التفشيت والتبليط والتيسيير والكوبار.'],['الشبا والكلبات','أدوات شد وضغط لإمساك الألواح أثناء التركيب.'],['المطارق','لدق المسامير الحديدية الطويلة، ومنها «المشلوخة».']],
- 'التنعيم والعزل':[['الرندة والمبرد','لقشط الزوائد وتسوية السطح الخارجي.'],['الجلامة ومطرقة الكلفات','لحشو خيوط القطن في الفواصل الضيقة بين الألواح.'],['المسن','لشحذ الأدوات.'],['الصيخ','لانحناء الأضلاع.']]};
-const tt=document.getElementById('toolTabs'),tg=document.getElementById('toolGrid');
-const groups=Object.keys(TOOLS);
-tt.innerHTML=['الكل',...groups].map((g,i)=>`<button type="button" aria-pressed="${i===0}">${E(g)}</button>`).join('');
-const showTools=g=>{const list=g==='الكل'?groups.flatMap(k=>TOOLS[k]):TOOLS[g];tg.innerHTML=list.map((t,i)=>`<div class="tool" style="animation-delay:${i*40}ms"><h3>${E(t[0])}</h3><p>${E(t[1])}</p></div>`).join('')};
-tt.onclick=e=>{const b=e.target.closest('button');if(!b)return;tt.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));showTools(b.textContent)};
-showTools('الكل');
-
-/* ===== ships ===== */
-const hull=(bow,stern,c)=>`<svg viewBox="0 0 240 110" aria-hidden="true"><path d="M10 92 Q120 100 230 92" stroke="#3ba3cf" stroke-width="3" fill="none" opacity=".5"/>${c}<path d="${bow}" fill="#9a6420"/><path d="${stern}" fill="none"/></svg>`;
-const SHIPS=[
- ['البوم','أضخم سفن النقل التجاري البعيد إلى الهند وشرق أفريقيا؛ مقدمته ومؤخرته مدببتان، وتبرز في مقدمته خشبة «الصاطور».','<path d="M120 10V62" stroke="#4a2e0a" stroke-width="3"/><path d="M122 14 Q170 40 168 62 L122 62Z" fill="#f6efe1" stroke="#cdbfa6"/>','M14 40 L56 62 H180 L222 40 L196 84 Q120 92 44 84 Z'],
- ['البغلة','سيدة السفن الكبيرة قديماً، بمؤخرة مربعة مزخرفة ثقيلة الحركة، اندثرت في النصف الأول من القرن العشرين.','<path d="M110 8V60M150 20V60" stroke="#4a2e0a" stroke-width="3"/><rect x="22" y="40" width="26" height="20" fill="#c99a4a" stroke="#6b4310"/>','M22 40 L22 84 Q120 92 200 84 L224 48 L190 60 H22 Z'],
- ['الجالبوت','سفينة الغوص على اللؤلؤ، بمقدمة عمودية مستقيمة ومؤخرة مربعة مزخرفة.','<path d="M120 14V62" stroke="#4a2e0a" stroke-width="3"/><path d="M122 18 Q160 42 160 62 L122 62Z" fill="#f6efe1" stroke="#cdbfa6"/>','M30 56 L30 84 Q120 92 210 84 L212 46 L200 62 H30 Z'],
- ['السنبوك','سفينة رشيقة للغوص والتجارة الساحلية، مقدمته انسيابية تشبه رقبة البجعة.','<path d="M115 16V62" stroke="#4a2e0a" stroke-width="3"/><path d="M117 20 Q155 44 154 62 L117 62Z" fill="#f6efe1" stroke="#cdbfa6"/>','M26 58 L36 84 Q120 92 196 84 Q226 70 218 34 Q214 56 196 62 H26 Z'],
- ['البتيل والبقارة','سفن رشيقة وسريعة للغوص والتجارة الساحلية.','<path d="M118 18V62" stroke="#4a2e0a" stroke-width="3"/>','M30 60 L40 84 Q120 90 200 84 L220 44 L196 62 H30 Z'],
- ['الشوعي والبانوش','قوارب متوسطة وصغيرة لصيد الأسماك ونقل الركاب والبضائع بين الجزر.','<path d="M120 28V64" stroke="#4a2e0a" stroke-width="3"/>','M50 64 L60 86 Q120 92 180 86 L200 58 L182 66 H50 Z']];
-document.getElementById('shipGrid').innerHTML=SHIPS.map(s=>`<div class="ship rv">${hull(s[3],'',s[2])}<h3>${E(s[0])}</h3><p>${E(s[1])}</p></div>`).join('');
-
-/* ===== glossary ===== */
-const GL=[['العمارة','ساحة بناء السفن وصيانتها على الساحل، والجمع عماير.'],['الأستاذ','كبير القلاليف ومهندس السفينة.'],['الأوشار','بناء سفينة جديدة.'],['العشار','إصلاح سفينة قديمة.'],['البيص','عارضة القاعدة السفلية للسفينة.'],['الميل والأستير','عمود المقدمة المائل وعمود المؤخرة.'],['الصدر والتفر','«الصدر» مقدمة السفينة، و«التفر» مؤخرتها.'],['الشلامين','أضلاع السفينة الداخلية المقوّسة، مفردها شلمان.'],['الفنّة','المساحة المرتفعة في مقدمة أو مؤخرة سطح السفينة.'],['الدقل','الصاري العمودي.'],['الفرمن','العارضة الأفقية للشراع.'],['السكان','دفة السفينة.'],['اليزوة','طاقم البحارة.'],['الكلفات','حشو الفواصل بين الألواح بالفتيل.'],['الفزعة','اليوم الذي يجتمع فيه الناس لكلفات السفينة.'],['الفتيل','خيوط القطن أو القنب التي تُحشى بين الألواح.'],['الصل','زيت تُطلى به السفينة (يختلف تعريفه بين المصادر).'],['الودك','دهن يُطلى به البدن.'],['الجرار','إنزال السفينة إلى البحر على الطعوم بصوت النهّام.'],['النهّام','قائد أهازيج العمل والبحر.'],['العدّة','أدوات القلاف.'],['الجفير والزنبيل','ما تُحفظ فيه عدّة القلاف.']];
-const gl=document.getElementById('glossList'),q=document.getElementById('q'),em=document.getElementById('empty');
-const norm=s=>s.replace(/[ًٌٍَُِّْ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
-const drawG=()=>{const v=norm(q.value.trim());const l=GL.filter(g=>!v||norm(g[0]+' '+g[1]).includes(v));gl.innerHTML=l.map(g=>`<div class="term"><b>${E(g[0])}</b><p>${E(g[1])}</p></div>`).join('');em.hidden=!!l.length};
-q.oninput=drawG;drawG();
-
-/* ===== families ===== */
-const FAM=['التيتون','آل نوح','مرهون','القلاف (الراس رماني)','الأستاذ','النشيط','النشابة','آل رحمة','العفو','الستراوي','حيدر','حمّاد','السندي','أبوعلي','السِكْري','الحواج','درويش','الإسكافي'];
-document.getElementById('famList').innerHTML=FAM.map((f,i)=>`<span class="${i<7?'k':''}">${E(f)}</span>`).join('');
+/* ranks, tools, woods, ships, glossary, life, story, people, families: sections.js */
 
 /* ===== conflicts ===== */
 const CF=[['يُسمى إنزال السفينة «الدشّة».','يُسمى «الجرار»، ولم يُعثر لـ«الدشة» على مصدر بحريني.'],['«المجدمي» نائب الأستاد.','لم يُعثر لمصطلح «المجدمي» ولا «الخن» على مصدر بحريني.'],['«الصل» زيت كبد سمك القرش، و«الشونة» خليط من الجير والشحم.','«الصل» زيت من أكباد الدلفين أو الأسماك، و«الشونة» خط عند حد الماء يُدهن ما تحته بالودك.'],['عدد العماير قرابة 75 عمارة.','نحو 75 ورشة، ومصدره مدونة إلكترونية.']];
