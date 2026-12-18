@@ -84,7 +84,7 @@
     vars.forEach(function(v){document.documentElement.style.removeProperty(v.n)});
     document.body.style.zoom='';missing=[];
   }
-  function styleIt(el,e){if(e.fs)el.style.fontSize=(+e.fs)+'px';if(e.c)el.style.color=e.c;if(e.bg)el.style.background=e.bg}
+  function styleIt(el,e){if(e.fs)el.style.fontSize=(+e.fs)+'px';if(e.c)el.style.color=e.c;if(e.bg){el.style.background=e.bg;if(!el.style.borderRadius)el.style.borderRadius='6px';if(!el.style.padding)el.style.padding='2px 6px'}if(e.fw)el.style.fontWeight=e.fw;if(e.ta)el.style.textAlign=e.ta}
   var TAGS={p:1,h2:1,h3:1,h4:1,li:1,blockquote:1};
   // بطاقة فيها أجزاء منسّقة (منطقة، اسم، نبذة): لا يُستبدل نصها كله حتى لا تضيع التنسيقات
   function structured(el){return /^(BUTTON|A)$/.test(el.tagName)&&!!el.querySelector('b,strong,em,small,span,i,img,svg')&&[].some.call(el.children,function(c){return (c.textContent||'').trim().length>0})}

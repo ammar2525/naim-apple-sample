@@ -36,6 +36,15 @@
    '#cms-bar .cms-m{color:#4d6577;font-size:13.5px;padding:0 2px}'+
    '#cms-bar .cms-n{background:#fff3d6;color:#8a5a16;border-radius:999px;padding:2px 9px;font-size:13px;font-weight:700}'+
    '@media(max-width:700px){#cms-bar{left:8px;right:8px;width:auto;transform:none;gap:6px}#cms-bar .cms-m{flex-basis:100%;text-align:center;order:-1}}'+
+   '#cms-bar .cms-st{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;border-top:1px solid #d7ecf8;padding-top:7px;margin-top:1px}'+
+   '#cms-bar .cms-st .cms-l{font-size:12.5px;color:#4d6577;padding:0 2px 0 4px}'+
+   '#cms-bar .cms-st .cms-g{display:inline-flex;align-items:center;gap:3px;background:#f3f9fd;border-radius:10px;padding:3px}'+
+   '#cms-bar .cms-st button{padding:5px 9px;min-width:32px;font-weight:700}'+
+   '#cms-bar .cms-st button[aria-pressed=true]{background:#0597d8;color:#fff}'+
+   '#cms-bar .cms-sw{width:24px!important;min-width:24px!important;height:24px;padding:0!important;border-radius:50%!important;border:2px solid #fff!important;box-shadow:0 0 0 1px rgba(0,0,0,.18)!important}'+
+   '#cms-bar .cms-sw[aria-pressed=true]{box-shadow:0 0 0 2px #0597d8!important}'+
+   '#cms-bar .cms-st input[type=color]{width:28px;height:26px;padding:0;border:0;background:none;cursor:pointer}'+
+   '#cms-bar .cms-st .cms-sz{min-width:42px;text-align:center;font-size:12.5px;color:#10283a}'+
    '#cms-toast{position:fixed;left:50%;top:78px;transform:translateX(-50%);z-index:2147483001;direction:rtl;background:#1d1d1f;color:#fff;padding:10px 16px;border-radius:12px;font:500 14px/1.5 Tahoma,sans-serif;max-width:90vw;text-align:center}';
   document.head.appendChild(css);
 
@@ -55,11 +64,48 @@
       '<button type="button" class="cms-p" data-s '+(n?'':'disabled')+'>'+(isAdmin()?'نشر التعديلات':'إرسال للاعتماد')+'</button>'+
       '<button type="button" data-u '+(n?'':'disabled')+'>إلغاء التعديلات</button>'+
       '<a href="'+PANEL+'?edit='+encodeURIComponent(C.base)+'">لوحة التحكم</a>'+
-      '<button type="button" data-x>خروج ✕</button>';
+      '<button type="button" data-x>خروج ✕</button>'+stRow();
     [].forEach.call(bar.querySelectorAll('[data-m]'),function(b){b.onclick=function(){setMode(b.getAttribute('data-m'))}});
     bar.querySelector('[data-s]').onclick=save;
     bar.querySelector('[data-u]').onclick=function(){if(!confirm('إلغاء كل التعديلات التي لم تُنشر في هذه الصفحة؟'))return;finish();revert();marks();drawBar()};
     bar.querySelector('[data-x]').onclick=close;
+    bindSt();
+  }
+
+  /* ---------- خصائص النص: الحجم واللون والخلفية والعريض والمحاذاة ---------- */
+  var TX=['#1d1d1f','#ffffff','#b8862b','#0e7c86','#1f5fad','#3f8f3a','#c0392b','#6d4c9f'];
+  var BG=['#fff3d6','#e6f3fb','#e8f5e1','#fdecea','#1d1d1f','#0f4c4a'];
+  function curEdit(){if(!cur)return null;var k=cur.__k;if(!k||k.indexOf('add:')===0)return null;return draft.edits&&draft.edits[k]||{}}
+  function stRow(){
+    if(!cur||mode!=='edit')return '';
+    var e=curEdit();if(!e)return '<div class="cms-st"><span class="cms-l">خصائص النص متاحة للنصوص الأصلية في الصفحة</span></div>';
+    var fs=e.fs?(+e.fs):Math.round(parseFloat(getComputedStyle(cur).fontSize)||16);
+    var sw=function(list,key,cur0){return list.map(function(c){return '<button type="button" class="cms-sw" data-st="'+key+'" data-v="'+c+'" title="'+c+'" aria-label="'+(key==='c'?'لون النص ':'لون الخلفية ')+c+'" aria-pressed="'+((cur0||'').toLowerCase()===c)+'" style="background:'+c+'"></button>'}).join('')};
+    var al=function(v,t,i){return '<button type="button" data-st="ta" data-v="'+v+'" aria-label="محاذاة '+t+'" aria-pressed="'+(e.ta===v)+'">'+i+'</button>'};
+    return '<div class="cms-st" role="group" aria-label="خصائص النص">'+
+      '<span class="cms-g"><span class="cms-l">الحجم</span><button type="button" data-st="fs" data-v="-2" aria-label="تصغير الخط">أ−</button><span class="cms-sz">'+fs+'px</span><button type="button" data-st="fs" data-v="2" aria-label="تكبير الخط">أ+</button></span>'+
+      '<span class="cms-g"><button type="button" data-st="fw" data-v="700" aria-pressed="'+(String(e.fw)==='700')+'" aria-label="خط عريض" style="font-weight:900">ع</button></span>'+
+      '<span class="cms-g"><span class="cms-l">المحاذاة</span>'+al('right','يمين','⇥')+al('center','وسط','≡')+al('left','يسار','⇤')+'</span>'+
+      '<span class="cms-g"><span class="cms-l">اللون</span>'+sw(TX,'c',e.c)+'<input type="color" data-stc="c" aria-label="لون نص آخر" value="'+(e.c||'#1d1d1f')+'"></span>'+
+      '<span class="cms-g"><span class="cms-l">الخلفية</span>'+sw(BG,'bg',e.bg)+'<input type="color" data-stc="bg" aria-label="لون خلفية آخر" value="'+(e.bg||'#fff3d6')+'"></span>'+
+      '<button type="button" data-st="reset" aria-label="إزالة التنسيق">↺ بلا تنسيق</button>'+
+    '</div>';
+  }
+  function bindSt(){
+    [].forEach.call(bar.querySelectorAll('[data-st]'),function(b){b.onmousedown=function(ev){ev.preventDefault()};b.onclick=function(){setSt(b.getAttribute('data-st'),b.getAttribute('data-v'))}});
+    [].forEach.call(bar.querySelectorAll('[data-stc]'),function(i){i.oninput=function(){var k=i.getAttribute('data-stc'),e=curEdit()||{};if(String(e[k]||'').toLowerCase()!==i.value.toLowerCase())setSt(k,i.value)}});
+  }
+  function paint(el,e){el.style.fontSize=e.fs?(+e.fs)+'px':'';el.style.color=e.c||'';el.style.background=e.bg||'';el.style.fontWeight=e.fw||'';el.style.textAlign=e.ta||'';
+    if(e.bg){el.style.borderRadius=el.style.borderRadius||'6px';el.style.padding=el.style.padding||'2px 6px'}}
+  function setSt(prop,v){
+    if(!cur)return;var k=cur.__k,it=C.item(k);if(!k||k.indexOf('add:')===0)return;
+    draft=norm(draft);var e=draft.edits[k]?clone(draft.edits[k]):{o:it?it.o:''};
+    if(prop==='reset'){delete e.fs;delete e.c;delete e.bg;delete e.fw;delete e.ta;cur.style.borderRadius='';cur.style.padding=''}
+    else if(prop==='fs'){var base=e.fs?(+e.fs):Math.round(parseFloat(getComputedStyle(cur).fontSize)||16);e.fs=Math.max(10,Math.min(80,base+(+v)))}
+    else{if(String(e[prop]||'').toLowerCase()===String(v).toLowerCase())delete e[prop];else e[prop]=v}
+    paint(cur,e);
+    if(!('t' in e)&&!e.fs&&!e.c&&!e.bg&&!e.fw&&!e.ta&&!e.del&&!e.img)delete draft.edits[k];else draft.edits[k]=e;
+    drawBar();
   }
   function setMode(m){finish();mode=m;document.documentElement.classList.toggle('cms-inline',m==='edit');clearHov();drawBar()}
 
@@ -81,11 +127,12 @@
   }
   function block(e){if(on&&mode==='edit'&&!(e.target.closest&&e.target.closest('[data-cms-ui],#cms-fab'))&&!(cur&&cur.contains(e.target))&&C.cand(e.target)){e.preventDefault();e.stopPropagation()}}
   function begin(el,k){
-    finish();clearHov();cur=el;cur.__k=k;before=el.textContent;if(!orig.has(el))orig.set(el,el.innerHTML);
+    finish();clearHov();cur=el;cur.__k=k;before=el.textContent;if(!orig.has(el)){orig.set(el,el.innerHTML);el.__cmsCss=el.style.cssText}
     try{el.contentEditable='plaintext-only';if(el.contentEditable!=='plaintext-only')el.contentEditable='true'}catch(x){el.contentEditable='true'}
     el.classList.add('cms-editing');el.setAttribute('spellcheck','false');el.focus();
     var r=document.createRange();r.selectNodeContents(el);r.collapse(false);var s=getSelection();s.removeAllRanges();s.addRange(r);
     el.addEventListener('keydown',keys);el.addEventListener('keyup',stopKey);el.addEventListener('paste',paste);el.addEventListener('input',input);
+    drawBar();
   }
   function keys(e){e.stopPropagation();if(e.key==='Escape'){e.preventDefault();cur.textContent=before;input();finish()}else if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();finish()}}
   function stopKey(e){e.stopPropagation();if(e.key===' ')e.preventDefault()}
@@ -95,16 +142,16 @@
     if(k.indexOf('add:')===0){var id=k.slice(4);if(draft.adds[id])draft.adds[id].t=t}
     else{var e=draft.edits[k]?clone(draft.edits[k]):{o:it?it.o:''};
       if(it&&t===norm1(it.full!=null?it.full:it.x))delete e.t;else e.t=t;
-      if(!('t' in e)&&!e.fs&&!e.c&&!e.bg&&!e.del&&!e.img)delete draft.edits[k];else draft.edits[k]=e}
+      if(!('t' in e)&&!e.fs&&!e.c&&!e.bg&&!e.fw&&!e.ta&&!e.del&&!e.img)delete draft.edits[k];else draft.edits[k]=e}
     drawBar();
   }
   function finish(){
     if(!cur)return;var el=cur;cur=null;
     el.removeAttribute('contenteditable');el.removeAttribute('spellcheck');el.classList.remove('cms-editing');
     el.removeEventListener('keydown',keys);el.removeEventListener('keyup',stopKey);el.removeEventListener('paste',paste);el.removeEventListener('input',input);
-    marks();
+    marks();if(bar&&on&&ready)drawBar();
   }
-  function revert(){orig.forEach(function(h,el){el.innerHTML=h});orig.clear();draft=clone(pub);C.apply(draft)}
+  function revert(){orig.forEach(function(h,el){el.innerHTML=h;if(el.__cmsCss!=null)el.style.cssText=el.__cmsCss});orig.clear();draft=clone(pub);C.apply(draft)}
   function marks(){var d=norm(draft),p=norm(pub);[].forEach.call(document.querySelectorAll('.cms-changed'),function(x){x.classList.remove('cms-changed')});
     [].forEach.call(document.querySelectorAll('body *'),function(x){var k=x.closest('[data-cms-ui]')?null:C.keyOf(x);if(!k||k.indexOf('add:')===0)return;if(JSON.stringify(d.edits[k])!==JSON.stringify(p.edits[k]))x.classList.add('cms-changed')})}
 
