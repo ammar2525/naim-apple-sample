@@ -266,7 +266,7 @@ let C,D,F;try{[C,D,F]=await Promise.all([NA.load('content.json'),NA.load('ch6.js
 NA.apply(C.texts);
 const nz=n=>String(n||'').replace(/^آل\s+/,'').trim();const FM=new Map();
 (D.axes||[]).slice(0,2).forEach(a=>(a.entries||[]).forEach(e=>{if(!('region' in e))return;const k=nz(e.name);const o=FM.get(k);if(!o)FM.set(k,{key:k,name:e.name,region:e.region||''});else if(!o.region&&e.region)o.region=e.region}));
-const key=new URLSearchParams(location.search).get('f')||'';const fam=FM.get(key)||{key,name:key,region:''};
+const key=new URLSearchParams(location.search).get('f')||'';document.body.setAttribute('data-cms-ctx','fam:'+key);const fam=FM.get(key)||{key,name:key,region:''};
 F.items=F.items||{};const it=F.items[key]||(F.items[key]={a:[]});
 const rg=fam.region||'';document.body.style.setProperty('--c',RC[rg]);
 document.getElementById('fname').textContent=fam.name||'عائلة';document.getElementById('navT').textContent=fam.name||'';document.title=(fam.name||'')+' · العوائل والأسر · مركز النعيم الثقافي والتراثي';
@@ -304,6 +304,6 @@ NA.init();
 })();
 </script>
 <script>document.querySelectorAll('a.back').forEach(a=>a.addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}}))</script>
-<script src="panel/cms.js?v=9" data-site="family" data-site-param="f"></script>
+<script src="panel/cms.js?v=10" data-site="family" data-site-param="f"></script>
 </body>
 </html>

@@ -10,6 +10,11 @@
   var PARAM=S&&S.getAttribute('data-site-param');
   if(PARAM){var pv=new URLSearchParams(location.search).get(PARAM)||'';SITE=SITE+'-'+hid(pv)}
   function hid(x){var h=5381;for(var i=0;i<x.length;i++)h=((h*33)^x.charCodeAt(i))>>>0;return h.toString(36)}
+  // سياق النص (أي نافذة أو قسم هو فيه): حتى لا يغيّر تعديلُ فقرةٍ فقرةً مطابقة لها في نافذة أخرى
+  function ctxOf(el){if(!el.closest)return '';var c=el.closest('[data-cms-ctx]');if(c)return c.getAttribute('data-cms-ctx');var i=el.closest('[id]:not(html):not(body)');return i?'#'+i.id:''}
+  // تعديلات قديمة حُفظت قبل إضافة السياق، وتخص نافذة واحدة فقط
+  var PINS={naim:{'p:dbz6sbb':'read:about','p:d1sx2zzx':'read:about','p:dipzwej':'read:about','p:d3wwdbz':'read:about'}};
+  function legacyOk(lk,el){var p=(PINS[SITE]||{})[lk];return !p||ctxOf(el)===p}
   var EDIT=window.name==='cms-preview';
   var SEL='h1,h2,h3,h4,h5,h6,p,li,blockquote,figcaption,dt,dd,th,td,summary,a,button';
   var ready=false,queued=null,byTag={},keyOf=new Map(),vars=[],touched=new Map(),addNodes={},missing=[],pick=true,selKey=null;
@@ -112,12 +117,13 @@
     anchor.after(n);addNodes[id]=n;return n}
   // تطبيق التعديلات على عنصر ظهر بعد التحميل
   function applyDyn(el,k){
-    var E=cur.edits||{},A=cur.adds||{},e=E[k];
+    var E=cur.edits||{},A=cur.adds||{},lk=el.__cmsLegacy,e=(lk===k&&E[k]&&!legacyOk(k,el))?null:E[k];
+    if(!e&&lk&&lk!==k&&E[lk]&&legacyOk(lk,el))e=E[lk];
     if(!e){ // عنصر أُعيد رسمه بعد التحميل: يأخذ تعديله المحفوظ بمفتاحه الأصلي إن اختفى العنصر الأصلي
       var o=fp(el);Object.keys(E).some(function(x){if(isDyn(x)||!E[x]||E[x].o!==o)return false;var p=x.split(':'),old=(byTag[p[0]]||[])[+p[1]];if(old&&old.isConnected)return false;e=E[x];return true})}
     if(e)editEl(el,e);
     Object.keys(A).forEach(function(id){var a=A[id];if(!a)return;var after=a.after||'';
-      if(after===k){var n=addAfter(id,a,el);Object.keys(A).filter(function(j){return A[j]&&A[j].after==='add:'+id}).forEach(function(j){addAfter(j,A[j],n)})}})}
+      if(after===k||(lk&&lk!==k&&after===lk&&legacyOk(lk,el)&&!Object.keys(A).some(function(j){return A[j]&&A[j].after===k}))){var n=addAfter(id,a,el);Object.keys(A).filter(function(j){return A[j]&&A[j].after==='add:'+id}).forEach(function(j){addAfter(j,A[j],n)})}})}
   function apply(data){
     if(!ready){queued=data||{};return}
     selfMut++;reset();data=data||{};
@@ -126,7 +132,7 @@
     Object.keys(A).forEach(function(id){var a=A[id];if(a&&(a.after||'').indexOf('add:')!==0)pre[id]=find(a.after||'',a.o)});
     var els={};Object.keys(E).forEach(function(k){els[k]=isDyn(k)?dynLive(k):find(k,(E[k]||{}).o)});
     Object.keys(E).forEach(function(k){var e=E[k]||{},el=els[k];
-      if(isDyn(k)){el.forEach(function(x){editEl(x,e)});return}
+      if(isDyn(k)){el.forEach(function(x){var own=dynKeyOf.get(x);if(own!==k&&E[own])return;if(x.__cmsLegacy===k&&!legacyOk(k,x))return;editEl(x,e)});return}
       if(!el){missing.push(k);return}
       editEl(el,e)});
     Object.keys(A).map(function(id){return [id,A[id]]}).filter(function(x){return x[1]}).sort(function(a,b){return (a[1].at||0)-(b[1].at||0)}).forEach(function(x){
@@ -170,8 +176,8 @@
   var pend=new Set(),pendT=null,idxT=null;
   function flush(){pendT=null;var roots=Array.from(pend);pend.clear();var added=false;selfMut++;
     try{roots.forEach(function(r){collect(r).forEach(function(el){if(known(el))return;
-      var full=(el.textContent||'').replace(/\s+/g,' ').trim(),k=el.tagName.toLowerCase()+':d'+hid(full.slice(0,4000));
-      dynKeyOf.set(el,k);(dynEls[k]=dynEls[k]||[]).push(el);
+      var full=(el.textContent||'').replace(/\s+/g,' ').trim(),tg=el.tagName.toLowerCase(),lk=tg+':d'+hid(full.slice(0,4000)),cx=ctxOf(el),k=cx?tg+':d'+hid(cx+'|'+full.slice(0,4000)):lk;
+      el.__cmsLegacy=lk;dynKeyOf.set(el,k);(dynEls[k]=dynEls[k]||[]).push(el);if(lk!==k)(dynEls[lk]=dynEls[lk]||[]).push(el);
       if(!dynItems[k]){dynItems[k]=itemOf(el,k);dynOrder.push(k);added=true}
       applyDyn(el,k);
       if(EDIT&&selKey===k)el.classList.add('cms-sel')})})}catch(e){}
