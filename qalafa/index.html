@@ -106,6 +106,16 @@ a{color:inherit}
 .nav2 button{padding:10px 20px;border-radius:999px;background:var(--teak);color:#fff;font-weight:700}
 .nav2 button.sec2{background:var(--card,#fff);color:var(--teak-t,var(--teak))}
 .nav2 button:disabled{opacity:.35;cursor:default}
+.canvas{position:relative}
+.canvas .ph{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;pointer-events:none;margin:0}
+.canvas .ph.on{opacity:1}
+.canvas .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.canvas .ph figcaption{position:absolute;inset:auto 0 0 0;padding:18px 14px 10px;font-size:12px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.canvas .dots{position:absolute;top:10px;left:12px;display:flex;gap:5px;z-index:2}
+.canvas .dots i{width:7px;height:7px;border-radius:50%;background:#fff;opacity:.55;box-shadow:0 0 0 1px rgba(0,0,0,.25);transition:.3s}
+.canvas .dots i.on{opacity:1;transform:scale(1.25)}
+@media(prefers-reduced-motion:reduce){.canvas .ph{transition:none}}
+.stg-admin{margin-top:14px;padding:9px 18px;border-radius:999px;background:#0f4c4a;color:#fff;font-weight:700;font-size:14px}
 @media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
 
 /* ranks */
@@ -373,9 +383,10 @@ footer{padding:36px 0;font-size:13px}
     <span class="kick">بناء السفينة</span>
     <h2 class="h2">سبع مراحل من الجذع إلى البحر</h2>
     <p class="lead">اضغط على المراحل وشاهد السفينة تُبنى قطعة قطعة.</p>
+    <button type="button" class="stg-admin" data-admin-only onclick="openStagesAdmin()">⚙ إدارة صور ومحتوى المراحل</button>
   </div>
   <div class="wrap stage">
-    <div class="canvas rv"><svg viewBox="0 0 600 320" id="ship" aria-label="رسم توضيحي لمراحل بناء السفينة"></svg></div>
+    <div class="canvas rv" id="canvas"><svg viewBox="0 0 600 320" id="ship" aria-label="رسم توضيحي لمراحل بناء السفينة"></svg><div id="phs"></div><div class="dots" id="dots"></div></div>
     <div class="info rv">
       <div class="num" id="sNum">المرحلة 1 من 7</div>
       <h3 id="sTitle"></h3>
@@ -537,7 +548,7 @@ footer{padding:36px 0;font-size:13px}
 const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ===== builder ===== */
-const STEPS=[
+let STEPS=[
  ['مدّ البيص','اختيار جذع الساج الضخم وتثبيته أفقياً ليكون قاعدة السفينة وعمودها الفقري.'],
  ['الميل والأستير','تثبيت عمود المقدمة المائل (الميل) وعمود المؤخرة (الأستير) وضبط زواياهما بدقة بالهندازة والبلد.'],
  ['الشلامين','تثبيت الأضلاع المقوّسة على جانبي البيص بمسافات متساوية، فيتشكل القفص الهيكلي للسفينة.'],
@@ -584,7 +595,7 @@ const parts=[...svg.querySelectorAll('.part')];
 const steps=document.getElementById('steps');
 steps.innerHTML=STEPS.map((s,i)=>`<button type="button" aria-label="${E(s[0])}" data-i="${i}">${i+1}</button>`).join('');
 let cur=0;
-function go(i){
+var go=function(i){
  cur=Math.max(0,Math.min(6,i));
  parts.forEach(p=>{const s=+p.dataset.s;p.classList.toggle('on',s<=cur&&!(s===2&&cur>2))});
  document.getElementById('sea').setAttribute('transform',cur===6?'translate(0,0)':'translate(0,140)');
@@ -600,6 +611,38 @@ const prev=document.getElementById('prev'),next=document.getElementById('next');
 prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);
 steps.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
 go(0);
+
+/* stage photos: qalafa/stages.json -> {"1":[{"src":"img/stages/1-1.webp","cap":"..."}],...}; rotate every 5s */
+let PH={},slide=0,timer=null;
+const phs=document.getElementById('phs'),dots=document.getElementById('dots');
+function showSlides(){
+ clearInterval(timer);slide=0;
+ const list=(PH[cur+1]||[]).filter(x=>x&&x.src);
+ phs.innerHTML=list.map(x=>`<figure class="ph"><img src="${E(x.src)}" alt="${E(x.cap||STEPS[cur][0])}" loading="lazy">${x.cap?`<figcaption>${E(x.cap)}</figcaption>`:''}</figure>`).join('');
+ const n=list.length+(list.length?1:0); // drawing + photos
+ dots.innerHTML=n>1?Array.from({length:n},(_,k)=>`<i class="${k?'':'on'}"></i>`).join(''):'';
+ const figs=[...phs.children];
+ const set=()=>{figs.forEach((f,k)=>f.classList.toggle('on',k===slide-1));[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===slide))};
+ if(n>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches){slide=1;set();timer=setInterval(()=>{slide=(slide+1)%n;set()},SEC*1000)}
+ else if(n>1){slide=1;set()}
+}
+const _go=go;go=function(i){_go(i);showSlides()};
+let SEC=5;
+/* photos/captions/titles saved from the stages controller (Firestore pages/qalafa-stages); repo stages.json is the fallback */
+const FS='https://firestore.googleapis.com/v1/projects/naim-panel/databases/(default)/documents/';
+const imgCache={};
+const imgURL=id=>imgCache[id]||(imgCache[id]=fetch(FS+'images/'+encodeURIComponent(id)).then(r=>r.ok?r.json():null).then(d=>d&&d.fields&&d.fields.data?d.fields.data.stringValue:'').catch(()=>''));
+window.__qalafaStages={get:()=>({steps:STEPS,ph:PH,sec:SEC}),set:applyStages,imgURL};
+async function applyStages(cfg){
+ if(!cfg)return;
+ if(Array.isArray(cfg.steps))cfg.steps.forEach((x,i)=>{if(STEPS[i]&&x){if(x.t)STEPS[i][0]=x.t;if(x.x)STEPS[i][1]=x.x}});
+ if(+cfg.sec>=2)SEC=+cfg.sec;
+ if(cfg.ph){const out={};for(const k of Object.keys(cfg.ph)){out[k]=await Promise.all((cfg.ph[k]||[]).map(async x=>x.img?{src:x.src||await imgURL(x.img),cap:x.cap||'',img:x.img}:x))}PH=out}
+ steps.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-label',STEPS[k][0]));
+ go(cur);
+}
+fetch('stages.json?v='+Date.now()).then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{PH=j||{};showSlides();
+ return fetch(FS+'pages/qalafa-stages').then(r=>r.ok?r.json():null).then(d=>{const s=d&&d.fields&&d.fields.data&&d.fields.data.stringValue;if(s)return applyStages(JSON.parse(s))})}).catch(()=>{});
 
 /* ===== ranks ===== */
 const RANKS=[
@@ -680,5 +723,7 @@ links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));s&&spy.
 })();
 </script>
 <script src="../panel/cms.js?v=10" data-site="qalafa"></script>
+<script>function openStagesAdmin(){if(window.__stagesAdmin)return window.__stagesAdmin();const x=document.createElement('script');x.src='stages-admin.js?v='+Math.floor(Date.now()/60000);x.onload=()=>window.__stagesAdmin&&window.__stagesAdmin();document.head.appendChild(x)}
+if(/[?&]admin=stages\b/.test(location.search))addEventListener('load',()=>setTimeout(openStagesAdmin,400));</script>
 </body>
 </html>
