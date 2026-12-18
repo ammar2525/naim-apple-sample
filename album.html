@@ -291,6 +291,6 @@ addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||typeof e.
 })();
 </script>
 <script>document.querySelectorAll('a.back').forEach(a=>a.addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}}))</script>
-<script src="panel/cms.js?v=8" data-site="album"></script>
+<script src="panel/cms.js?v=9" data-site="album"></script>
 </body>
 </html>
