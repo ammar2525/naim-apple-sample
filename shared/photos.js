@@ -12,13 +12,13 @@ var SEC=5,SP={},CP={},GALS=new Set(),tick=null,cache={};
 function E(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 
 var css=document.createElement('style');
-css.textContent='q-gal{display:block;position:relative;overflow:hidden;border-radius:14px;aspect-ratio:16/10;margin:0 0 12px;background:rgba(0,0,0,.08);width:100%;flex:0 0 100%;grid-column:1/-1;text-align:start}'+
+css.textContent='q-gal{display:block;position:relative;overflow:hidden;border-radius:14px;aspect-ratio:16/10;margin:0 0 12px;background:rgba(0,0,0,.08);width:100%;max-height:340px;flex:0 0 100%;grid-column:1/-1;text-align:start}'+
 'q-gal[role=button]{cursor:pointer}q-gal:focus-visible{outline:3px solid #e0b765;outline-offset:3px}'+
 'q-gal figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1s ease;padding:0;background:none;border:0;border-radius:0}q-gal figure.on{opacity:1}'+
 'q-gal img{width:100%;height:100%;object-fit:cover;display:block}'+
 'q-gal figcaption{position:absolute;inset:auto 0 0 0;padding:16px 12px 8px;font-size:12px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6));line-height:1.5}'+
 'q-dots{position:absolute;top:8px;left:10px;display:flex;gap:4px;z-index:2}q-dots i{width:6px;height:6px;border-radius:50%;background:#fff;opacity:.55;box-shadow:0 0 0 1px rgba(0,0,0,.25);transition:.3s}q-dots i.on{opacity:1;transform:scale(1.3)}'+
-'q-gal.big{aspect-ratio:16/7;border-radius:24px;margin:30px 0 0;box-shadow:0 20px 50px rgba(0,0,0,.16)}q-gal.big figcaption{font-size:13px;padding:22px 18px 12px}'+
+'q-gal.big{aspect-ratio:16/7;max-height:520px;border-radius:24px;margin:30px 0 0;box-shadow:0 20px 50px rgba(0,0,0,.16)}q-gal.big figcaption{font-size:13px;padding:22px 18px 12px}'+
 '@media(max-width:700px){q-gal.big{aspect-ratio:16/10}}.has-qg{flex-wrap:wrap}'+
 '.qp-admin{margin-top:14px;padding:8px 16px;border-radius:999px;background:#0f4c4a;color:#fff;font-weight:700;font-size:13.5px;border:0;cursor:pointer;font-family:inherit}'+
 '@media(prefers-reduced-motion:reduce){q-gal figure{transition:none}}';
@@ -59,7 +59,7 @@ function cards(){
 function virtKey(sel,v,el){var s=el.closest('section[id]'),t=document.querySelector(v.key);return s&&t?s.id+'|'+t.textContent.replace(/\s+/g,' ').trim().slice(0,60):null}
 function virtList(){
   var out=[];Object.keys(VIRT).forEach(function(sel){var v=VIRT[sel],el=document.querySelector(sel);if(!el)return;var s=el.closest('section[id]');if(!s)return;
-    var seen={};document.querySelectorAll(v.list).forEach(function(b){var t=b.textContent.replace(/\s+/g,' ').trim().slice(0,60);if(!t||seen[t])return;seen[t]=1;out.push({key:s.id+'|'+t,label:t,sec:s.id,virt:1})})});
+    var seen={};(v.names?v.names.map(function(n){return {textContent:n}}):[].slice.call(document.querySelectorAll(v.list))).forEach(function(b){var t=b.textContent.replace(/\s+/g,' ').trim().slice(0,60);if(!t||seen[t])return;seen[t]=1;out.push({key:s.id+'|'+t,label:t,sec:s.id,virt:1})})});
   return out;
 }
 
@@ -118,6 +118,8 @@ window.openPhotosAdmin=function(id){
   if(window.__photosAdmin)return go();
   var x=document.createElement('script');x.src=BASE+'photos-admin.js?v='+Math.floor(Date.now()/60000);x.onload=go;document.head.appendChild(x);
 };
+function buttons(){sections().forEach(function(s){var h=head(s);if(!h||h.querySelector('.qp-admin'))return;var b=document.createElement('button');b.type='button';b.className='qp-admin';b.setAttribute('data-admin-only','');b.setAttribute('data-cms-ui','');b.textContent='⚙ إدارة صور هذا القسم';b.onclick=function(){openPhotosAdmin(s.id)};h.appendChild(b)})}
+buttons(); /* قبل cms.js حتى يتعرّف على أزرار المدير */
 function boot(){paint();fetch(FS+'pages/'+DOC).then(function(r){return r.ok?r.json():null}).then(function(d){var s=d&&d.fields&&d.fields.data&&d.fields.data.stringValue;if(s)return apply(JSON.parse(s))}).catch(function(){});
   var m=location.search.match(/[?&]admin=photos(?::|%3A)?([\w-]*)/);if(m)setTimeout(function(){openPhotosAdmin(m[1]||'')},500)}
 if(document.readyState==='complete')boot();else addEventListener('load',boot);
