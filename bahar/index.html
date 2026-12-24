@@ -582,7 +582,7 @@ $('levels').innerHTML=LV.map((l,i)=>`<div class="lv" style="--c:${l[2]}"><b>${i+
 const GR=[['#8a5a2b','#471C03'],['#1b5274','#0d2a3f'],['#2b8bb8','#123a55'],['#c79a4a','#8a5a16'],['#a0453a','#5e1f17'],['#6D4C9F','#3c2763'],['#5d6b75','#2c343a']];
 const ORD=['الباب الأول','الباب الثاني','الباب الثالث','الباب الرابع','الباب الخامس','الباب السادس','الباب السابع'];
 $('chs').innerHTML=CH.map((c,i)=>{const [k,t]=c.t.split(': ');const body=c.subs.length?`<div class="subs">${c.subs.map(s=>`<div class="sub"><h4>${esc(s.t)}</h4><p>${esc(s.x)}</p></div>`).join('')}</div>`:`<p>${esc(c.intro[0])}</p><ul>${c.intro.slice(1).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
- const outs=c.out?`<div class="outs"><b>المخرجات المقترحة:</b> <small class="oh">اضغط على أي مخرج لتشارك فيه برواية أو صورة أو وثيقة.</small><br>${c.out.split('؛').map(x=>{const o=x.trim().replace(/\.$/,'');return `<button type="button" class="outb" data-ch="${i}" data-o="${esc(o)}" title="شارك في: ${esc(o)}">${esc(o)} <i aria-hidden="true">＋</i></button>`}).join('')}</div>`:'';
+ const outs=c.out?`<div class="outs"><b>المخرجات المقترحة:</b> <small class="oh">اضغط على أي مخرج لتقرأ مواضيعه وتشوف صوره، أو تشارك فيه برواية أو صورة أو وثيقة.</small><br>${c.out.split('؛').map(x=>{const o=x.trim().replace(/\.$/,'');return `<button type="button" class="outb" data-ch="${i}" data-o="${esc(o)}" title="شارك في: ${esc(o)}">${esc(o)} <i aria-hidden="true">＋</i></button>`}).join('')}</div>`:'';
  return `<details class="ch rv" id="sea${i+1}" style="--c1:${GR[i][0]};--c2:${GR[i][1]}"><summary><span class="n">${i+1}</span><span><small>${k}</small><h3>${esc(t)}</h3></span><span class="pl" aria-hidden="true">+</span></summary><div class="bd">${body}${outs}</div></details>`}).join('');
 if(/^#sea\d$/.test(location.hash)){const d=document.querySelector(location.hash);if(d)d.open=true}
 addEventListener('hashchange',()=>{if(/^#sea\d$/.test(location.hash)){const d=document.querySelector(location.hash);if(d){d.open=true;d.classList.add('in')}}});
@@ -629,9 +629,10 @@ const upd=()=>{$('so').textContent=card()};$('sf').addEventListener('input',upd)
 const CHT=['المواقع والعمارات','القلافة وبناء السفن','الغوص والمواسم','اللؤلؤ والطواشة','الأخطار والنجاة','الفنون والأهازيج','الأسرة والمرأة على الساحل'];
 const XPH=$('sX').placeholder;
 const setPart=(ch,o)=>{const k=(CH[ch]&&CH[ch].t.split(': ')[0])||'';$('sO').textContent=o?k+' · '+o:'';$('sPart').classList.toggle('on',!!o);if(o&&CHT[ch])$('sT').value=CHT[ch];$('sX').placeholder=o?'اكتب ما تعرفه عن «'+o+'»: الأسماء والأماكن والتواريخ ومن رواها لك…':XPH;upd()};
-$('chs').addEventListener('click',e=>{const b=e.target.closest('.outb');if(!b)return;e.preventDefault();setPart(+b.dataset.ch,b.dataset.o);
+window.__outShare=(ch,o)=>{setPart(ch,o);
  const sh=document.getElementById('share');sh.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
- const f=$('sf');f.classList.add('hl');setTimeout(()=>f.classList.remove('hl'),1600);setTimeout(()=>$('sX').focus({preventScroll:true}),500)});
+ const f=$('sf');f.classList.add('hl');setTimeout(()=>f.classList.remove('hl'),1600);setTimeout(()=>$('sX').focus({preventScroll:true}),500)};
+$('chs').addEventListener('click',e=>{const b=e.target.closest('.outb');if(!b)return;e.preventDefault();if(window.__outputs)window.__outputs.open(+b.dataset.ch,b.dataset.o);else window.__outShare(+b.dataset.ch,b.dataset.o)});
 $('sOx').onclick=()=>setPart(0,'');
 $('sCopy').onclick=async()=>{try{await navigator.clipboard.writeText(card());$('sCopy').textContent='تم النسخ ✓';setTimeout(()=>$('sCopy').textContent='انسخ البطاقة',1800)}catch(e){$('sCopy').textContent='انسخ يدوياً'}};
 
@@ -660,7 +661,8 @@ const nl=[...document.querySelectorAll('#links a')];
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nl.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('section[id]').forEach(s=>so.observe(s));
 </script>
-<script src="../shared/qview.js?v=20261224a"></script>
+<script src="../shared/qview.js?v=20261224b"></script>
+<script src="outputs.js?v=20261224a"></script>
 <script src="../shared/photos.js?v=20261224a" data-site="bahar" data-cards=".goal,.three>div,.lv,.ch,.role,.season>div,.arc>div,.coast>div,.gear>div,.mkt>div,.units>div,.cal>div,.keep>div,.voice,.prov>div,.fam>div,.tset,.art,.term,.song" data-virtual='{".journey .panel":{"key":"#pT","list":"#steps button b","before":"#pT"}}'></script>
 <script src="../panel/cms.js?v=10" data-site="bahar"></script>
 </body>

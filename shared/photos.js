@@ -6,7 +6,7 @@ var me=document.currentScript,SITE=me.getAttribute('data-site')||'site',DOC=SITE
 var CARDS=(me.getAttribute('data-cards')||'').split(',').map(function(s){return s.trim()}).filter(Boolean);
 var VIRT={};try{VIRT=JSON.parse(me.getAttribute('data-virtual')||'{}')}catch(e){}
 var BASE=me.src.replace(/[^\/]*$/,'');
-if(!window.qView&&!document.querySelector('script[src*="qview.js"]')){var qv=document.createElement('script');qv.src=BASE+'qview.js?v=20261224a';qv.onload=function(){if(typeof paint==='function')paint()};document.head.appendChild(qv)}
+if(!window.qView&&!document.querySelector('script[src*="qview.js"]')){var qv=document.createElement('script');qv.src=BASE+'qview.js?v=20261224b';qv.onload=function(){if(typeof paint==='function')paint()};document.head.appendChild(qv)}
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var FS='https://firestore.googleapis.com/v1/projects/naim-panel/databases/(default)/documents/';
 var SEC=5,SP={},CP={},GALS=new Set(),tick=null,cache={};

@@ -24,17 +24,18 @@ function fig(p,on){
 }
 var box=null,L=[],I=0,back=null;
 function draw(){var p=L[I];box.querySelector('img').src=p.src;box.querySelector('img').alt=p.cap||'';box.querySelector('p').textContent=p.cap||'';
-  box.querySelector('small').textContent=L.length>1?(I+1)+' من '+L.length+' · الأسهم أو Enter للتالي، Esc للإغلاق':'Esc للإغلاق';
+  box.querySelector('small').textContent=L.length>1?(I+1)+' من '+L.length+' · الأسهم أو Enter للتالي، وزر «رجوع» للخروج':'Esc أو زر الرجوع للخروج';
   box.querySelectorAll('.nx,.pv').forEach(function(b){b.hidden=L.length<2})}
-function close(){if(!box)return;box.remove();box=null;document.removeEventListener('keydown',key,true);document.documentElement.style.overflow='';if(back&&back.focus)back.focus()}
-function key(e){if(!box)return;if(e.key==='Escape'){e.preventDefault();close()}else if(e.key==='Enter'||e.key==='ArrowLeft'){e.preventDefault();e.stopPropagation();I=(I+1)%L.length;draw()}else if(e.key==='ArrowRight'){e.preventDefault();I=(I-1+L.length)%L.length;draw()}}
+function close(fromPop){if(!box)return;box.remove();box=null;if(!fromPop&&history.state&&history.state.qv)history.back();document.removeEventListener('keydown',key,true);document.documentElement.style.overflow='';if(back&&back.focus)back.focus()}
+function key(e){if(!box)return;if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close()}else if(e.key==='Enter'||e.key==='ArrowLeft'){e.preventDefault();e.stopPropagation();I=(I+1)%L.length;draw()}else if(e.key==='ArrowRight'){e.preventDefault();I=(I-1+L.length)%L.length;draw()}}
 function open(list,i){
   L=(list||[]).filter(function(p){return p&&p.src});if(!L.length)return;I=Math.max(0,Math.min(L.length-1,i||0));back=document.activeElement;
   box=document.createElement('div');box.id='qvBox';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','عرض الصورة');box.setAttribute('data-cms-ui','');
-  box.innerHTML='<img alt=""><p></p><small></small><button type="button" class="x">✕ إغلاق</button><button type="button" class="nx" aria-label="التالية">‹</button><button type="button" class="pv" aria-label="السابقة">›</button>';
+  box.innerHTML='<img alt=""><p></p><small></small><button type="button" class="x">→ رجوع</button><button type="button" class="nx" aria-label="التالية">‹</button><button type="button" class="pv" aria-label="السابقة">›</button>';
   box.onclick=function(e){if(e.target===box)close()};
-  box.querySelector('.x').onclick=close;box.querySelector('.nx').onclick=function(){I=(I+1)%L.length;draw()};box.querySelector('.pv').onclick=function(){I=(I-1+L.length)%L.length;draw()};
-  document.body.appendChild(box);document.documentElement.style.overflow='hidden';document.addEventListener('keydown',key,true);draw();box.querySelector('.x').focus();
+  box.querySelector('.x').onclick=function(){close()};box.querySelector('.nx').onclick=function(){I=(I+1)%L.length;draw()};box.querySelector('.pv').onclick=function(){I=(I-1+L.length)%L.length;draw()};
+  document.body.appendChild(box);try{history.pushState({qv:1},'')}catch(_){}document.documentElement.style.overflow='hidden';document.addEventListener('keydown',key,true);draw();box.querySelector('.x').focus();
 }
+addEventListener('popstate',function(){if(box&&!(history.state&&history.state.qv))close(true)});
 window.qView={fig:fig,open:open};
 })();
