@@ -93,6 +93,12 @@ a{color:inherit}
 .outs{margin-top:14px;background:light-dark(#eef4f8,#0f1d27);border-radius:16px;padding:14px 16px;font-size:14.5px}
 .outs b{color:var(--wave)}
 .outs span{display:inline-block;background:var(--tile);border-radius:999px;padding:2px 12px;margin:4px 0 0 6px;font-size:13.5px}
+.outs .oh{color:var(--muted,#6b7a86);font-size:12.5px;font-weight:400}
+.outb{display:inline-flex;align-items:center;gap:6px;background:var(--tile);color:inherit;border:1px solid transparent;border-radius:999px;padding:4px 12px;margin:6px 0 0 6px;font:inherit;font-size:13.5px;cursor:pointer;transition:.2s}
+.outb i{font-style:normal;font-weight:900;color:var(--wave);font-size:12px}
+.outb:hover,.outb:focus-visible{border-color:var(--wave);transform:translateY(-1px);outline:none}
+.form.hl{box-shadow:0 0 0 3px var(--wave);transition:box-shadow .4s}
+.part{display:none;background:light-dark(#eef4f8,#0f1d27);border-radius:12px;padding:8px 12px;font-size:14px;margin-bottom:6px}.part.on{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.part b{color:var(--wave)}.part button{margin-inline-start:auto;border:0;background:none;color:inherit;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
 @media(max-width:760px){.subs{grid-template-columns:minmax(0,1fr)}.ch>summary{grid-template-columns:46px minmax(0,1fr) auto;gap:12px;padding:14px}.ch .n{width:46px;height:46px;font-size:19px}}
 
 .crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:36px}
@@ -534,6 +540,7 @@ footer a{color:var(--gold2);text-decoration:none}
       <form class="form" id="sf" onsubmit="return false">
         <div class="row"><label>اسم الراوي<input id="sN"></label><label>المنطقة / الفريج<select id="sR"><option>النعيم الشرقي</option><option>النعيم الوسطي</option><option>النعيم الجنوبي</option><option>النعيم الغربي</option><option>البرهامة</option></select></label></div>
         <div class="row"><label>صلة الراوي بالموضوع<select id="sK"><option>قلاف</option><option>غواص</option><option>سيب</option><option>نوخذة</option><option>طواش</option><option>فرد من أسرة بحرية</option><option>باحث</option><option>أخرى</option></select></label><label>يستند إلى رواية<input id="sS" placeholder="مثال: والدي، جدي"></label></div>
+        <div class="part" id="sPart"><b>تشارك في:</b><span id="sO"></span><button type="button" id="sOx">إلغاء الاختيار</button></div>
         <label>الموضوع<select id="sT"><option>القلافة وبناء السفن</option><option>الغوص والمواسم</option><option>اللؤلؤ والطواشة</option><option>صيد الأسماك والحظور</option><option>الأخطار والنجاة</option><option>الفنون والأهازيج</option><option>الأسرة والمرأة على الساحل</option><option>المواقع والعمارات</option></select></label>
         <label>الرواية باختصار<textarea id="sX" placeholder="الأسماء والأماكن والمصطلحات الواردة…"></textarea></label>
         <label>هل توجد صور أو وثائق أو أدوات؟<input id="sM" placeholder="مثال: صورة لسفينة في العمارة، دفتر حسابات"></label>
@@ -575,7 +582,7 @@ $('levels').innerHTML=LV.map((l,i)=>`<div class="lv" style="--c:${l[2]}"><b>${i+
 const GR=[['#8a5a2b','#471C03'],['#1b5274','#0d2a3f'],['#2b8bb8','#123a55'],['#c79a4a','#8a5a16'],['#a0453a','#5e1f17'],['#6D4C9F','#3c2763'],['#5d6b75','#2c343a']];
 const ORD=['الباب الأول','الباب الثاني','الباب الثالث','الباب الرابع','الباب الخامس','الباب السادس','الباب السابع'];
 $('chs').innerHTML=CH.map((c,i)=>{const [k,t]=c.t.split(': ');const body=c.subs.length?`<div class="subs">${c.subs.map(s=>`<div class="sub"><h4>${esc(s.t)}</h4><p>${esc(s.x)}</p></div>`).join('')}</div>`:`<p>${esc(c.intro[0])}</p><ul>${c.intro.slice(1).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
- const outs=c.out?`<div class="outs"><b>المخرجات المقترحة:</b><br>${c.out.split('؛').map(x=>`<span>${esc(x.trim().replace(/\.$/,''))}</span>`).join('')}</div>`:'';
+ const outs=c.out?`<div class="outs"><b>المخرجات المقترحة:</b> <small class="oh">اضغط على أي مخرج لتشارك فيه برواية أو صورة أو وثيقة.</small><br>${c.out.split('؛').map(x=>{const o=x.trim().replace(/\.$/,'');return `<button type="button" class="outb" data-ch="${i}" data-o="${esc(o)}" title="شارك في: ${esc(o)}">${esc(o)} <i aria-hidden="true">＋</i></button>`}).join('')}</div>`:'';
  return `<details class="ch rv" id="sea${i+1}" style="--c1:${GR[i][0]};--c2:${GR[i][1]}"><summary><span class="n">${i+1}</span><span><small>${k}</small><h3>${esc(t)}</h3></span><span class="pl" aria-hidden="true">+</span></summary><div class="bd">${body}${outs}</div></details>`}).join('');
 if(/^#sea\d$/.test(location.hash)){const d=document.querySelector(location.hash);if(d)d.open=true}
 addEventListener('hashchange',()=>{if(/^#sea\d$/.test(location.hash)){const d=document.querySelector(location.hash);if(d){d.open=true;d.classList.add('in')}}});
@@ -616,8 +623,16 @@ const norm=s=>s.replace(/[ًٌٍَُِّْـ]/g,'').replace(/[أإآ]/g,'ا').re
 function drawG(){const q=norm($('gq').value.trim());const L=GL.filter(g=>(gcat==='*'||g[2]===gcat)&&(!q||norm(g[0]).includes(q)||norm(g[1]).includes(q)));const cn=Object.fromEntries(GC);$('gl').innerHTML=L.length?L.map(g=>`<div class="term"><b>${g[0]}</b><small>${cn[g[2]]}</small><p>${g[1]}</p></div>`).join(''):'<p style="grid-column:1/-1;text-align:center;color:var(--muted)">لا نتائج. هل تعرف هذا المصطلح؟ <a href="#share">شاركنا به</a>.</p>'}
 $('gq').oninput=drawG;$('gc').onclick=e=>{const b=e.target.closest('button');if(!b)return;gcat=b.dataset.v;$('gc').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawG()};drawG();
 
-function card(){const v=id=>$(id).value.trim();return `الراوي: ${v('sN')||'—'}\nالمنطقة: ${v('sR')}\nالصلة بالموضوع: ${v('sK')}${v('sS')?'\nيستند إلى: '+v('sS'):''}\nالموضوع: ${v('sT')}\nالرواية: ${v('sX')||'—'}\nالمرفقات: ${v('sM')||'لا يوجد'}\nالموافقة على النشر: ${$('sC').checked?'نعم':'لم تُمنح بعد'}\nدرجة التحقق المبدئية: رواية شفوية واحدة معروفة المصدر\nتاريخ التسجيل: ${new Date().toLocaleDateString('ar-BH')}`}
+function card(){const v=id=>$(id).value.trim();return `الراوي: ${v('sN')||'—'}\nالمنطقة: ${v('sR')}\nالصلة بالموضوع: ${v('sK')}${v('sS')?'\nيستند إلى: '+v('sS'):''}\nالموضوع: ${v('sT')}${$('sO').textContent?'\nتشارك في: '+$('sO').textContent:''}\nالرواية: ${v('sX')||'—'}\nالمرفقات: ${v('sM')||'لا يوجد'}\nالموافقة على النشر: ${$('sC').checked?'نعم':'لم تُمنح بعد'}\nدرجة التحقق المبدئية: رواية شفوية واحدة معروفة المصدر\nتاريخ التسجيل: ${new Date().toLocaleDateString('ar-BH')}`}
 const upd=()=>{$('so').textContent=card()};$('sf').addEventListener('input',upd);$('sf').addEventListener('change',upd);upd();
+/* المخرجات المقترحة: الضغط على مخرج يجهّز استمارة المشاركة له */
+const CHT=['المواقع والعمارات','القلافة وبناء السفن','الغوص والمواسم','اللؤلؤ والطواشة','الأخطار والنجاة','الفنون والأهازيج','الأسرة والمرأة على الساحل'];
+const XPH=$('sX').placeholder;
+const setPart=(ch,o)=>{const k=(CH[ch]&&CH[ch].t.split(': ')[0])||'';$('sO').textContent=o?k+' · '+o:'';$('sPart').classList.toggle('on',!!o);if(o&&CHT[ch])$('sT').value=CHT[ch];$('sX').placeholder=o?'اكتب ما تعرفه عن «'+o+'»: الأسماء والأماكن والتواريخ ومن رواها لك…':XPH;upd()};
+$('chs').addEventListener('click',e=>{const b=e.target.closest('.outb');if(!b)return;e.preventDefault();setPart(+b.dataset.ch,b.dataset.o);
+ const sh=document.getElementById('share');sh.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+ const f=$('sf');f.classList.add('hl');setTimeout(()=>f.classList.remove('hl'),1600);setTimeout(()=>$('sX').focus({preventScroll:true}),500)});
+$('sOx').onclick=()=>setPart(0,'');
 $('sCopy').onclick=async()=>{try{await navigator.clipboard.writeText(card());$('sCopy').textContent='تم النسخ ✓';setTimeout(()=>$('sCopy').textContent='انسخ البطاقة',1800)}catch(e){$('sCopy').textContent='انسخ يدوياً'}};
 
 
