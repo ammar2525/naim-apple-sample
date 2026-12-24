@@ -645,7 +645,8 @@ const nl=[...document.querySelectorAll('#links a')];
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nl.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('section[id]').forEach(s=>so.observe(s));
 </script>
-<script src="../shared/photos.js?v=20261219b" data-site="bahar" data-cards=".goal,.three>div,.lv,.ch,.role,.season>div,.arc>div,.coast>div,.gear>div,.mkt>div,.units>div,.cal>div,.keep>div,.voice,.prov>div,.fam>div,.tset,.art,.term,.song" data-virtual='{".journey .panel":{"key":"#pT","list":"#steps button b","before":"#pT"}}'></script>
+<script src="../shared/qview.js?v=20261224a"></script>
+<script src="../shared/photos.js?v=20261224a" data-site="bahar" data-cards=".goal,.three>div,.lv,.ch,.role,.season>div,.arc>div,.coast>div,.gear>div,.mkt>div,.units>div,.cal>div,.keep>div,.voice,.prov>div,.fam>div,.tset,.art,.term,.song" data-virtual='{".journey .panel":{"key":"#pT","list":"#steps button b","before":"#pT"}}'></script>
 <script src="../panel/cms.js?v=10" data-site="bahar"></script>
 </body>
 </html>

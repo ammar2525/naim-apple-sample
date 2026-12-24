@@ -78,13 +78,17 @@ const shipSvg=n=>{const h=HULL[n]||HULL['البوم'];return hull(h[0],h[1])};
 
 /* ---------- عرض الصور المتبدّلة ---------- */
 let SEC=5;const GALS=new Set();let tick=null;
+const REG=[];
 function slides(list,cls){
  list=(list||[]).filter(p=>p&&p.src);if(!list.length)return '';
- return `<div class="qg ${cls||''}" data-n="${list.length}">${list.map((p,i)=>`<figure class="${i?'':'on'}"><img src="${E(p.src)}" alt="${E(p.cap||'')}" loading="lazy" decoding="async">${p.cap?`<figcaption>${E(p.cap)}</figcaption>`:''}</figure>`).join('')}${list.length>1?`<div class="qd">${list.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}</div>`;
+ const F=window.qView?window.qView.fig:(p,on)=>`<figure class="${on?'on':''}"><img src="${E(p.src)}" alt="${E(p.cap||'')}" loading="lazy" decoding="async">${p.cap?`<figcaption>${E(p.cap)}</figcaption>`:''}</figure>`;
+ return `<div class="qg ${cls||''}" data-n="${list.length}" data-r="${REG.push(list)-1}">${list.map((p,i)=>F(p,!i)).join('')}${list.length>1?`<div class="qd">${list.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}<span class="qv-zoom" aria-hidden="true">⤢</span></div>`;
 }
 function show(g,i){const f=g.querySelectorAll('figure'),d=g.querySelectorAll('.qd i');g.__i=(i+f.length)%f.length;f.forEach((x,k)=>x.classList.toggle('on',k===g.__i));d.forEach((x,k)=>x.classList.toggle('on',k===g.__i))}
-function arm(root){root.querySelectorAll('.qg[data-n]').forEach(g=>{if(+g.dataset.n>1&&!GALS.has(g)){g.__i=0;GALS.add(g);g.tabIndex=0;g.setAttribute('role','button');g.setAttribute('aria-label','الصورة التالية (اضغط Enter)');
-  g.__next=()=>{show(g,g.__i+1);g.__hold=1};g.addEventListener('click',e=>{e.stopPropagation();g.__next()})}});restart()}
+function arm(root){root.querySelectorAll('.qg[data-n]').forEach(g=>{if(g.__armed)return;g.__armed=1;g.__i=0;g.tabIndex=0;g.setAttribute('role','button');
+  const many=+g.dataset.n>1;g.setAttribute('aria-label',many?'عرض الصورة مكبّرة، وEnter للصورة التالية':'عرض الصورة مكبّرة');
+  g.addEventListener('click',e=>{e.stopPropagation();const l=REG[+g.dataset.r]||[];if(window.qView)window.qView.open(l,g.__i);else if(g.__next)g.__next()});
+  if(many){GALS.add(g);g.__next=()=>{show(g,g.__i+1);g.__hold=1}}});restart()}
 /* Enter: الصورة التالية في العرض المحدد، أو في العرض الظاهر على الشاشة */
 document.addEventListener('keydown',e=>{
  if(e.key!=='Enter'||e.altKey||e.ctrlKey||e.metaKey)return;
@@ -161,7 +165,7 @@ function addButtons(){
 const FS='https://firestore.googleapis.com/v1/projects/naim-panel/databases/(default)/documents/';
 const cache={};
 const imgURL=id=>cache[id]||(cache[id]=fetch(FS+'images/'+encodeURIComponent(id)).then(r=>r.ok?r.json():null).then(d=>d&&d.fields&&d.fields.data?d.fields.data.stringValue:'').catch(()=>''));
-async function resolve(list){return Promise.all((list||[]).map(async p=>p.img?{img:p.img,cap:p.cap||'',src:p.src||await imgURL(p.img)}:p))}
+async function resolve(list){return Promise.all((list||[]).map(async p=>p.img?{img:p.img,cap:p.cap||'',fit:p.fit||'',src:p.src||await imgURL(p.img)}:p))}
 async function apply(cfg){
  if(!cfg)return;
  if(+cfg.sec>=2)SEC=+cfg.sec;
