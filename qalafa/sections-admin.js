@@ -132,6 +132,7 @@
       '<button type="button" class="pri" id="sSave">حفظ ونشر</button><button type="button" class="sec" id="sUndo">تراجع عن كل التغييرات</button><span class="smsg"></span>');
     bind();
     var s=document.getElementById(cur);if(s)s.scrollIntoView({block:'start'});
+    if(focusItem){var fd=box.querySelector('details[data-it="'+focusItem+'"]');focusItem=null;if(fd)setTimeout(function(){fd.scrollIntoView({block:'center'})},50)}
   }
   function bind(){
     box.querySelectorAll('img[data-img]').forEach(function(im){urlOf(im.dataset.img).then(function(u){im.src=u})});
@@ -228,8 +229,10 @@
       .catch(function(e){say('تعذّر الحفظ: '+(e&&e.message||''),true)});
   }
 
-  window.__sectionsAdmin=function(id){
+  var focusItem=null;
+  window.__sectionsAdmin=function(id,item){
     if(id&&TABS.some(function(t){return t[0]===id}))cur=id;
+    if(item){openItem={};openItem[item]=true;focusItem=item}
     if(draft&&db&&me){box.scrollTop=0;return draw()}
     shell('إدارة صور ومحتوى أقسام القلافة','<p class="nt">جارٍ التحميل…</p>');
     sdk().then(function(){return new Promise(function(ok){var un=firebase.auth().onAuthStateChanged(function(u){un();ok(u)})})})

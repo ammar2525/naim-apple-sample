@@ -62,7 +62,7 @@ const SCHEMA={
  life:{sec:'life',title:'حياة البحر',item:'بطاقة',f:[['n','العنوان'],['d','النص',1],['x','عبارة مميزة (اختياري)']]},
  story:{sec:'story',title:'الحكاية',item:'حدث',f:[['n','التاريخ'],['d','الحدث',1],['s','المصدر']]},
  people:{sec:'people',title:'الأعلام',item:'شخصية',f:[['n','الاسم'],['d','النبذة',1]]},
- fam:{sec:'people',title:'الأعلام: عوائل القلافة',item:'عائلة',f:[['n','اسم العائلة'],['k','مميزة باللون',2]],noPh:1}
+ fam:{sec:'people',title:'الأعلام: عوائل القلافة',item:'عائلة',f:[['n','اسم العائلة'],['d','نبذة عن العائلة ودورها في القلافة (اترك سطراً فارغاً بين الفقرات)',1],['s','المصدر / الراوي'],['k','مميزة باللون',2]]}
 };
 
 /* رسوم السفن الأصلية */
@@ -116,6 +116,16 @@ css.textContent=`.qg[role=button]{cursor:pointer}.qg:focus-visible,#canvas:focus
 .ev .qg{max-width:420px;margin:10px 0 6px}
 .term .qg{aspect-ratio:16/9;margin-bottom:10px}
 .lcard p{text-align:justify}
+.fam button{background:var(--card,#fff);color:inherit;border:0;border-radius:999px;padding:7px 14px 7px 12px;font:inherit;font-weight:700;font-size:14px;box-shadow:0 1px 0 var(--line);cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:transform .2s,box-shadow .2s}
+.fam button.k{background:var(--teak);color:#fff}.fam button:hover{transform:translateY(-2px)}
+.fam button[aria-expanded=true]{box-shadow:0 0 0 3px var(--gold,#c9a14a)}
+.fam .car{font-style:normal;font-size:11px;opacity:.6;transition:transform .2s}.fam button[aria-expanded=true] .car{transform:rotate(180deg)}
+.fam .fd{width:6px;height:6px;border-radius:50%;background:var(--gold,#c9a14a)}.fam button.k .fd{background:#fff}
+.famBox{max-width:820px;margin:18px auto 0;background:var(--card,#fff);border-radius:22px;padding:20px 22px;box-shadow:0 18px 40px -18px rgba(60,40,10,.35);text-align:start}
+.famBox .fb-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}.famBox h3{margin:0;flex:1;font-size:21px;color:var(--teak)}
+.famBox .fb-x{border:0;background:var(--line,#eee);color:inherit;border-radius:50%;width:32px;height:32px;cursor:pointer;font:inherit}
+.famBox p{line-height:1.95;margin:0 0 10px;text-align:justify}.famBox .fb-empty{color:var(--muted,#777)}.famBox .fb-s{display:block;color:var(--muted,#777);border-top:1px solid var(--line,#eee);padding-top:8px;margin-top:6px}
+.famBox .qg{aspect-ratio:16/8;max-height:380px}
 .qs-admin{margin-top:14px;padding:8px 16px;border-radius:999px;background:#0f4c4a;color:#fff;font-weight:700;font-size:13.5px}
 @media(prefers-reduced-motion:reduce){.qg figure{transition:none}}`;
 document.head.appendChild(css);
@@ -144,7 +154,20 @@ const R={
  life:()=>{$('lifeList').innerHTML=D.life.map(l=>rv('lcard',`${ph(l)}<h3>${E(l.n)}</h3><p>${E(l.d)}</p>${l.x?`<div class="secret">${E(l.x)}</div>`:''}`)).join('')},
  story:()=>{$('storyList').innerHTML=D.story.map(s=>rv('ev',`<b>${E(s.n)}</b><p>${E(s.d)}</p>${ph(s)}${s.s?`<small>${E(s.s)}</small>`:''}`)).join('')},
  people:()=>{$('peopleList').innerHTML=D.people.map(p=>rv('card',`${ph(p)}<h3>${E(p.n)}</h3><p>${E(p.d)}</p>`)).join('')},
- fam:()=>{$('famList').innerHTML=D.fam.map(f=>`<span class="${f.k?'k':''}">${E(f.n)}</span>`).join('')}
+ fam:()=>{
+  const L=$('famList');let B=$('famBox');if(!B){B=document.createElement('div');B.id='famBox';B.className='famBox';B.hidden=true;L.after(B)}
+  const open=B.dataset.n||'';
+  L.innerHTML=D.fam.map((f,i)=>`<button type="button" class="${f.k?'k':''}" data-fi="${i}" aria-expanded="${f.n===open}" aria-controls="famBox">${E(f.n)}${(f.d||(f.ph&&f.ph.length))?'<i class="fd" aria-hidden="true"></i>':''}<i class="car" aria-hidden="true">▾</i></button>`).join('');
+  const show=i=>{const f=D.fam[i];if(!f){B.hidden=true;B.dataset.n='';return}
+   B.dataset.n=f.n;B.hidden=false;
+   const txt=String(f.d||'').split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean).map(p=>`<p>${E(p).replace(/\n/g,'<br>')}</p>`).join('');
+   B.innerHTML=`<div class="fb-h"><h3>عائلة ${E(f.n)}</h3><button type="button" class="fb-x" aria-label="إغلاق">✕</button></div>${slides(f.ph)}${txt||'<p class="fb-empty">لا توجد معلومات منشورة عن هذه العائلة بعد. إن كانت عندك رواية أو صورة عنها، شاركنا بها.</p>'}${f.s?`<small class="fb-s"><b>المصدر:</b> ${E(f.s)}</small>`:''}<button type="button" class="qs-admin" data-admin-only data-cms-ui>✎ إضافة أو تعديل معلومات هذه العائلة</button>`;
+   B.querySelector('.fb-x').onclick=()=>{B.hidden=true;B.dataset.n='';L.querySelectorAll('button').forEach(b=>b.setAttribute('aria-expanded','false'))};
+   B.querySelector('.qs-admin').onclick=()=>openSectionsAdmin('people','fam:'+i);
+   arm(B);L.querySelectorAll('button').forEach(b=>b.setAttribute('aria-expanded',String(+b.dataset.fi===i)))};
+  L.onclick=e=>{const b=e.target.closest('button[data-fi]');if(!b)return;const i=+b.dataset.fi;if(B.dataset.n===D.fam[i].n&&!B.hidden){B.querySelector('.fb-x').click();return}show(i);B.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'})};
+  const k=D.fam.findIndex(f=>f.n===open);if(k>=0)show(k);else{B.hidden=true;B.dataset.n=''}
+ }
 };
 const SECIDS=['ranks','tools','woods','ships','gloss','life','story','people'];
 function drawSecPhotos(){
@@ -176,8 +199,8 @@ async function apply(cfg){
  D=nd;SP=sp;window.__qsLive=1;renderAll();
 }
 window.__qalafaSections={DEF,SCHEMA,get:()=>({items:D,sp:SP,sec:SEC}),set:apply,imgURL,SECIDS};
-window.openSectionsAdmin=function(id){
- const go=()=>window.__sectionsAdmin&&window.__sectionsAdmin(id);
+window.openSectionsAdmin=function(id,item){
+ const go=()=>window.__sectionsAdmin&&window.__sectionsAdmin(id,item);
  if(window.__sectionsAdmin)return go();
  const x=document.createElement('script');x.src='sections-admin.js?v='+Math.floor(Date.now()/60000);x.onload=go;document.head.appendChild(x);
 };
