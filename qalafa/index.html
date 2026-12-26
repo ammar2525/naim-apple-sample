@@ -290,7 +290,7 @@ footer{padding:36px 0;font-size:13px}
 .mo-hero-par{transition:transform .1s linear}
 @media(prefers-reduced-motion:reduce){.mo-bar{display:none}}
 </style>
-<link rel="stylesheet" href="../shared/suite.css?v=20261206k">
+<link rel="stylesheet" href="../shared/suite.css?v=20261226a">
 <style id="hero-cards">
 /* واجهة بنمط البطاقات (على غرار موقع مركز تمكين الشباب) بألوان صفحة القلافة */
 .hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 32px;align-content:center;min-height:calc(100svh - 56px);padding-block:44px 110px;position:relative;z-index:2}
@@ -638,7 +638,7 @@ const links=[...document.querySelectorAll('#links a')];
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
 links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));s&&spy.observe(s)});
 </script>
-<script src="../shared/suite.js?v=20261206k" data-root="../" data-app="qalafa" data-nav=".nav .wrap" data-links="#links" data-strip="1"></script>
+<script src="../shared/suite.js?v=20261226a" data-root="../" data-app="qalafa" data-nav=".nav .wrap" data-links="#links" data-strip="1"></script>
 <script>
 /* حركة وتفاعل: شريط التقدم، عدّ الأرقام، ميلان البطاقات، حركة الواجهة */
 (()=>{

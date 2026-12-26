@@ -2,15 +2,17 @@
 (function(){
 var S=document.currentScript||document.querySelector('script[data-app]');
 var ROOT=(S&&S.dataset.root)||'./',APP=(S&&S.dataset.app)||'',NAV=(S&&S.dataset.nav)||'nav .wrap',LINKS=(S&&S.dataset.links)||'#links',STRIP=S&&S.dataset.strip==='1';
-var HERITAGE='https://ammar2525.github.io/naim-apple-sample/';
+/* عزل مؤقت: ISOLATE=true يمنع الانتقال من مواقع مركز تمكين شباب النعيم إلى موقع مركز النعيم الثقافي والتراثي.
+   البيانات تبقى مشتركة عبر لوحة التحكم. لإعادة الروابط: اجعلها false. */
+var ISOLATE=true,HERITAGE='https://ammar2525.github.io/naim-apple-sample/';
 var APPS=[
  ['hub','مركز تمكين شباب النعيم','tamkeen/index.html','#B8862B'],
  ['qalafa','لجنة القلافة وصناعة السفن','qalafa/index.html','#1b5274'],
  ['zeraa','لجنة الزراعة ودواليب البرهامة','zeraa/index.html','#3f8f3a'],
  ['retirees','ملتقى متقاعدي النعيم','retirees/index.html','#14858b'],
- ['bahar','النعيم والبحر','bahar/index.html','#2b6c8f'],
+ ['bahar','النعيم الغوص والبحر','bahar/index.html','#2b6c8f'],
  ['heritage','مركز النعيم الثقافي والتراثي',HERITAGE,'#8a5a16']
-];
+].filter(function(a){return !(ISOLATE&&a[0]==='heritage')});
 function href(a){return /^https?:/.test(a[2])?a[2]:ROOT+a[2]}
 var de=document.documentElement;
 function setTheme(t){de.dataset.theme=t;try{localStorage.setItem('na-theme',t)}catch(e){}paint()}
@@ -89,6 +91,6 @@ function backNav(nav){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 
-/* زر «الرئيسية» الثابت: يرجع إلى الصفحة الرئيسية لمركز النعيم الثقافي والتراثي */
-(function(){function mk(){if(document.querySelector('.suite-main'))return;var a=document.createElement('a');a.className='suite-main';a.href='https://ammar2525.github.io/naim-apple-sample/#home';a.setAttribute('aria-label','الرئيسية: مركز النعيم الثقافي والتراثي');a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>الرئيسية</span>';document.body.appendChild(a)}
+/* زر «الرئيسية» الثابت: يرجع إلى الصفحة الرئيسية لمركز تمكين شباب النعيم (لا يظهر في صفحة المركز نفسها) */
+(function(){var SS=document.querySelector('script[src*="suite.js"][data-app]'),RT=(SS&&SS.dataset.root)||'./',AP=(SS&&SS.dataset.app)||'';function mk(){if(document.querySelector('.suite-main'))return;var a=document.createElement('a');a.className='suite-main';var ISO=true;/* يطابق ISOLATE أعلاه */if(ISO){if(AP==='hub')return;a.href=RT+'tamkeen/index.html';a.setAttribute('aria-label','الرئيسية: مركز تمكين شباب النعيم')}else{a.href='https://ammar2525.github.io/naim-apple-sample/#home';a.setAttribute('aria-label','الرئيسية: مركز النعيم الثقافي والتراثي')}a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>الرئيسية</span>';document.body.appendChild(a)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mk);else mk()})();
