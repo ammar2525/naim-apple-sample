@@ -129,7 +129,6 @@ nav.top .wrap{display:flex;align-items:center;gap:10px;height:84px}
     <div class="boat" id="boat"><img class="day" src="../shared/img/logo-full.webp" alt="شعار مركز تمكين شباب النعيم: سفينة بشراع وشاب يرفع يده فوق الموج"><img class="night" src="../shared/img/logo-full-night.webp" alt=""></div>
     <div class="below">
         <div class="ctas"><a class="pill" href="#committees">استكشف اللجان</a><a class="pill ghost" href="#join">انضم إلينا</a></div>
-        <a class="herit" href="../index.html" data-admin-logo title="مركز النعيم الثقافي والتراثي"><img src="../shared/img/logo-color.webp" alt="مركز النعيم الثقافي والتراثي"></a>
         <div class="stats" id="stats">
           <div><b data-n="1953" data-plain="1">1953</b><small>بداية الحكاية مع نادي النعيم</small></div>
           <div><b data-n="5">5</b><small>مناطق في بيت واحد</small></div>
@@ -137,10 +136,10 @@ nav.top .wrap{display:flex;align-items:center;gap:10px;height:84px}
           <div><b data-n="10">10</b><small>مجالات عمل</small></div>
         </div>
         <div class="chips4" aria-label="تطبيقات اللجان">
-          <a href="../qalafa/index.html" style="--c:#1b5274"><i></i>القلافة</a>
-          <a href="../zeraa/index.html" style="--c:#3f8f3a"><i></i>الزراعة</a>
-          <a href="../retirees/index.html" style="--c:#14858b"><i></i>ملتقى المتقاعدين</a>
-          <a href="../bahar/index.html" style="--c:#2b6c8f"><i></i>النعيم والبحر</a>
+          <a href="../qalafa/index.html" style="--c:#1b5274;order:1"><i></i>القلافة</a>
+          <a href="../zeraa/index.html" style="--c:#3f8f3a;order:3"><i></i>الزراعة</a>
+          <a href="../retirees/index.html" style="--c:#14858b;order:4"><i></i>ملتقى المتقاعدين</a>
+          <a href="../bahar/index.html" style="--c:#2b6c8f;order:2"><i></i>النعيم الغوص والبحر</a>
         </div>
     </div>
   </div>
@@ -904,11 +903,10 @@ document.querySelectorAll('main section[id]').forEach(s=>so.observe(s));
 }
 </script>
 <script>
-/* الرابط المخفي: نقرة واحدة على شعار مركز النعيم الثقافي والتراثي تفتح موقعه، وخمس نقرات خلال 3 ثوانٍ تفتح هذه الصفحة في لوحة التحكم */
-(function(){var el=document.querySelector('.hero .herit');if(!el)return;var taps=[],t;
-el.addEventListener('click',function(e){e.preventDefault();var n=Date.now();taps=taps.filter(function(x){return n-x<3000});taps.push(n);clearTimeout(t);
-if(taps.length>=5){taps=[];location.href='https://ammar2525.github.io/naim-panel/?edit=tamkeen';return}
-var h=el.getAttribute('href');t=setTimeout(function(){if(taps.length===1)location.href=h},700)})})();
+/* الرابط المخفي: خمس نقرات خلال 3 ثوانٍ على شعار مركز التمكين في الواجهة تفتح هذه الصفحة في لوحة التحكم */
+(function(){var el=document.getElementById('boat');if(!el)return;var taps=[];
+el.addEventListener('click',function(){var n=Date.now();taps=taps.filter(function(x){return n-x<3000});taps.push(n);
+if(taps.length>=5){taps=[];location.href='https://ammar2525.github.io/naim-panel/?edit=tamkeen'}})})();
 </script>
 <script src="../shared/qview.js?v=20261224b"></script>
 <script src="../shared/photos.js?v=20261224a" data-site="tamkeen" data-cards=".tile,.fact,.panel2,.dcard,.prog,.pj,.ev,.evc" data-virtual='{"#regions .rinfo": {"key": "#rT", "names": ["نعيم شرق", "نعيم وسط", "نعيم جنوب", "نعيم غرب", "البرهامة"], "before": "#rT"}}'></script>
