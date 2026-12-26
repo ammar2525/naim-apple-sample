@@ -1030,6 +1030,12 @@ html{-webkit-text-size-adjust:100%}
 @media(min-width:861px){.wrap{max-width:1120px}}
 /* الجوال: شعار المركز الثقافي في أعلى بطاقات اللجان */
 @media(max-width:520px){.com .badge{top:14px!important;bottom:auto!important}.com h3{max-width:calc(100% - 124px)!important}.com .k{max-width:calc(100% - 124px)}}
+/* الجوال: بابان كاملان في كل شاشة بلا قص */
+@media(max-width:599px){
+.chap{gap:10px!important;padding:4px 0 8px!important;scroll-padding-inline:0}
+.chap a{flex:0 0 calc((100% - 10px)/2)!important;min-width:0;min-height:150px!important;padding:14px 12px!important;border-radius:16px!important;gap:4px!important;scroll-snap-align:start}
+.chap .no{font-size:30px!important}.chap small{font-size:12px!important}.chap b{font-size:14px!important;line-height:1.5}
+}
 </style>
 </body>
 </html>

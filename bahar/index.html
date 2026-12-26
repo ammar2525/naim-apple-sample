@@ -50,7 +50,9 @@ a{color:inherit}
 .hero h1 span{color:var(--gold2)}
 .hero p{font-size:clamp(18px,1.9vw,22px);color:rgba(255,255,255,.78);margin-top:18px;max-width:700px}
 .hero .tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:26px}
-.hero .tabs span{border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:4px 14px;font-size:14px;color:rgba(255,255,255,.85)}
+.hero .tabs a{border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 16px;min-height:36px;display:inline-flex;align-items:center;font-size:14px;color:rgba(255,255,255,.9);text-decoration:none;transition:background .2s,border-color .2s,color .2s,transform .2s}
+.ch{scroll-margin-top:96px}
+.hero .tabs a:hover,.hero .tabs a:focus-visible{background:rgba(224,183,101,.18);border-color:var(--gold2);color:#fff;transform:translateY(-2px)}
 .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px;justify-content:center}
 .waves{position:absolute;inset:auto 0 0;height:110px;pointer-events:none}
 .waves path{animation:drift 12s linear infinite}
@@ -286,7 +288,7 @@ footer a{color:var(--gold2);text-decoration:none}
     <span class="kick">مركز تمكين شباب النعيم · مركز النعيم الثقافي والتراثي</span>
     <h1>النعيم <span>والبحر</span></h1>
     <p>حكاية الإنسان والسفينة واللؤلؤ: ذاكرة القلافة والغوص والطواشة والمجتمع البحري في مناطق النعيم الخمس.</p>
-    <div class="tabs"><span>القلافة</span><span>بناء السفن</span><span>الغوص</span><span>اللؤلؤ والطواشة</span><span>المجتمع البحري</span><span>الذاكرة والتراث</span></div>
+    <nav class="tabs" aria-label="الوصول السريع إلى الأبواب"><a href="#sea2">القلافة</a><a href="#tools">بناء السفن</a><a href="#sea3">الغوص</a><a href="#sea4">اللؤلؤ والطواشة</a><a href="#sea5">المجتمع البحري</a><a href="#sea6">الذاكرة والتراث</a></nav>
     <div class="ctas"><a class="pill" href="#chapters">تصفّح الأبواب السبعة</a><a class="pill ghost" href="#pearl">تتبّع رحلة اللؤلؤة</a></div>
   </div>
   <svg class="waves" viewBox="0 0 1600 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q100 30 200 60 T400 60 T600 60 T800 60 T1000 60 T1200 60 T1400 60 T1600 60 T1800 60 V110 H0Z" fill="rgba(255,255,255,.07)"/><path d="M0 75 Q100 50 200 75 T400 75 T600 75 T800 75 T1000 75 T1200 75 T1400 75 T1600 75 T1800 75 V110 H0Z" fill="var(--bg)"/></svg>
@@ -586,6 +588,7 @@ $('chs').innerHTML=CH.map((c,i)=>{const [k,t]=c.t.split(': ');const body=c.subs.
  return `<details class="ch rv" id="sea${i+1}" style="--c1:${GR[i][0]};--c2:${GR[i][1]}"><summary><span class="n">${i+1}</span><span><small>${k}</small><h3>${esc(t)}</h3></span><span class="pl" aria-hidden="true">+</span></summary><div class="bd">${body}${outs}</div></details>`}).join('');
 if(/^#sea\d$/.test(location.hash)){const d=document.querySelector(location.hash);if(d)d.open=true}
 addEventListener('hashchange',()=>{if(/^#sea\d$/.test(location.hash)){const d=document.querySelector(location.hash);if(d){d.open=true;d.classList.add('in')}}});
+document.querySelectorAll('.hero .tabs a[href^="#sea"]').forEach(l=>l.addEventListener('click',()=>{const d=document.querySelector(l.getAttribute('href'));if(d){d.open=true;d.classList.add('in')}}));
 
 const SV=p=>`<svg class="ico" viewBox="0 0 52 52">${p}</svg>`;
 const CR=[['النوخذة','ربان السفينة وصاحب قيادتها ومسؤوليتها.',SV('<circle cx="26" cy="16" r="7"/><path d="M14 44c0-8 5-13 12-13s12 5 12 13"/><path d="M17 12h18"/>')],
