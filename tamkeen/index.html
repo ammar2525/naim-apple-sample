@@ -266,6 +266,14 @@ nav.top .wrap{display:flex;align-items:center;gap:10px;height:84px}
 .com .badge img{display:block;width:clamp(130px,16vw,180px);height:auto}
 .com.z .art{max-height:68%}
 .com.q .art{border-radius:20px;width:40%;bottom:18px;inset-inline-end:18px;max-height:80%}
+.com.b{--c:radial-gradient(120% 90% at 85% 0%,#1b4f73 0%,transparent 55%),linear-gradient(160deg,#0d2a3f,#081c2b);border:1px solid rgba(224,183,101,.35)}
+.com.b h3 em{font-style:normal;color:#e0b765}
+.com.b .k{color:#e0b765;opacity:1}
+.com.b .st div{background:rgba(224,183,101,.14);border:1px solid rgba(224,183,101,.25)}
+.com.b .go{color:#e0b765}
+.com .art.pearl{width:42%;max-height:none;bottom:4%;inset-inline-end:3%;opacity:1;filter:drop-shadow(0 18px 22px rgba(0,0,0,.45))}
+.com.b:hover .art.pearl{transform:translateY(-6px) rotate(-3deg)}
+@media(max-width:520px){.com .art.pearl{width:40%;opacity:.55}}
 .com.h .art{background:linear-gradient(135deg,#fbf3df,#efe0b8);border:1px solid rgba(206,156,53,.6);border-radius:18px;padding:10px 14px;width:44%;bottom:18px;inset-inline-end:18px}
 .com.r .art{background:rgba(255,255,255,.92);border-radius:50%;padding:18px;width:40%;bottom:18px;inset-inline-end:18px}
 .dfl{display:inline-flex;flex-wrap:wrap;background:var(--tile);border-radius:999px;padding:4px;gap:2px;border:1px solid var(--line)}
@@ -293,14 +301,15 @@ a.dcard:hover{border-color:var(--sea);transform:translateY(-3px)}
   </div>
   <div class="wrap">
     <div class="coms">
-      <a class="com q rv" href="../qalafa/index.html">
+      <a class="com q rv" href="../qalafa/index.html" style="order:1">
         <img class="art" src="../qalafa/img/qalafa-shipbuilder.webp" alt="قلاف ينحت بدن سفينة خشبية (صورة تعبيرية)">
+        <span class="badge"><img src="../shared/img/logo-color.webp" alt="شعار مركز النعيم الثقافي والتراثي"></span>
         <span class="k">لجنة</span><h3>القلافة وصناعة السفن</h3>
         <p>عماير ساحل النعيم، والأستاذ والقلاليف، وسبع مراحل من الجذع إلى البحر.</p>
         <div class="st"><div><b>~75</b><small>عمارة على الساحل</small></div><div><b>+200</b><small>قلاف أيام الازدهار</small></div></div>
         <span class="go">افتح التطبيق ‹</span>
       </a>
-      <a class="com z rv" href="../zeraa/index.html">
+      <a class="com z rv" href="../zeraa/index.html" style="order:3">
         <img class="art" src="../shared/img/palm.png" alt="">
         <span class="badge"><img src="../shared/img/logo-color.webp" alt="شعار مركز النعيم الثقافي والتراثي"></span>
         <span class="k">لجنة</span><h3>الزراعة ودواليب البرهامة</h3>
@@ -308,18 +317,31 @@ a.dcard:hover{border-color:var(--sea);transform:translateY(-3px)}
         <div class="st"><div><b>~800</b><small>نخلة لنعيم الكبيرة (1908)</small></div><div><b>6</b><small>أصناف نخيل مشهورة</small></div></div>
         <span class="go">افتح التطبيق ‹</span>
       </a>
-      <a class="com r rv" href="../retirees/index.html">
+      <a class="com r rv" href="../retirees/index.html" style="order:4">
         <img class="art" src="../shared/img/symbol.webp" alt="">
+        <span class="badge"><img src="../shared/img/logo-color.webp" alt="شعار مركز النعيم الثقافي والتراثي"></span>
         <span class="k">لجنة</span><h3>ملتقى متقاعدي النعيم</h3>
         <p>خبرات متراكمة.. وعطاء متجدد.. وتواصل بين الأجيال: ديوانية دورية، وبنك خبرات، وجسر بين الأجيال.</p>
         <div class="st"><div><b>7</b><small>برامج ومبادرات</small></div><div><b>5</b><small>مناطق مشاركة</small></div></div>
         <span class="go">افتح التطبيق ‹</span>
       </a>
-      <a class="com h rv" href="https://ammar2525.github.io/naim-apple-sample/">
-        <img class="art" src="../shared/img/logo-color.webp" alt="">
-        <span class="k">لجنة</span><h3>مركز النعيم الثقافي والتراثي</h3>
-        <p>ذاكرة المناطق الخمس في ستة أبواب: الأعلام والمهن والعادات والمؤسسات والتعليم.</p>
-        <div class="st"><div><b>5</b><small>مناطق</small></div><div><b>6</b><small>أبواب مشتركة</small></div></div>
+      <a class="com b rv" href="../bahar/index.html" style="order:2">
+        <svg class="art pearl" viewBox="0 0 220 200" aria-hidden="true">
+          <defs><radialGradient id="pg" cx="38%" cy="34%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#f3ead6"/><stop offset="1" stop-color="#c9b48a"/></radialGradient>
+          <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0b765"/><stop offset="1" stop-color="#8a5a16"/></linearGradient></defs>
+          <path d="M18 120 Q110 40 202 120 Q110 150 18 120Z" fill="url(#sh)" opacity=".95"/>
+          <path d="M40 116 Q110 62 180 116" fill="none" stroke="#f6dfa8" stroke-width="3" opacity=".6"/>
+          <path d="M60 113 Q110 78 160 113" fill="none" stroke="#f6dfa8" stroke-width="3" opacity=".45"/>
+          <path d="M18 122 Q110 196 202 122 Q110 150 18 122Z" fill="#6b4210"/>
+          <circle cx="110" cy="118" r="26" fill="url(#pg)"/>
+          <circle cx="101" cy="108" r="7" fill="#fff" opacity=".9"/>
+          <path d="M0 178 Q27 166 55 178 T110 178 T165 178 T220 178 V200 H0Z" fill="#2b6c8f" opacity=".85"/>
+          <path d="M0 188 Q27 178 55 188 T110 188 T165 188 T220 188 V200 H0Z" fill="#55bfea" opacity=".7"/>
+        </svg>
+        <span class="badge"><img src="../shared/img/logo-color.webp" alt="شعار مركز النعيم الثقافي والتراثي"></span>
+        <span class="k">ملف</span><h3>النعيم <em>الغوص</em> والبحر</h3>
+        <p>حكاية الإنسان والسفينة واللؤلؤ: القلافة والغوص والطواشة والمجتمع البحري والفنون والتحولات.</p>
+        <div class="st"><div><b>7</b><small>أبواب الملف البحري</small></div><div><b>اللؤلؤ</b><small>الغوص والطواشة</small></div></div>
         <span class="go">افتح التطبيق ‹</span>
       </a>
     </div>
