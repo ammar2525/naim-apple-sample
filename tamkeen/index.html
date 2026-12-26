@@ -49,7 +49,7 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
-<link rel="stylesheet" href="../shared/suite.css?v=20261226a">
+<link rel="stylesheet" href="../shared/suite.css?v=20261226b">
 </head>
 <body>
 <div class="topbar" aria-hidden="true"><i id="progBar"></i></div>
@@ -1007,6 +1007,27 @@ html{-webkit-text-size-adjust:100%}
 .sea-waves{height:70px}
 }
 @media(max-width:360px){.hero .below .stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* قسم النعيم الغوص والبحر: الأبواب السبعة داخل الصفحة بلا شريط تمرير */
+@media(min-width:900px){
+.chapw{margin-top:28px}
+.chap{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px!important;overflow:visible;padding:4px 0 8px;scroll-snap-type:none}
+.chap a{flex:none!important;min-height:150px!important;padding:14px 12px!important;border-radius:16px!important;gap:4px!important}
+.chap .no{font-size:30px!important}.chap small{font-size:12px!important}.chap b{font-size:14px!important;line-height:1.5}
+.chnav{display:none}
+}
+@media(min-width:600px) and (max-width:899px){
+.chap{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px!important;overflow:visible;padding:4px 0 8px;scroll-snap-type:none}
+.chap a{flex:none!important;min-height:140px!important;padding:14px 12px!important}
+.chap .no{font-size:28px!important}.chap b{font-size:14px!important}
+.chnav{display:none}
+}
+.chap{scrollbar-width:none}.chap::-webkit-scrollbar{display:none}
+/* تصغير خفيف لكل الأقسام لتتناسق على الشاشات */
+.sec{padding:clamp(46px,6.5vw,88px) 0}
+.big{font-size:clamp(28px,4.2vw,46px)!important;line-height:1.12}
+.sub{font-size:clamp(15px,1.7vw,19px)!important;line-height:1.6}
+.bento,.coms,.facts,.projs,.progs,.dir,.evs{margin-top:28px}
+@media(min-width:861px){.wrap{max-width:1120px}}
 </style>
 </body>
 </html>

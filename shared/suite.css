@@ -82,3 +82,6 @@ body.suite-lock{overflow:hidden}
 .suite-rv.suite-in{opacity:1;translate:none}
 @media (prefers-reduced-motion:reduce){.suite-rv{opacity:1;translate:none;transition:none}}
 @media print{.suite-rv{opacity:1;translate:none}}
+
+/* تصغير خفيف لصفحات اللجان على شاشات الحاسوب لتتناسق مع صفحة المركز */
+@media(min-width:861px){body[data-app]:not([data-app=hub]){zoom:.92}}
