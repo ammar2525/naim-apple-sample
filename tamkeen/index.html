@@ -84,7 +84,7 @@ nav.top .wrap{display:flex;align-items:center;gap:10px;height:84px}
   <div class="wrap">
     <a class="brand" href="#home" aria-label="مركز تمكين شباب النعيم ولجانه: البداية"><img class="day" src="../shared/img/logo-full.webp" alt="شعار مركز تمكين شباب النعيم"><img class="night" src="../shared/img/logo-full-night.webp" alt=""></a>
     <span class="hbrand" title="مركز النعيم الثقافي والتراثي"><img src="../shared/img/symbol-color.webp" alt="شعار مركز النعيم الثقافي والتراثي"><span>مركز النعيم<small>الثقافي والتراثي</small></span></span>
-    <div class="ln" id="links"><a href="#about">عن المركز</a><a class="xs" href="#profile">بطاقة المركز</a><a href="#committees">اللجان</a><a href="#sea">النعيم الغوص والبحر</a><a href="#events">الفعاليات</a><a href="#programs">البرامج</a><a href="#projects">المشاريع</a><a class="xs" href="#story">المسيرة</a><a href="#regions">المناطق</a><a href="#gov">الحوكمة</a><a href="#join">انضم إلينا</a><a class="xs" href="#contact">أسئلة وتواصل</a></div>
+    <div class="ln" id="links"><a href="#about">عن المركز</a><a class="xs" href="#profile">بطاقة المركز</a><a href="#committees">اللجان</a><a href="#events">الفعاليات</a><a href="#programs">البرامج</a><a href="#projects">المشاريع</a><a class="xs" href="#story">المسيرة</a><a href="#regions">المناطق</a><a href="#gov">الحوكمة</a><a href="#join">انضم إلينا</a><a class="xs" href="#contact">أسئلة وتواصل</a></div>
   </div>
 </nav>
 
@@ -421,18 +421,7 @@ a.dcard:hover{border-color:var(--sea);transform:translateY(-3px)}
 .sea .ctas .link{color:#7fd3f5}
 .sea .pill{background:#55bfea;color:#04263c}
 </style>
-<section class="sec sea" id="sea">
-  <div class="wrap center rv">
-    <div class="eyebrow">ملف جديد · من «الملف الجامع للتراث البحري»</div>
-    <h2 class="big">النعيم الغوص والبحر.</h2>
-    <p class="sub">حكاية الإنسان والسفينة واللؤلؤ في سبعة أبواب: القلافة والغوص والطواشة والمجتمع البحري والفنون والتحولات.</p>
-  </div>
-  <div class="wrap">
-    <div class="chapw rv"><div class="chap" id="chap" tabindex="0" aria-label="أبواب النعيم الغوص والبحر"></div></div>
-    <div class="chnav"><button type="button" id="chPrev" aria-label="الباب السابق">›</button><button type="button" id="chNext" aria-label="الباب التالي">‹</button></div>
-    <div class="ctas"><a class="pill" href="../bahar/index.html">ادخل إلى النعيم الغوص والبحر</a><a class="link" href="../bahar/index.html#fish">صيد الأسماك والحظور ‹</a><a class="link" href="../bahar/index.html#gloss">المعجم البحري ‹</a></div>
-  </div>
-</section>
+
 
 <style>
 .evbar{display:flex;justify-content:center;margin-top:34px}
@@ -808,14 +797,6 @@ const ws=[...lit.children];
 // عدّاد الأرقام
 const cnt=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cnt.unobserve(e.target);const b=e.target,n=+b.dataset.n;if(RM)return;const from=b.dataset.plain?n-73:0,t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/1400),v=Math.round(from+(n-from)*(1-Math.pow(1-p,3)));b.textContent=AR(v);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
 document.querySelectorAll('#stats b').forEach(b=>cnt.observe(b));
-
-// أبواب البحر
-const CH=[['الباب الأول','حين كان البحر مصدر الحياة','sea1'],['الباب الثاني','القلافة.. حين كانت الأخشاب تتحول إلى سفن','sea2'],['الباب الثالث','الغوص على اللؤلؤ.. رحلة البحث عن الرزق','sea3'],['الباب الرابع','اللؤلؤ والطواشة.. من قاع البحر إلى الأسواق','sea4'],['الباب الخامس','الإنسان في مواجهة البحر','sea5'],['الباب السادس','ذاكرة البحر.. الفنون والعادات والموروث','sea6'],['الباب السابع','أفول الغوص وتحول المجتمع البحري','sea7']];
-const chap=$('chap');
-chap.innerHTML=CH.map((c,i)=>`<a href="../bahar/index.html#${c[2]}"><span class="no">${AR(i+1)}</span><small>${c[0]}</small><b>${c[1]}</b></a>`).join('');
-const chGo=d=>{const w=chap.firstElementChild.getBoundingClientRect().width+14;chap.scrollBy({left:-d*w,behavior:RM?'auto':'smooth'})};
-$('chNext').onclick=()=>chGo(1);$('chPrev').onclick=()=>chGo(-1);
-chap.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();chGo(1)}if(e.key==='ArrowRight'){e.preventDefault();chGo(-1)}});
 
 // البرامج
 const SV=p=>`<svg viewBox="0 0 24 24">${p}</svg>`;
