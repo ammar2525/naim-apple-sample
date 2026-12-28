@@ -1129,6 +1129,8 @@ html{-webkit-text-size-adjust:100%}
 #profile>.wrap{padding:0;margin:0;max-width:none;width:100%}#profile>.wrap.center{text-align:start}#profile>.wrap.center .sub{margin-inline:0}
 #profile>.wrap:not(.center){display:contents}#profile .facts{margin:0}#profile .two,#profile #spaces{grid-column:1/-1}#profile .two{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
 #profile .nums{grid-template-columns:1fr 1fr;column-gap:18px}}
+/* خط فاصل خفيف بين «عن المركز» و«بطاقة المركز»، في الوسط ولا يصل إلى الطرفين */
+#profile::before{content:"";position:absolute;top:0;left:50%;width:min(62%,760px);height:2px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,light-dark(rgba(90,163,155,.75),rgba(127,211,245,.45)) 22%,light-dark(rgba(90,163,155,.75),rgba(127,211,245,.45)) 78%,transparent);pointer-events:none}
 </style>
 </body>
 </html>
