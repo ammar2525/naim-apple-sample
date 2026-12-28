@@ -2,7 +2,9 @@
 (function(){
   var SDK='https://www.gstatic.com/firebasejs/10.12.2/';
   var CFG={apiKey:"AIzaSyCApBKr89ycWYYsZ9j1c8UIb9cd-FLfo2s",authDomain:"naim-panel.firebaseapp.com",projectId:"naim-panel",storageBucket:"naim-panel.firebasestorage.app",messagingSenderId:"106036533726",appId:"1:106036533726:web:95d7837380b950ae94e54f"};
-  var DOC='bahar-outputs',O=window.__outputs;
+  var O=window.__outputs;
+  /* إعدادات الصفحة المستضيفة (صفحات لجان المركز مثلاً تستعمل المحرر نفسه من shared/committees.js) */
+  var C=Object.assign({doc:'bahar-outputs',site:'bahar',name:'المخرجات',folder:'النعيم والبحر · المخرجات',noun:'موضوع',nouns:'المواضيع',place:'المخرج',ex:'مثال: نجاة سفينة … في موسم …',hint:'اكتب المقال أو الرواية هنا…',kinds:null},O.cfg||{}),DOC=C.doc,N=C.noun;
   var db,me,box,key,draft,orig,urls={},busy=false;
   function ld(src){return new Promise(function(ok,no){if(document.querySelector('script[src="'+src+'"]'))return ok();var x=document.createElement('script');x.src=src;x.onload=ok;x.onerror=no;document.head.appendChild(x)})}
   function sdk(){return (window.firebase&&firebase.firestore&&firebase.auth?Promise.resolve():ld(SDK+'firebase-app-compat.js').then(function(){return ld(SDK+'firebase-auth-compat.js')}).then(function(){return ld(SDK+'firebase-firestore-compat.js')}))
@@ -36,7 +38,7 @@
   '#oaE .cf{position:fixed;inset:0;background:rgba(0,0,0,.4);display:grid;place-items:center;z-index:3;padding:12px}'+
   '#oaE .cf>div{background:#fff;border-radius:16px;padding:20px;width:min(680px,100%);max-height:88vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.35)}'+
   '#oaE .cf .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}#oaE .cf button.y{background:#0f4c4a;color:#fff;border:0;border-radius:999px;padding:9px 18px;font:inherit;font-weight:700;cursor:pointer}#oaE .cf button.n{background:#fff;color:#1d1d1f;border:1px solid #ccc;border-radius:999px;padding:9px 18px;font:inherit;cursor:pointer}'+
-  '#oaE .look{background:var(--bg,#fffaf2);border-radius:18px;padding:14px;margin-top:10px;border:1px dashed #c9d3d2}'+
+  '#oaE .look{background:var(--bg,#fffaf2);color:var(--ink,#1d1d1f);border-radius:18px;padding:14px;margin-top:10px;border:1px dashed #c9d3d2}'+
   '#oaE .look article{background:var(--tile,#fff);border-radius:18px;padding:18px}#oaE .look h3{margin:0 0 6px;font-size:21px}#oaE .look .meta{display:flex;gap:8px;font-size:12.5px;color:#777;margin-bottom:8px}#oaE .look .lv{color:#fff;border-radius:999px;padding:1px 10px;font-weight:700}'+
   '#oaE .look .x p{margin:0 0 10px;line-height:1.95;text-align:justify}#oaE .look .src{font-size:13px;color:#777;border-top:1px solid #eee;padding-top:8px}'+
   '#oaE .look .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:6px 0 12px}#oaE .look .gal.one{grid-template-columns:1fr}'+
@@ -63,14 +65,14 @@
   function check(after){
     var u=firebase.auth().currentUser;if(!u)return login(after);
     return db.collection('users').doc(u.uid).get().then(function(d){var p=d.exists?d.data():null;
-      if(!(p&&p.active&&p.role==='admin')){shell('المخرجات','<p class="err">هذا الحساب ليس حساب المدير العام، فلا يقدر يضيف أو يعدّل المواضيع.</p>');return}
+      if(!(p&&p.active&&p.role==='admin')){shell(C.name,'<p class="err">هذا الحساب ليس حساب المدير العام، فلا يقدر يضيف أو يعدّل '+C.nouns+'.</p>');return}
       me={uid:u.uid,name:p.name||''};after()});
   }
   function ready(after){
     if(db&&me)return after();
-    shell('المخرجات','<p class="nt">جارٍ التحميل…</p>');
+    shell(C.name,'<p class="nt">جارٍ التحميل…</p>');
     sdk().then(function(){return new Promise(function(ok){var un=firebase.auth().onAuthStateChanged(function(u){un();ok(u)})})}).then(function(u){return u?check(after):login(after)})
-      .catch(function(){shell('المخرجات','<p class="err">تعذّر تحميل أدوات الدخول. تأكد من الاتصال بالإنترنت.</p>')});
+      .catch(function(){shell(C.name,'<p class="err">تعذّر تحميل أدوات الدخول. تأكد من الاتصال بالإنترنت.</p>')});
   }
 
 
@@ -141,30 +143,32 @@
   function urlOf(id){return urls[id]?Promise.resolve(urls[id]):O.imgURL(id).then(function(u){urls[id]=u;return u})}
   function edit(k,id){ready(function(){
     key=k;var list=(O.get().topics[k]||[]),a=id?list.filter(function(x){return x.id===id})[0]:null;
-    draft=a?clone(a):{id:'t'+Date.now().toString(36),t:'',x:'',src:'',lv:'',ph:[]};if(!draft.ph)draft.ph=[];orig=clone(draft);draw();
+    draft=a?clone(a):{id:'t'+Date.now().toString(36),t:'',x:'',src:'',lv:'',ph:[]};if(!draft.ph)draft.ph=[];if(C.kinds&&!draft.kind)draft.kind=C.kinds[0];orig=clone(draft);draw();
   })}
   function draw(){
     var L=O.label(),LV=O.LV;
     var grid=draft.ph.map(function(p,i){return '<div class="ph"><img data-img="'+E(p.img)+'" alt=""><div class="c"><input type="text" data-cap="'+i+'" placeholder="سطر تحت الصورة (اختياري)" value="'+E(p.cap)+'">'+
       '<label class="ck"><input type="checkbox" data-fit="'+i+'"'+(p.fit==='cover'?' checked':'')+'> تعبئة الإطار (يقصّ الأطراف)</label><div class="b"><button type="button" data-mv="'+i+'" data-d="-1" title="قبلها">→</button><button type="button" data-mv="'+i+'" data-d="1" title="بعدها">←</button><button type="button" data-rm="'+i+'" title="حذف">🗑</button></div></div></div>'}).join('');
-    shell((orig.t?'تعديل موضوع':'موضوع جديد')+' · '+O.key().split('|').slice(1).join('|'),
-      '<p class="nt" style="margin:0">'+E(L.t)+' · المخرج: «'+E(L.o)+'»</p>'+
-      '<label class="l">عنوان الموضوع *</label><input type="text" id="oT" value="'+E(draft.t)+'" placeholder="مثال: نجاة سفينة … في موسم …">'+
-      '<label class="l">النص</label>'+ribbon()+'<div id="oX" class="ed" contenteditable="true" role="textbox" aria-multiline="true" aria-label="نص الموضوع" data-ph="اكتب المقال أو الرواية هنا…">'+(draft.h?O.clean(draft.h):O.paras(draft.x))+'</div><div class="hint">حدّد جزءاً من النص ثم اختر التنسيق، أو ضع المؤشر في فقرة لتحذفها أو تضيف بعدها. Ctrl+Z للتراجع.</div>'+
+    shell((orig.t?'تعديل '+N:N+' جديد')+' · '+O.label().o,
+      '<p class="nt" style="margin:0">'+E(L.t)+' · '+C.place+': «'+E(L.o)+'»</p>'+
+      '<label class="l">عنوان ال'+N+' *</label><input type="text" id="oT" value="'+E(draft.t)+'" placeholder="'+E(C.ex)+'">'+
+      '<label class="l">النص</label>'+ribbon()+'<div id="oX" class="ed" contenteditable="true" role="textbox" aria-multiline="true" aria-label="النص" data-ph="'+E(C.hint)+'">'+(draft.h?O.clean(draft.h):O.paras(draft.x))+'</div><div class="hint">حدّد جزءاً من النص ثم اختر التنسيق، أو ضع المؤشر في فقرة لتحذفها أو تضيف بعدها. Ctrl+Z للتراجع.</div>'+
+      (C.kinds?'<label class="l">النوع</label><select id="oK">'+C.kinds.map(function(v){return '<option'+(v===draft.kind?' selected':'')+'>'+E(v)+'</option>'}).join('')+'</select><label class="ck" style="margin-top:10px;font-size:14px"><input type="checkbox" id="oPin"'+(draft.pin?' checked':'')+'> تثبيت في أعلى الصفحة</label>':
       '<label class="l">المصدر / الراوي</label><input type="text" id="oS" value="'+E(draft.src)+'" placeholder="مثال: رواية الحاج … (2026)، أو كتاب …">'+
-      '<label class="l">درجة التحقق</label><select id="oL"><option value="">— بدون —</option>'+LV.map(function(v){return '<option'+(v===draft.lv?' selected':'')+'>'+E(v)+'</option>'}).join('')+'</select>'+
+      '<label class="l">درجة التحقق</label><select id="oL"><option value="">— بدون —</option>'+LV.map(function(v){return '<option'+(v===draft.lv?' selected':'')+'>'+E(v)+'</option>'}).join('')+'</select>')+
       '<label class="l">الصور ('+draft.ph.length+')</label><div class="grid">'+grid+'<label class="add">＋ إضافة صور<input type="file" accept="image/*" multiple id="oAdd"></label></div>'+
       '<p class="nt" style="margin-top:14px">ما يُنشر شي إلا بعد «معاينة قبل النشر» وموافقتك.</p>',
       '<button type="button" class="pri" id="oPv">معاينة قبل النشر</button><button type="button" class="sec" id="oCancel">إلغاء</button><span class="smsg"></span>');
     box.querySelectorAll('img[data-img]').forEach(function(im){urlOf(im.dataset.img).then(function(u){im.src=u})});
     box.querySelector('#oT').oninput=function(e){draft.t=e.target.value};
     bindRibbon();
+    if(C.kinds){box.querySelector('#oK').onchange=function(e){draft.kind=e.target.value};box.querySelector('#oPin').onchange=function(e){if(e.target.checked)draft.pin=1;else delete draft.pin}}else{
     box.querySelector('#oS').oninput=function(e){draft.src=e.target.value};
-    box.querySelector('#oL').onchange=function(e){draft.lv=e.target.value};
+    box.querySelector('#oL').onchange=function(e){draft.lv=e.target.value}}
     box.querySelectorAll('[data-cap]').forEach(function(i){i.oninput=function(){draft.ph[+i.dataset.cap].cap=i.value}});
     box.querySelectorAll('[data-fit]').forEach(function(i){i.onchange=function(){var p=draft.ph[+i.dataset.fit];if(i.checked)p.fit='cover';else delete p.fit}});
     box.querySelectorAll('[data-mv]').forEach(function(b){b.onclick=function(){var l=draft.ph,i=+b.dataset.mv,j=i+(+b.dataset.d);if(j<0||j>=l.length)return;var t=l[i];l[i]=l[j];l[j]=t;draw()}});
-    box.querySelectorAll('[data-rm]').forEach(function(b){b.onclick=function(){dlg('<p>تشيل هذه الصورة من الموضوع؟</p>','نعم، احذفها',function(){draft.ph.splice(+b.dataset.rm,1);draw()})}});
+    box.querySelectorAll('[data-rm]').forEach(function(b){b.onclick=function(){dlg('<p>تشيل هذه الصورة؟</p>','نعم، احذفها',function(){draft.ph.splice(+b.dataset.rm,1);draw()})}});
     box.querySelector('#oAdd').onchange=function(e){upload([].slice.call(e.target.files||[]))};
     box.querySelector('#oCancel').onclick=close;
     box.querySelector('#oPv').onclick=preview;
@@ -185,21 +189,21 @@
     var ready=[];
     files.reduce(function(p,f){return p.then(function(){return compress(f).then(function(c){c.name=f.name;ready.push(c)}).catch(function(e){say('تعذّر تجهيز '+f.name+': '+(e&&e.message||''),true)})})},Promise.resolve()).then(function(){
       busy=false;if(!ready.length)return;say('');
-      dlg('<p style="margin:0 0 8px;font-weight:700;font-size:16px">معاينة الصور قبل الإضافة ('+ready.length+')</p><p class="nt" style="margin:0 0 10px">تنضاف إلى الموضوع «'+E(draft.t||'جديد')+'». اكتب سطراً تحت الصورة إذا تبي، أو شِل علامة ✓ عن الصورة اللي ما تبيها.</p>'+
+      dlg('<p style="margin:0 0 8px;font-weight:700;font-size:16px">معاينة الصور قبل الإضافة ('+ready.length+')</p><p class="nt" style="margin:0 0 10px">تنضاف إلى ال'+N+' «'+E(draft.t||'جديد')+'». اكتب سطراً تحت الصورة إذا تبي، أو شِل علامة ✓ عن الصورة اللي ما تبيها.</p>'+
         '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">'+ready.map(function(c,i){return '<label style="display:block;border:1px solid #e3e8e7;border-radius:12px;overflow:hidden;background:#fafafa"><img src="'+c.data+'" alt="" style="width:100%;aspect-ratio:16/10;object-fit:contain;display:block;background:#e9eceb"><span class="ck" style="padding:6px"><input type="checkbox" data-ok="'+i+'" checked> '+E(c.name.slice(0,22))+'</span><input type="text" data-pc="'+i+'" placeholder="سطر تحت الصورة (اختياري)" style="width:calc(100% - 12px);margin:0 6px 6px;font-size:12.5px;padding:5px 7px"></label>'}).join('')+'</div>',
         'نعم، أضف الصور',function(d){
           var pick=ready.map(function(c,i){c.cap=(d.querySelector('[data-pc="'+i+'"]')||{}).value||'';c.ok=(d.querySelector('[data-ok="'+i+'"]')||{}).checked;return c}).filter(function(c){return c.ok});
           if(!pick.length){say('ما اخترت أي صورة.');return}
           busy=true;var n=0;say('جارٍ رفع الصور… 0 من '+pick.length);
-          pick.reduce(function(p,c){return p.then(function(){return db.collection('images').add({data:c.data,w:c.w,h:c.h,thumb:c.thumb,name:c.name,page:'bahar',folder:'النعيم والبحر · المخرجات',by:me.uid,byName:me.name,at:Date.now()})
+          pick.reduce(function(p,c){return p.then(function(){return db.collection('images').add({data:c.data,w:c.w,h:c.h,thumb:c.thumb,name:c.name,page:C.site,folder:C.folder,by:me.uid,byName:me.name,at:Date.now()})
               .then(function(r){urls[r.id]=c.data;if(O.prime)O.prime(r.id,c.data);draft.ph.push({img:r.id,cap:c.cap||''});n++;say('جارٍ رفع الصور… '+n+' من '+pick.length)}).catch(function(e){say('تعذّر رفع '+c.name+': '+(e&&e.message||''),true)})})},Promise.resolve())
-            .then(function(){busy=false;draw();say('أُضيفت '+n+' صورة للموضوع. اضغط «معاينة قبل النشر» لتشوفه وتنشره.')});
+            .then(function(){busy=false;draw();say('أُضيفت '+n+' صورة. اضغط «معاينة قبل النشر» لتشوفه وتنشره.')});
         },'إلغاء');
     });
   }
 
   function changes(){
-    var L=[];if(!orig.t)L.push('موضوع جديد: «'+draft.t+'»');else{if(orig.t!==draft.t)L.push('تعديل العنوان (كان «'+orig.t+'»)');if((orig.h||O.paras(orig.x||''))!==(draft.h||O.paras(draft.x||'')))L.push('تعديل النص');if((orig.src||'')!==(draft.src||''))L.push('تعديل المصدر');if((orig.lv||'')!==(draft.lv||''))L.push('تعديل درجة التحقق');}
+    var L=[];if(!orig.t)L.push(N+' جديد: «'+draft.t+'»');else{if(orig.t!==draft.t)L.push('تعديل العنوان (كان «'+orig.t+'»)');if((orig.h||O.paras(orig.x||''))!==(draft.h||O.paras(draft.x||'')))L.push('تعديل النص');if((orig.src||'')!==(draft.src||''))L.push('تعديل المصدر');if((orig.lv||'')!==(draft.lv||''))L.push('تعديل درجة التحقق');if((orig.kind||'')!==(draft.kind||''))L.push('تعديل النوع');if(!!orig.pin!==!!draft.pin)L.push(draft.pin?'تثبيت في أعلى الصفحة':'إلغاء التثبيت');}
     var oi=orig.ph.map(function(p){return p.img}),di=draft.ph.map(function(p){return p.img});
     var add=di.filter(function(x){return oi.indexOf(x)<0}).length,rm=oi.filter(function(x){return di.indexOf(x)<0}).length;
     if(add)L.push('إضافة '+add+' صورة');if(rm)L.push('حذف '+rm+' صورة');
@@ -208,10 +212,10 @@
     return L;
   }
   function preview(){
-    draft.t=draft.t.trim();if(!draft.t){say('اكتب عنوان الموضوع أول.',true);box.querySelector('#oT').focus();return}
+    draft.t=draft.t.trim();if(!draft.t){say('اكتب العنوان أول.',true);box.querySelector('#oT').focus();return}
     var L=changes();if(orig.t&&!L.length){say('ما فيه تغييرات للنشر.');return}
     var a=clone(draft);a.at=orig.at||Date.now();
-    var d=dlg('<p style="margin:0 0 6px;font-weight:700;font-size:16px">معاينة قبل النشر</p><p class="nt" style="margin:0">هكذا بيظهر الموضوع للزوار داخل نافذة «'+E(O.label().o)+'»:</p>'+
+    var d=dlg('<p style="margin:0 0 6px;font-weight:700;font-size:16px">معاينة قبل النشر</p><p class="nt" style="margin:0">هكذا بيظهر ال'+N+' للزوار داخل نافذة «'+E(O.label().o)+'»:</p>'+
       '<div class="look">'+O.articleHTML(a,urls,false)+'</div><p style="margin:12px 0 4px;font-weight:700">التغييرات:</p><ul style="margin:0;padding-inline-start:20px;line-height:1.9">'+L.map(function(x){return '<li>'+E(x)+'</li>'}).join('')+'</ul>',
       'نعم، انشر',function(){publish()},'رجوع للتعديل');
     if(O.bindZoom)O.bindZoom(d);
@@ -222,7 +226,7 @@
       var s=x.exists&&x.data().data,data=s?JSON.parse(s):{topics:{}};if(!data.topics)data.topics={};
       mut(data);
       return db.collection('pages').doc(DOC).set({data:JSON.stringify(data),updatedAt:t,updatedBy:me.name},{merge:true}).then(function(){
-        db.collection('log').add({at:t,by:me.uid,byName:me.name,action:'نشر',summary:'النعيم والبحر · المخرجات: '+msg,site:'bahar'}).catch(function(){});
+        db.collection('log').add({at:t,by:me.uid,byName:me.name,action:'نشر',summary:C.folder+': '+msg,site:C.site}).catch(function(){});
         O.set(data);return data});
     });
   }
@@ -235,11 +239,12 @@
   }
   function del(k,id){ready(function(){
     key=k;var a=(O.get().topics[k]||[]).filter(function(x){return x.id===id})[0];if(!a)return;
-    draft=null;shell('حذف موضوع','<p>تحذف الموضوع «'+E(a.t)+'» من نافذة «'+E(O.label().o)+'»؟ يختفي من الصفحة مباشرة.</p><div class="look">'+O.articleHTML(a,null,false)+'</div>','<button type="button" class="pri" id="oDel" style="background:#b42318">نعم، احذف</button><button type="button" class="sec" id="oNo">رجوع</button><span class="smsg"></span>');
+    draft=null;shell('حذف '+N,'<p>تحذف ال'+N+' «'+E(a.t)+'» من نافذة «'+E(O.label().o)+'»؟ يختفي من الصفحة مباشرة.</p><div class="look">'+O.articleHTML(a,null,false)+'</div>','<button type="button" class="pri" id="oDel" style="background:#b42318">نعم، احذف</button><button type="button" class="sec" id="oNo">رجوع</button><span class="smsg"></span>');
     box.querySelectorAll('.look [data-z]').forEach(function(b,i){var p=a.ph&&a.ph[i];if(p&&p.img)urlOf(p.img).then(function(u){b.querySelectorAll('img').forEach(function(im){im.src=u})})});
     box.querySelector('#oNo').onclick=close;
     box.querySelector('#oDel').onclick=function(){save(function(data){data.topics[k]=(data.topics[k]||[]).filter(function(x){return x.id!==id});if(!data.topics[k].length)delete data.topics[k]},'حذف «'+a.t+'»')
       .then(function(){if(box){box.remove();box=null}O.reopen()}).catch(function(e){say('تعذّر الحذف: '+(e&&e.message||''),true)})};
   })}
-  window.__outAdmin={edit:edit,del:del};
+  window.__outAdmin={edit:edit,del:del,ready:ready,shell:shell,save:save,dlg:dlg,say:say,close:close,el:function(){return box},compress:compress,
+    addImage:function(c){return db.collection('images').add({data:c.data,w:c.w,h:c.h,thumb:c.thumb,name:c.name,page:C.site,folder:C.folder,by:me.uid,byName:me.name,at:Date.now()}).then(function(r){if(O.prime)O.prime(r.id,c.data);return r.id})}};
 })();

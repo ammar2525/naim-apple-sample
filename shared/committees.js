@@ -1,0 +1,170 @@
+/* صفحات لجان المركز + ركن مجلس الإدارة (صفحة المركز /tamkeen/)
+   الحفظ: قاعدة بيانات اللوحة pages/tamkeen-committees
+     {coms:[{id,t,x,c,act,app,sub,wa,tasks:[],ach:[]}], board:[{id,n,r,m,img}], topics:{"<رمز اللجنة>":[{id,t,h,kind,pin,ph:[{img,cap,fit}],at,by}]}}
+   coms غير موجودة حتى يعدّل المدير اللجان أول مرة، وتُستعمل القائمة الافتراضية أدناه.
+   إعلانات مجلس الإدارة هي نفسها إعلانات «مكتب الإدارة» (office) فلا تُكتب مرتين.
+   النوافذ والمقالات من bahar/outputs.js، والمحرر من bahar/outputs-admin.js، وإدارة اللجان والأعضاء من committees-admin.js
+   رابط مباشر للجنة: #com=<رمز اللجنة>  ولإعلان: #com=<رمز اللجنة>&p=<رمز الإعلان> */
+(function(){
+var L=window.__outputs,$=function(id){return document.getElementById(id)};
+if(!L||!$('flist'))return;
+var BASE=document.currentScript.src.replace(/[^\/]*$/,''),DOC='tamkeen-committees';
+var API='https://firestore.googleapis.com/v1/projects/naim-panel/databases/(default)/documents/pages/'+DOC;
+var KINDS=['إعلان','رسالة','خبر','فعالية','إنجاز'];
+var DEF=[
+ {id:'office',act:1,c:'#06324f',t:'مكتب الإدارة',x:'إعلانات المركز وتعاميم الإدارة للأعضاء والأهالي.',tasks:['نشر إعلانات الإدارة وتعاميمها.','متابعة عمل اللجان والتنسيق بينها.'],ach:[]},
+ {id:'secretary',act:1,sub:1,wa:'',c:'#0476aa',t:'أمانة السر والاشتراكات',x:'الاشتراكات الشهرية والسنوية والتواصل مع الأعضاء.',tasks:['استلام الاشتراكات الشهرية والسنوية.','التواصل مع الأعضاء والرد على استفساراتهم.'],ach:[]},
+ {id:'pr',act:1,c:'#8a5a16',t:'لجنة العلاقات العامة',x:'التواصل مع الجهات والأهالي والتعريف بأنشطة المركز.',tasks:['التعريف بأنشطة المركز وفعالياته.','التواصل مع الجهات والأهالي.'],ach:[]},
+ {id:'youth',c:'#14858b',t:'الشباب والناشئة',x:'اكتشاف المواهب، القيادة، المهارات الحياتية، المعسكرات.'},
+ {id:'culture',c:'#6D4C9F',t:'الثقافة والمعرفة',x:'محاضرات، ندوات، مسابقات، قراءة وكتابة ومعارض.'},
+ {id:'sport',c:'#c24d00',t:'الرياضة',x:'بطولات، دوريات، لياقة، ألعاب جماعية وفردية.'},
+ {id:'training',c:'#1b5274',t:'التدريب والتأهيل',x:'ورش ودورات ومهارات رقمية ومهنية وشخصية.'},
+ {id:'volunteer',c:'#8a611a',t:'التطوع وخدمة المجتمع',x:'حملات ومبادرات وفرق تطوعية ومناسبات وطنية.'},
+ {id:'health',c:'#c0392b',t:'الصحة والوعي',x:'تثقيف صحي، إسعافات أولية، نشاط بدني.'},
+ {id:'family',c:'#a0453a',t:'الأسرة والمرأة',x:'لقاءات أسرية وبرامج توعوية ومبادرات مشاركة.'},
+ {id:'heritage',c:'#7a5013',t:'التراث والهوية',x:'توثيق التاريخ المحلي والموروث الشعبي والفعاليات التراثية.'},
+ {id:'tech',c:'#1F5FAD',t:'الابتكار والتكنولوجيا',x:'مبادرات رقمية ومهارات تقنية ومسابقات ابتكار.'},
+ {id:'partners',c:'#34782f',t:'الشراكات',x:'برامج مشتركة مع الجهات الرسمية والأهلية والتعليمية والصحية.'},
+ {id:'qalafa',c:'#1b5274',t:'القلافة وصناعة السفن',x:'إعلانات لجنة القلافة وأخبار ورشها.',app:'../qalafa/index.html'},
+ {id:'zeraa',c:'#34782f',t:'الزراعة ودواليب البرهامة',x:'إعلانات لجنة الزراعة ومواسمها.',app:'../zeraa/index.html'},
+ {id:'retirees',c:'#0f7075',t:'ملتقى متقاعدي النعيم',x:'إعلانات الملتقى والديوانية.',app:'../retirees/index.html'}
+];
+var DATA={topics:{}},cur='',sel='office',box=null,back=null,lead=0,closing=0;
+function E(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function coms(){return DATA.coms||DEF}
+function com(id){return coms().filter(function(c){return c.id===id})[0]}
+function col(c){return /^#[0-9a-f]{6}$/i.test(c.c||'')?c.c:'#0476aa'}
+function posts(id){return (DATA.topics[id]||[]).slice().sort(function(a,b){return (b.pin?1:0)-(a.pin?1:0)||(b.at||0)-(a.at||0)})}
+function plain(a){var d=new DOMParser().parseFromString(L.clean(a.h||'').replace(/<\/(p|div|li|h\d)>|<br>/g,' '),'text/html');return d.body.textContent.replace(/\s+/g,' ').trim()}
+function day(t){return t?new Date(t).toLocaleDateString('ar-BH-u-nu-latn',{year:'numeric',month:'long',day:'numeric'}):''}
+/* رقم الواتساب: ثمانية أرقام بحرينية أو رقم دولي كامل، وأي رقم ناقص يُعتبر غير موجود حتى لا يُفتح رابط خاطئ */
+function wa(n){n=String(n||'').replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632}).replace(/\D/g,'').replace(/^00/,'');if(n.length===8)n='973'+n;return n.length>=11&&n.length<=15&&(n.indexOf('973')!==0||n.length===11)?n:''}
+function waOf(c){var s=com('secretary');return wa(c&&c.wa)||wa(s&&s.wa)}
+function waLink(n,t){return 'https://wa.me/'+n+'?text='+encodeURIComponent(t)}
+function link(id,p){return location.origin+location.pathname+'#com='+id+(p?'&p='+p:'')}
+function isAdmin(){return document.documentElement.classList.contains('naim-admin')}
+
+var css=document.createElement('style');
+css.textContent='#outW .lead{font-size:17px;line-height:1.8;margin:0 0 14px}#outW .tw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-bottom:18px}'+
+'#outW .tw>div,#outW .subf{background:var(--alt);border-radius:18px;padding:16px 18px}#outW h3.h{font-size:18px;font-weight:900;margin:0 0 8px}#outW .tw ul{margin:0;padding-inline-start:20px;line-height:1.9}'+
+'#outW .subf{margin-bottom:18px}#outW .subf .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:10px 0 12px}#outW .subf label{display:block;font-size:14px;font-weight:700}'+
+'#outW .subf input,#outW .subf select{display:block;width:100%;min-height:46px;margin-top:4px;font:inherit;font-size:16px;color:var(--ink);background:var(--tile);border:1px solid var(--line);border-radius:12px;padding:6px 12px}'+
+'#outW .btn{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-weight:700}#outW .btn.wa{background:#137a43;border-color:#137a43;color:#fff}#outW .btn[aria-disabled=true]{background:var(--line);border-color:var(--line);color:var(--muted);cursor:default}'+
+'#outW .nt{font-size:14px;color:var(--muted);margin:8px 0 0}#outW .pa{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#outW article.hit{outline:3px solid var(--sea)}#outW article{overflow-wrap:anywhere}#outW header h2,#outW header small{padding-inline-end:84px;display:block}'+
+'.adm-b{margin-top:14px;min-height:44px;padding:8px 18px;border-radius:999px;background:#0f4c4a;color:#fff;font-weight:700;font-size:14px;border:0}';
+document.head.appendChild(css);
+
+/* ---------- القائمة وبطاقة اللجنة المختارة ---------- */
+function btn(c){var n=posts(c.id).length;return '<button type="button" data-c="'+E(c.id)+'" class="'+(c.id===sel?'on':'')+'" aria-haspopup="dialog" style="--c:'+col(c)+'"><i></i><span>'+E(c.t)+'</span>'+(n?'<em aria-label="'+n+' منشور">'+n+'</em>':'')+'</button>'}
+function list(){
+  var l=coms();if(!com(sel))sel=(l[0]||{}).id;
+  var a=l.filter(function(c){return c.act}),b=l.filter(function(c){return !c.act});
+  $('flist').innerHTML=(a.length?'<h4>اللجان الفاعلة</h4>'+a.map(btn).join(''):'')+(b.length?'<h4>لجان ومجالات أخرى</h4>'+b.map(btn).join(''):'');
+  show(sel);latest();board();
+  var n=$('nComs');if(n){n.dataset.n=l.length;n.textContent=l.length}
+}
+function show(id){
+  var c=com(id);if(!c){$('fshow').innerHTML='';return}sel=id;
+  $('flist').querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.c===id)});
+  var p=posts(id).slice(0,3);$('fshow').style.setProperty('--c',col(c));
+  $('fshow').innerHTML='<small>'+(c.act?'لجنة فاعلة':'لجنة ومجال عمل')+'</small><h4>'+E(c.t)+'</h4><p>'+E(c.x)+'</p>'+
+    (p.length?'<ul>'+p.map(function(a){return '<li><button type="button" data-open="'+E(id)+'" data-p="'+E(a.id)+'">'+E(a.t)+'</button></li>'}).join('')+'</ul>':'')+
+    '<div class="acts"><button type="button" data-open="'+E(id)+'">'+(c.sub?'الاشتراكات والإعلانات':'افتح صفحة اللجنة')+'</button>'+(c.app?'<a class="gh" href="'+E(c.app)+'">تطبيق اللجنة</a>':'')+'</div>';
+}
+/* إعلانات مكتب الإدارة تظهر في ركن مجلس الإدارة، فلا تتكرر هنا */
+function latest(){
+  var all=[];coms().forEach(function(c){if(c.id!=='office')posts(c.id).forEach(function(a){all.push([c,a])})});
+  all.sort(function(x,y){return (y[1].at||0)-(x[1].at||0)});
+  $('latest').innerHTML=all.length?'<div class="dirh"><h3>آخر إعلانات اللجان</h3></div><div class="lat">'+all.slice(0,3).map(function(q){return '<button type="button" data-open="'+E(q[0].id)+'" data-p="'+E(q[1].id)+'"><small>'+E(q[0].t)+' · '+E(day(q[1].at))+'</small><b>'+E(q[1].t)+'</b></button>'}).join('')+'</div>':'';
+}
+
+/* ---------- ركن مجلس الإدارة ---------- */
+function board(){
+  var B=DATA.board||[],P=posts('office').slice(0,6),el=$('crew'),nw=$('helm');if(!el)return;
+  el.className='crew'+(B.length?'':' none');
+  el.innerHTML=B.length?B.map(function(m,i){return '<figure class="mate'+(i?'':' cap')+'"><div class="pic"><span aria-hidden="true">'+E((m.n||'').trim().charAt(0))+'</span>'+(m.img?'<img data-i="'+E(m.img)+'" alt="'+E(m.n)+'" hidden>':'')+'</div><figcaption><small>'+E(m.r)+'</small><b>'+E(m.n)+'</b>'+(m.m?'<q>'+E(m.m)+'</q>':'')+'</figcaption></figure>'}).join(''):
+    '<p>تُنشر هنا أسماء أعضاء المجلس وصورهم ومناصبهم بعد اعتماد التشكيل.</p>';
+  imgs(el);
+  if(lead>=P.length)lead=0;var a=P[lead];nw.hidden=!a;if(!a){nw.innerHTML='';return}
+  var ph=(a.ph||[])[0],tx=plain(a);
+  nw.className='helm'+(ph?'':' np');
+  nw.innerHTML=(ph?'<div class="hp"><img data-i="'+E(ph.img)+'" alt="'+E(ph.cap||'')+'" hidden></div>':'')+'<div class="ht"><small>من مجلس الإدارة · '+E(a.kind||'إعلان')+' · '+E(day(a.at))+'</small><h3>'+E(a.t)+'</h3>'+(tx?'<p>'+E(tx.length>190?tx.slice(0,190).replace(/\s\S*$/,'')+'…':tx)+'</p>':'')+
+    '<div class="hb"><button type="button" class="pill" data-open="office" data-p="'+E(a.id)+'">اقرأ وتفاعل</button>'+(P.length>1?'<span class="hn"><button type="button" data-h="-1" aria-label="الإعلان السابق">›</button><b>'+(lead+1)+' / '+P.length+'</b><button type="button" data-h="1" aria-label="الإعلان التالي">‹</button></span>':'')+'</div></div>';
+  imgs(nw);
+  nw.querySelectorAll('[data-h]').forEach(function(b){b.onclick=function(){lead=(lead+(+b.dataset.h)+P.length)%P.length;board();var x=nw.querySelector('[data-h="'+b.dataset.h+'"]');if(x)x.focus()}});
+}
+function imgs(root){root.querySelectorAll('img[data-i]').forEach(function(im){L.imgURL(im.dataset.i).then(function(u){if(u){im.src=u;im.hidden=false}})})}
+
+/* ---------- نافذة اللجنة ---------- */
+function open(id,pid){
+  if(!com(id))return;cur=id;show(id);
+  if(!box){box=document.createElement('div');box.id='outW';box.style.display='none';box.setAttribute('data-cms-ui','');box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');document.body.appendChild(box);
+    box.addEventListener('click',function(e){if(e.target===box)close()});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&isOpen()&&!$('qvBox')&&!$('oaE'))close()})}
+  var was=isOpen();if(!was)back=document.activeElement;
+  draw();box.style.display='flex';document.documentElement.style.overflow='hidden';
+  if(!was){history.pushState({ow:1},'');box.scrollTop=0;box.querySelector('[data-x]').focus()}
+  if(pid){var ar=[].filter.call(box.querySelectorAll('article'),function(x){return x.dataset.id===pid})[0];if(ar){ar.classList.add('hit');ar.scrollIntoView({block:'start'})}}
+}
+function isOpen(){return box&&box.style.display!=='none'}
+function close(fromPop){
+  if(!isOpen())return;box.style.display='none';document.documentElement.style.overflow='';
+  if(!fromPop&&history.state&&history.state.ow){closing=1;history.back()}else unhash();
+  if(back&&back.isConnected)back.focus({preventScroll:true});
+}
+function unhash(){if(/^#com=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)}
+addEventListener('popstate',function(){var s=history.state;if(s&&(s.ow||s.qv))return;if(isOpen())close(true);else if(closing)unhash();closing=0});
+var MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function subForm(n){
+  var d=new Date(),y=d.getFullYear();
+  return '<form class="subf" id="subF"><h3 class="h">سداد الاشتراك</h3><p class="nt" style="margin:0">عبّئ البيانات وتُفتح لك رسالة واتساب جاهزة لأمانة السر، وأرفق فيها إيصال السداد. لا تُحفظ بياناتك في الموقع.</p><div class="f">'+
+    '<label>الاسم الكامل<input name="n" required autocomplete="name"></label><label>نوع الاشتراك<select name="k"><option>شهري</option><option>سنوي</option></select></label>'+
+    '<label data-m>الشهر<select name="m">'+MON.map(function(m,i){return '<option'+(i===d.getMonth()?' selected':'')+'>'+m+'</option>'}).join('')+'</select></label><label>السنة<select name="y">'+[y-1,y,y+1].map(function(v){return '<option'+(v===y?' selected':'')+'>'+v+'</option>'}).join('')+'</select></label>'+
+    '<label>ملاحظة (اختياري)<input name="o"></label></div>'+(n?'<button class="btn wa">أرسل عبر واتساب</button>':'<button class="btn" type="button" aria-disabled="true">الإرسال عبر واتساب قريباً</button>')+'</form>';
+}
+function draw(){
+  var c=com(cur),l=posts(cur),adm=isAdmin(),n=waOf(c),ul=function(t,a){return a&&a.length?'<div><h3 class="h">'+t+'</h3><ul>'+a.map(function(x){return '<li>'+E(x)+'</li>'}).join('')+'</ul></div>':''};
+  var tw=ul('المهام',c.tasks)+ul('الإنجازات',c.ach);
+  box.setAttribute('aria-label',c.t);
+  box.innerHTML='<div class="pn"><header style="--c1:'+col(c)+';--c2:color-mix(in srgb,'+col(c)+' 60%,#000)"><small>'+(c.act?'لجنة فاعلة':'لجنة ومجال عمل')+'</small><h2>'+E(c.t)+'</h2><button type="button" class="x" data-x>→ رجوع</button></header><div class="bd">'+
+    '<p class="lead">'+E(c.x)+'</p><div class="tools">'+(adm?'<button type="button" class="btn pri" data-add>＋ إضافة إعلان أو رسالة</button><button type="button" class="btn" data-set>⚙ تعديل بيانات اللجنة</button>':'')+
+    (n?'<a class="btn wa" target="_blank" rel="noopener" href="'+E(waLink(n,'السلام عليكم، رسالة إلى '+c.t+' – مركز تمكين شباب النعيم:\n'))+'">تواصل عبر واتساب</a>':'')+(c.app?'<a class="btn" href="'+E(c.app)+'">تطبيق اللجنة</a>':'')+'</div>'+
+    (c.sub?subForm(n):'')+(tw?'<div class="tw">'+tw+'</div>':'')+'<h3 class="h">الإعلانات والرسائل</h3>'+
+    (l.length?l.map(function(a){return L.articleHTML(a,null,adm)}).join(''):'<div class="empty">لا توجد إعلانات منشورة بعد.</div>')+'</div></div>';
+  box.querySelector('[data-x]').onclick=function(){close()};
+  var q=function(s,f){box.querySelectorAll(s).forEach(function(b){b.onclick=function(){f(b)}})};
+  q('[data-add]',function(){editor(function(A){A.edit(cur,null)})});q('[data-ed]',function(b){editor(function(A){A.edit(cur,b.dataset.ed)})});q('[data-del]',function(b){editor(function(A){A.del(cur,b.dataset.del)})});
+  q('[data-set]',function(){manage('com',cur)});
+  box.querySelectorAll('article').forEach(function(ar){
+    var a=l.filter(function(x){return x.id===ar.dataset.id})[0];if(!a)return;
+    ar.querySelectorAll('[data-z]').forEach(function(b,i){var p=a.ph[i];L.imgURL(p.img).then(function(u){b.querySelectorAll('img').forEach(function(im){im.src=u})})});
+    var u=link(cur,a.id),d=document.createElement('div');d.className='pa';
+    d.innerHTML=(n?'<a class="btn" target="_blank" rel="noopener" href="'+E(waLink(n,'بخصوص «'+a.t+'»:\n'))+'">علّق أو استفسر</a>':'')+'<a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('*'+a.t+'*\n'+c.t+' – مركز تمكين شباب النعيم\n'+u)+'">أرسله عبر واتساب</a><button type="button" class="btn">انسخ الرابط</button>';
+    var b=d.querySelector('button');b.onclick=function(){navigator.clipboard.writeText(u).then(function(){b.textContent='نُسخ الرابط ✓'},function(){prompt('انسخ الرابط:',u)})};
+    ar.appendChild(d)});
+  L.bindZoom(box);
+  var f=$('subF');if(f){f.k.onchange=function(){f.querySelector('[data-m]').hidden=f.k.value!=='شهري'};
+    f.onsubmit=function(e){e.preventDefault();if(!n||!f.n.value.trim())return;var mo=f.k.value==='شهري';
+      window.open(waLink(n,'السلام عليكم، أمانة السر – مركز تمكين شباب النعيم\nسداد اشتراك '+f.k.value+'\nالاسم: '+f.n.value.trim()+'\nالفترة: '+(mo?f.m.value+' ':'')+f.y.value+(f.o.value.trim()?'\nملاحظة: '+f.o.value.trim():'')+'\n(أرفق إيصال السداد مع هذه الرسالة)'),'_blank','noopener')}}
+}
+
+/* ---------- الإدارة: تُحمَّل عند الطلب فقط ---------- */
+function load(src,ok,fn){if(ok())return fn();var x=document.createElement('script');x.src=src+'?v='+Math.floor(Date.now()/60000);x.onload=fn;x.onerror=function(){alert('تعذّر تحميل أدوات الإدارة. تأكد من الاتصال بالإنترنت.')};document.head.appendChild(x)}
+function editor(fn){load(BASE+'../bahar/outputs-admin.js',function(){return window.__outAdmin},function(){fn(window.__outAdmin)})}
+function manage(what,id){editor(function(){load(BASE+'committees-admin.js',function(){return window.__comAdmin},function(){window.__comAdmin(what,id)})})}
+
+function set(d){DATA=d||{};if(!DATA.topics)DATA.topics={};list();if(isOpen()){if(com(cur))draw();else close()}}
+Object.assign(L,{cfg:{doc:DOC,site:'tamkeen',name:'لجان المركز',folder:'مركز التمكين · اللجان',noun:'إعلان',nouns:'الإعلانات',place:'الصفحة',ex:'مثال: فتح باب التسجيل في …',hint:'اكتب نص الإعلان أو الرسالة هنا…',kinds:KINDS},
+  get:function(){return DATA},set:set,draw:draw,key:function(){return cur},label:function(){var c=com(cur)||{t:''};return {t:'اللجان',o:c.t}},reopen:function(){open(cur)}});
+window.__coms={DEF:DEF,wa:wa,manage:manage};
+
+document.addEventListener('click',function(e){var b=e.target.closest('[data-open]');if(b)open(b.dataset.open,b.dataset.p);var m=e.target.closest('[data-manage]');if(m)manage(m.dataset.manage)});
+$('flist').addEventListener('click',function(e){var b=e.target.closest('button');if(b)open(b.dataset.c)});
+if(matchMedia('(hover:hover)').matches)$('flist').addEventListener('mouseover',function(e){var b=e.target.closest('button');if(b&&b.dataset.c!==sel)show(b.dataset.c)});
+$('flist').addEventListener('focusin',function(e){var b=e.target.closest('button');if(b&&b.dataset.c!==sel)show(b.dataset.c)});
+function route(){var m=location.hash.match(/^#com=([\w-]+)(?:&p=([\w-]+))?/);if(m)open(m[1],m[2])}
+addEventListener('hashchange',route);
+list();
+fetch(API).then(function(r){return r.ok?r.json():null}).then(function(d){var s=d&&d.fields&&d.fields.data&&d.fields.data.stringValue;if(s)set(JSON.parse(s))}).catch(function(){}).then(function(){
+  route();var a=location.search.match(/[?&]admin=(committees|board)\b/);if(a)manage(a[1]==='board'?'board':'coms')});
+})();

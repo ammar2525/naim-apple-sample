@@ -3,6 +3,7 @@
    الإضافة والتعديل للمدير العام فقط من outputs-admin.js، مع معاينة قبل النشر */
 (function(){
 var FS='https://firestore.googleapis.com/v1/projects/naim-panel/databases/(default)/documents/';
+var LIB=document.currentScript.hasAttribute('data-lib'); /* data-lib: أدوات العرض فقط، بدون تحميل مخرجات البحر */
 var BASE=document.currentScript.src.replace(/[^\/]*$/,'');
 var DATA={topics:{}},cache={},box=null,curKey='',curCh=0,curO='';
 function E(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -67,7 +68,7 @@ function articleHTML(a,urls,admin){
   var BL='data:image/gif;base64,R0lGODlhAQABAAAAACw=';var ph=(a.ph||[]).map(function(p){return {src:(urls&&urls[p.img])||p.src||BL,cap:p.cap||'',fit:p.fit||'',img:p.img}});
   var lv=LV.indexOf(a.lv);
   var d=a.at?new Date(a.at).toLocaleDateString('ar-BH',{year:'numeric',month:'long',day:'numeric'}):'';
-  return '<article data-id="'+E(a.id)+'"><h3>'+E(a.t||'(بدون عنوان)')+'</h3><div class="meta">'+(lv>=0?'<span class="lv" style="background:'+LVC[lv]+'">'+E(a.lv)+'</span>':'')+(d?'<span>'+E(d)+'</span>':'')+'</div>'+
+  return '<article data-id="'+E(a.id)+'"><h3>'+E(a.t||'(بدون عنوان)')+'</h3><div class="meta">'+(lv>=0?'<span class="lv" style="background:'+LVC[lv]+'">'+E(a.lv)+'</span>':'')+(a.kind?'<span class="lv" style="background:#0476aa">'+E(a.kind)+'</span>':'')+(a.pin?'<span>📌 مثبّت</span>':'')+(d?'<span>'+E(d)+'</span>':'')+'</div>'+
     (ph.length?'<div class="gal'+(ph.length===1?' one':'')+'">'+ph.map(function(p,i){return '<button type="button" data-z="'+i+'" aria-label="تكبير الصورة'+(p.cap?': '+E(p.cap):'')+'">'+fig(p)+'</button>'}).join('')+'</div>':'')+
     '<div class="x">'+body(a)+'</div>'+(a.src?'<div class="src"><b>المصدر:</b> '+E(a.src)+'</div>':'')+
     (admin?'<div class="adm"><button type="button" class="btn" data-ed="'+E(a.id)+'">✎ تعديل</button><button type="button" class="btn" data-del="'+E(a.id)+'">🗑 حذف</button></div>':'')+'</article>';
@@ -108,6 +109,7 @@ function counts(){document.querySelectorAll('.outb').forEach(function(b){var n=(
 
 window.__outputs={open:open,draw:function(){if(box&&box.style.display!=='none')draw();counts()},get:function(){return DATA},set:function(d){DATA=d||{topics:{}};if(!DATA.topics)DATA.topics={};counts();if(box&&box.style.display!=='none')draw()},
   clean:clean,paras:paras,prime:function(id,u){cache[id]=Promise.resolve(u)},articleHTML:articleHTML,bindZoom:bindZoom,imgURL:imgURL,LV:LV,key:function(){return curKey},label:function(){return {ch:curCh,o:curO,t:title(curCh)}},reopen:function(){open(curCh,curO)}};
+if(LIB)return;
 fetch(FS+'pages/bahar-outputs').then(function(r){return r.ok?r.json():null}).then(function(d){var s=d&&d.fields&&d.fields.data&&d.fields.data.stringValue;if(s)window.__outputs.set(JSON.parse(s));else counts()}).catch(function(){counts()});
 if(document.readyState!=='loading')counts();else addEventListener('DOMContentLoaded',counts);
 })();
