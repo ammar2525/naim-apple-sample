@@ -387,18 +387,22 @@ a.dcard:hover{border-color:var(--sea);transform:translateY(-3px)}
         <span class="go">افتح التطبيق ‹</span>
       </a>
     </div>
-    <div class="dirh rv"><h3>دليل اللجان والفرق</h3><div class="dfl" id="dfl" role="group" aria-label="تصفية حسب الحالة"></div></div>
+    <button type="button" class="dfield rv" id="dirBtn" aria-haspopup="dialog"><span class="ic"><svg viewBox="0 0 48 48"><rect x="6" y="6" width="15" height="15" rx="4"/><rect x="27" y="6" width="15" height="15" rx="4"/><rect x="6" y="27" width="15" height="15" rx="4"/><rect x="27" y="27" width="15" height="15" rx="4"/></svg></span><span class="dt"><b>دليل اللجان والفرق</b><small id="dirN"></small></span><i>ادخل واختر اللجنة ‹</i></button>
+  </div>
+  <div class="rsheet dsheet" id="cdir" role="dialog" aria-modal="true" aria-label="دليل اللجان والفرق"><div class="panel">
+    <div class="bar"><small>اللجان</small><button type="button" class="x" id="cdX" aria-label="إغلاق">✕</button></div>
+    <h2>دليل اللجان والفرق</h2>
+    <div class="dfl" id="dfl" role="group" aria-label="تصفية حسب الحالة"></div>
+    <div class="dir" id="dir"></div>
     <button type="button" class="adm-b" data-admin-only data-manage="coms" data-cms-ui>⚙ إدارة اللجان</button>
     <p class="fnote">يعرض الدليل حالة كل لجنة بوضوح. إدراج اسم لجنة هنا لا يعني أنها قائمة أو معتمدة، وتُنشر بصفتها الرسمية بعد قرار تشكيلها واختصاصاتها.</p>
-    <div class="dir" id="dir"></div>
     <details class="rules"><summary>قواعد عمل اللجان</summary><ul>
       <li>تعمل اللجنة ضمن اختصاصها وقرار تشكيلها وتحت المرجعية الإدارية للمركز.</li>
       <li>تقدم خطة عمل وموازنة تقديرية عند الاقتضاء وفق النظم المعتمدة.</li>
       <li>لا توقع اتفاقيات ولا ترتب التزامات مالية باسم المركز إلا بتفويض وموافقة أصحاب الصلاحية.</li>
       <li>توثق الاجتماعات والقرارات والأنشطة، وترفع تقارير دورية إلى مجلس الإدارة.</li>
       <li>تلتزم بسياسة حماية البيانات والصور والموافقات، وتحدّث بياناتها في التطبيق من خلال مسؤول مخوّل.</li>
-    </ul></details>
-  </div>
+    </ul></details>  </div></div>
 </section>
 
 <style>
@@ -768,7 +772,7 @@ footer a{color:#7fd3f5}
 .rsheet h2{font-size:clamp(30px,4vw,40px);margin-bottom:12px}
 .rsheet .body{display:grid;gap:12px;font-size:17.5px;line-height:1.85}
 .rsheet ul{padding-inline-start:22px;margin:0}
-body.lock{overflow:hidden}
+body.lock{overflow:hidden}body.lock .suite-back{display:none!important}
 .rsbd{margin-top:0}.rsbd[hidden]{display:none}
 .rsh{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}.rsh small{color:var(--muted);font-weight:700}
 .rsm{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}.rsm figure{margin:0;text-align:center}
@@ -852,22 +856,31 @@ const DIRL=[
  ['لجنة الزراعة ودواليب البرهامة','البساتين والعيون ومواسم النخلة وذاكرة البرهامة الخضراء.','app','../zeraa/index.html'],
  ['ملتقى متقاعدي النعيم','تنظيم مشاركة المتقاعدين والاستفادة من خبراتهم، وفق قرار الارتباط والتشكيل.','pend','../retirees/index.html'],
  ['لجنة التخطيط والتطوير','إعداد ومتابعة الخطط ومؤشرات الأداء وتحسين الإجراءات.','prop'],
- ['اللجنة الثقافية والعلمية','البرامج الثقافية والمعرفية والمحاضرات والمسابقات.','prop'],
- ['اللجنة الرياضية والصحية','الأنشطة الرياضية والبطولات والتوعية الصحية.','prop'],
- ['لجنة التدريب والتأهيل','الدورات والورش وبناء المهارات والقيادات.','prop'],
- ['لجنة العمل التطوعي','تنظيم المتطوعين والمبادرات وخدمة المجتمع.','prop'],
- ['لجنة الشباب والناشئة','استقطاب الشباب والناشئة وتنمية المواهب والمهارات.','prop'],
- ['لجنة المرأة والأسرة','البرامج الأسرية ومبادرات مشاركة المرأة.','prop'],
+ ['اللجنة الثقافية والعلمية','البرامج الثقافية والمعرفية والمحاضرات والمسابقات.','prop','#com=culture'],
+ ['اللجنة الرياضية والصحية','الأنشطة الرياضية والبطولات والتوعية الصحية.','prop','#com=sport'],
+ ['لجنة التدريب والتأهيل','الدورات والورش وبناء المهارات والقيادات.','prop','#com=training'],
+ ['لجنة العمل التطوعي','تنظيم المتطوعين والمبادرات وخدمة المجتمع.','prop','#com=volunteer'],
+ ['لجنة الشباب والناشئة','استقطاب الشباب والناشئة وتنمية المواهب والمهارات.','prop','#com=youth'],
+ ['لجنة المرأة والأسرة','البرامج الأسرية ومبادرات مشاركة المرأة.','prop','#com=family'],
  ['لجنة الإعلام والاتصال الرقمي','الأخبار والتوثيق والمنصات والتطبيق.','prop'],
- ['لجنة الشراكات والعلاقات','التنسيق مع الجهات وبناء التعاون المؤسسي.','prop'],
- ['لجنة التراث والهوية','توثيق التراث والتاريخ والهوية المحلية.','prop'],
+ ['لجنة الشراكات والعلاقات','التنسيق مع الجهات وبناء التعاون المؤسسي.','prop','#com=partners'],
+ ['لجنة التراث والهوية','توثيق التراث والتاريخ والهوية المحلية.','prop','#com=heritage'],
  ['لجنة تنمية الموارد','دراسة الموارد والرعاية والفرص وفق الأنظمة.','prop']];
-const drawDir=k=>{$('dir').innerHTML=DIRL.filter(d=>k==='all'||d[2]===k).map((d,i)=>{const t=ST[d[2]];const inner=`<span class="tag ${t[1]}">${t[0]}</span><h4>${d[0]}</h4><p>${d[1]}</p>`;const s=`style="animation-delay:${i*30}ms"`;return d[3]?`<a class="dcard" ${s} href="${d[3]}">${inner}</a>`:`<div class="dcard" ${s}>${inner}</div>`}).join('')};
+const drawDir=k=>{$('dir').innerHTML=DIRL.filter(d=>k==='all'||d[2]===k).map((d,i)=>{const t=ST[d[2]];const inner=`<span class="tag ${t[1]}">${t[0]}</span><h4>${d[0]}</h4><p>${d[1]}</p>`;const s=`style="animation-delay:${i*30}ms"`;return (d[3]||"").startsWith("#com=")?`<button type="button" class="dcard" ${s} data-open="${d[3].slice(5)}">${inner}<span class="dgo">افتح صفحة اللجنة ‹</span></button>`:d[3]?`<a class="dcard" ${s} href="${d[3]}">${inner}<span class="dgo">افتح التطبيق ‹</span></a>`:`<div class="dcard" ${s}>${inner}</div>`}).join('')};
 const DF=[['all','الكل'],['act','فاعلة'],['app','لها تطبيق'],['pend','قيد الاعتماد'],['prop','مقترحة']];
 const dfl=$('dfl');
 dfl.innerHTML=DF.map((f,i)=>`<button type="button" data-k="${f[0]}" aria-pressed="${i===0}">${f[1]} <small>(${AR(f[0]==='all'?DIRL.length:DIRL.filter(d=>d[2]===f[0]).length)})</small></button>`).join('');
 dfl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dfl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawDir(b.dataset.k)});
 drawDir('all');
+// الدليل حقل في الصفحة، ولجانه تفتح في نافذة مستقلة
+$('dirN').textContent=AR(DIRL.length)+' لجنة وفريقاً ومجال عمل';
+const cd=$('cdir');
+const openDir=()=>{cd.classList.add('open');document.body.classList.add('lock');cd.querySelector('.panel').scrollTop=0;history.pushState({dir:1},'');setTimeout(()=>$('cdX').focus(),300)};
+const hideDir=()=>{cd.classList.remove('open');document.body.classList.remove('lock');$('dirBtn').focus({preventScroll:true})};
+const closeDir=()=>{if(!cd.classList.contains('open'))return;if(history.state&&history.state.dir)history.back();else hideDir()};
+$('dirBtn').onclick=openDir;$('cdX').onclick=closeDir;cd.addEventListener('click',e=>{if(e.target===cd)closeDir()});
+addEventListener('popstate',()=>{const s=history.state;if(cd.classList.contains('open')&&!(s&&(s.dir||s.ow||s.qv)))hideDir()});
+addEventListener('keydown',e=>{const o=$('outW');if(e.key==='Escape'&&!(o&&o.style.display!=='none')&&!$('oaE')&&!$('qvBox'))closeDir()},true);
 
 // بطاقات اللجان: ميلان خفيف مع المؤشر
 if(!RM&&matchMedia('(hover:hover)').matches)document.querySelectorAll('.com').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.transform=`rotateY(${(x-.5)*8}deg) rotateX(${(.5-y)*8}deg) translateY(-4px)`;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});c.addEventListener('pointerleave',()=>{c.style.transform=''})});
@@ -1166,6 +1179,13 @@ html{-webkit-text-size-adjust:100%}
 .na{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.na>*{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;text-decoration:none;font-weight:700;font-size:14px}
 .nl .mr{min-height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;font-weight:800;color:var(--seat);font-size:15px}
 @media(max-width:760px){.nws{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style id="dir-field">
+.dfield{display:flex;align-items:center;gap:16px;width:100%;margin-top:20px;padding:18px 22px;border-radius:22px;border:1px solid var(--line);border-inline-start:6px solid var(--sea);background:var(--tile);color:inherit;text-align:start;box-shadow:0 14px 30px -22px rgba(6,50,79,.6);transition:transform .2s,border-color .2s}
+.dfield:hover{transform:translateY(-3px);border-color:var(--sea)}.dfield .ic{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:light-dark(#e3f2fb,#0f3550)}.dfield svg{width:28px;height:28px;fill:none;stroke:var(--seat);stroke-width:3}
+.dfield .dt{flex:1}.dfield b{display:block;font-size:22px;font-weight:900;line-height:1.35}.dfield small{color:var(--muted);font-weight:700;font-size:14.5px}.dfield i{flex:none;font-style:normal;font-weight:800;color:#fff;background:#0476aa;border-radius:999px;padding:10px 18px;font-size:15px}
+.dsheet .panel{width:min(1080px,100%);height:92svh;max-height:92svh}.dsheet .dfl{background:var(--alt)}.dsheet .dir{margin-top:16px}.dsheet .dcard{background:var(--alt);color:inherit;text-align:start;font:inherit;width:100%}.dsheet button.dcard:hover{border-color:var(--sea);transform:translateY(-3px)}.dsheet .dgo{margin-top:auto;padding-top:4px;color:var(--seat);font-weight:800;font-size:14px}.dsheet .rules{background:var(--alt)}
+@media(max-width:560px){.dfield{flex-wrap:wrap;padding:14px;gap:12px}.dfield i{width:100%;text-align:center}.dfield b{font-size:19px}}
 </style>
 </body>
 </html>
