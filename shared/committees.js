@@ -1,6 +1,6 @@
 /* صفحات لجان المركز + ركن مجلس الإدارة (صفحة المركز /tamkeen/)
    الحفظ: قاعدة بيانات اللوحة pages/tamkeen-committees
-     {coms:[{id,t,x,c,act,app,sub,wa,tel,iban,ben,fee,tasks:[],ach:[]}], board:[{id,n,r,m,img,cs:[رمز لجنة],tel}], topics:{"<رمز اللجنة>":[{id,t,h,kind,pin,ph:[{img,cap,fit}],at,by}]}}
+     {coms:[{id,t,x,c,act,app,sub,wa,tel,iban,ben,fee,mon,tasks:[],ach:[]}], board:[{id,n,r,m,img,cs:[رمز لجنة],tel}], topics:{"<رمز اللجنة>":[{id,t,h,kind,pin,ph:[{img,cap,fit}],at,by}]}}
    coms غير موجودة حتى يعدّل المدير اللجان أول مرة، وتُستعمل القائمة الافتراضية أدناه.
    إعلانات مجلس الإدارة هي نفسها إعلانات «مكتب الإدارة» (office) فلا تُكتب مرتين.
    النوافذ والمقالات من bahar/outputs.js، والمحرر من bahar/outputs-admin.js، وإدارة اللجان والأعضاء من committees-admin.js
@@ -13,7 +13,7 @@ var API='https://firestore.googleapis.com/v1/projects/naim-panel/databases/(defa
 var KINDS=['إعلان','رسالة','خبر','فعالية','إنجاز'];
 var DEF=[
  {id:'office',act:1,c:'#06324f',t:'مكتب الإدارة',x:'إعلانات المركز وتعاميم الإدارة للأعضاء والأهالي.',tasks:['نشر إعلانات الإدارة وتعاميمها.','متابعة عمل اللجان والتنسيق بينها.'],ach:[]},
- {id:'secretary',act:1,sub:1,wa:'32284000',tel:'33887786',iban:'BH10NBOB00000087107236',fee:'الاشتراك السنوي لعام 2026: 5 دنانير',c:'#0476aa',t:'أمانة السر والاشتراكات',x:'الاشتراكات الشهرية والسنوية والتواصل مع الأعضاء.',tasks:['استلام الاشتراكات الشهرية والسنوية.','التواصل مع الأعضاء والرد على استفساراتهم.'],ach:[]},
+ {id:'secretary',act:1,sub:1,wa:'32284000',tel:'33887786',iban:'BH10NBOB00000087107236',fee:'الاشتراك السنوي لعام 2026: 5 دنانير',c:'#0476aa',t:'أمانة السر والاشتراكات',x:'الاشتراكات السنوية والتواصل مع الأعضاء.',tasks:['استلام الاشتراكات السنوية وتجديدها.','التواصل مع الأعضاء والرد على استفساراتهم.'],ach:[]},
  {id:'pr',act:1,c:'#8a5a16',t:'لجنة العلاقات العامة',x:'التواصل مع الجهات والأهالي والتعريف بأنشطة المركز.',tasks:['التعريف بأنشطة المركز وفعالياته.','التواصل مع الجهات والأهالي.'],ach:[]},
  {id:'youth',c:'#14858b',t:'الشباب والناشئة',x:'اكتشاف المواهب، القيادة، المهارات الحياتية، المعسكرات.'},
  {id:'culture',c:'#6D4C9F',t:'الثقافة والمعرفة',x:'محاضرات، ندوات، مسابقات، قراءة وكتابة ومعارض.'},
@@ -125,7 +125,7 @@ var MON=['يناير','فبراير','مارس','أبريل','مايو','يون�
 function subForm(n,c){
   var d=new Date(),y=d.getFullYear(),ib=iban(c.iban);
   return '<form class="subf" id="subF"><h3 class="h">سداد الاشتراك</h3><p style="margin:0 0 8px">لأنكم شركاء في مسيرة العطاء، نرحّب بتجديد اشتراكاتكم.</p>'+(c.fee?'<p class="fee">'+E(c.fee)+'</p>':'')+'<p class="nt" style="margin:0">عبّئ البيانات وتُفتح لك رسالة واتساب جاهزة لأمانة السر، وأرفق فيها إيصال السداد. لا تُحفظ بياناتك في الموقع.</p>'+(ib?'<div class="ib"><span>التحويل إلى الحساب البنكي (IBAN)'+(c.ben?' · '+E(c.ben):'')+'<b dir="ltr">'+ib.replace(/(.{4})(?=.)/g,'$1 ')+'</b></span><button type="button" class="btn" data-ib="'+ib+'">انسخ الحساب</button></div>':'')+'<div class="f">'+
-    '<label>الاسم الكامل<input name="n" required autocomplete="name"></label><label>نوع الاشتراك<select name="k"><option>سنوي</option><option>شهري</option></select></label>'+
+    '<label>الاسم الكامل<input name="n" required autocomplete="name"></label><label'+(c.mon?'':' hidden')+'>نوع الاشتراك<select name="k"><option>سنوي</option>'+(c.mon?'<option>شهري</option>':'')+'</select></label>'+
     '<label data-m hidden>الشهر<select name="m">'+MON.map(function(m,i){return '<option'+(i===d.getMonth()?' selected':'')+'>'+m+'</option>'}).join('')+'</select></label><label>السنة<select name="y">'+[y-1,y,y+1].map(function(v){return '<option'+(v===y?' selected':'')+'>'+v+'</option>'}).join('')+'</select></label>'+
     '<label>ملاحظة (اختياري)<input name="o"></label></div>'+(n?'<button class="btn wa">أرسل عبر واتساب</button>':'<button class="btn" type="button" aria-disabled="true">الإرسال عبر واتساب قريباً</button>')+'</form>';
 }

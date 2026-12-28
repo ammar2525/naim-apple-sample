@@ -37,7 +37,7 @@ function form(k,id,only,role){
       inp('kW','رقم الواتساب (8 أرقام). إذا تركته فارغاً يُستعمل رقم أمانة السر',x.wa,' inputmode="tel" dir="ltr"')+
       inp('kQ','هاتف الاستفسار (اختياري، يظهر لكل الزوار)',x.tel,' inputmode="tel" dir="ltr"')+inp('kG','رسوم الاشتراك كما تظهر في النموذج',x.fee)+
       inp('kI','الحساب البنكي للاشتراكات IBAN (22 خانة تبدأ بـ BH)، يظهر في نموذج الاشتراك',x.iban,' dir="ltr"')+inp('kB','اسم صاحب الحساب (اختياري)',x.ben)+
-      '<label class="ck" style="margin-top:12px;font-size:14px"><input type="checkbox" id="kF"'+(x.act?' checked':'')+'> لجنة فاعلة (تظهر في أول القائمة)</label><label class="ck" style="margin-top:8px;font-size:14px"><input type="checkbox" id="kS"'+(x.sub?' checked':'')+'> تستلم الاشتراكات (يظهر نموذج الاشتراك)</label><label class="l" for="kC">لون اللجنة</label><input type="color" id="kC" value="'+E(x.c)+'">':
+      '<label class="ck" style="margin-top:12px;font-size:14px"><input type="checkbox" id="kF"'+(x.act?' checked':'')+'> لجنة فاعلة (تظهر في أول القائمة)</label><label class="ck" style="margin-top:8px;font-size:14px"><input type="checkbox" id="kS"'+(x.sub?' checked':'')+'> تستلم الاشتراكات (يظهر نموذج الاشتراك)</label><label class="ck" style="margin-top:8px;font-size:14px"><input type="checkbox" id="kM"'+(x.mon?' checked':'')+'> تستلم اشتراكات شهرية أيضاً (فعّلها بعد تحديد المبلغ)</label><label class="l" for="kC">لون اللجنة</label><input type="color" id="kC" value="'+E(x.c)+'">':
     inp('kT','الاسم *',x.n)+inp('kR','المنصب',x.r,' list="kRL" placeholder="مثال: عضو مجلس الإدارة"')+'<datalist id="kRL">'+ROLES.concat('أمين الصندوق','عضو مجلس الإدارة').map(function(r){return '<option value="'+E(r)+'">'}).join('')+'</datalist>'+
       '<label class="l">اللجان التي يعمل فيها</label><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px">'+K.coms().map(function(c){return '<label class="ck" style="font-size:14px"><input type="checkbox" data-cs="'+E(c.id)+'"'+((x.cs||[]).indexOf(c.id)>=0?' checked':'')+'> '+E(c.t)+'</label>'}).join('')+'</div>'+
       inp('kN','رقم الهاتف (اختياري)',x.tel,' inputmode="tel" dir="ltr"')+'<p class="nt" style="margin:4px 0 0;color:#b42318">تنبيه: الرقم الذي تكتبه هنا يظهر لكل زوار الموقع. اتركه فارغاً إذا لا تريد نشره.</p>'+ta('kX','كلمة قصيرة أو نبذة (اختياري)',x.m,60)+
@@ -58,7 +58,7 @@ function form(k,id,only,role){
       var tq=q('#kQ').value.trim();if(tq&&!K.wa(tq)){A.say('رقم الهاتف ناقص أو غير صحيح. الرقم البحريني 8 أرقام.',true);q('#kQ').focus();return}
       x.tel=tq;x.fee=q('#kG').value.trim();
       var ib=q('#kI').value.trim();if(ib&&!K.iban(ib)){A.say('رقم الحساب غير صحيح. راجع خاناته الـ22 كما هي في كشف البنك.',true);q('#kI').focus();return}ib=K.iban(ib);
-      x.t=n;x.x=q('#kX').value.trim();x.tasks=lines(q('#kA').value);x.ach=lines(q('#kH').value);x.wa=w;x.iban=ib;x.ben=q('#kB').value.trim();x.act=q('#kF').checked?1:0;x.sub=q('#kS').checked?1:0;x.c=q('#kC').value;
+      x.t=n;x.x=q('#kX').value.trim();x.tasks=lines(q('#kA').value);x.ach=lines(q('#kH').value);x.wa=w;x.iban=ib;x.ben=q('#kB').value.trim();x.act=q('#kF').checked?1:0;x.sub=q('#kS').checked?1:0;x.mon=q('#kM').checked?1:0;x.c=q('#kC').value;
     }else{var tl=q('#kN').value.trim();if(tl&&!K.wa(tl)){A.say('رقم الهاتف ناقص أو غير صحيح. الرقم البحريني 8 أرقام.',true);q('#kN').focus();return}
       x.tel=tl;x.cs=[].map.call(A.el().querySelectorAll('[data-cs]:checked'),function(b){return b.dataset.cs});x.n=n;x.r=q('#kR').value.trim();x.m=q('#kX').value.trim();delete x.c}
     var b=q('#kGo');b.disabled=true;
