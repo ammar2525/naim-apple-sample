@@ -67,7 +67,9 @@ document.head.appendChild(css);
 /* ---------- القائمة وبطاقة اللجنة المختارة ---------- */
 /* حقلا الصفحة: كل إعلان أو فعالية بطاقة مستقلة لها تصنيف، ويُفتح نصها وصورها داخل الحقل نفسه */
 var more={},fil={A:'',E:''},exp={},fo={},MAX=8;
-function list(){news();board();var n=$('nComs'),l=coms().length;if(n){n.dataset.n=l;n.textContent=l}}
+/* زر واتساب في قسم التواصل: رقم أمانة السر نفسه، ويختفي إذا أُزيل الرقم */
+function contactWa(){var b=$('ctWa'),n=waOf(null);if(!b)return;b.hidden=!n;if(n)b.href=waLink(n,'السلام عليكم، عندي استفسار لمركز تمكين شباب النعيم:\n')}
+function list(){news();board();contactWa();var n=$('nComs'),l=coms().length;if(n){n.dataset.n=l;n.textContent=l}}
 function cat(a){return a.cat||(a.kind&&KINDS.indexOf(a.kind)<0?a.kind:'عام')}
 function all(k){var r=[];coms().forEach(function(c){posts(c.id).forEach(function(a){if((a.kind==='فعالية')===(k==='E'))r.push({c:c,a:a})})});
   return r.sort(function(x,y){return (y.a.pin?1:0)-(x.a.pin?1:0)||(y.a.at||0)-(x.a.at||0)})}
