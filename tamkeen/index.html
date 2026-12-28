@@ -193,12 +193,14 @@ nav.top .wrap{display:flex;align-items:center;gap:10px;height:84px}
 </section>
 
 <style>
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:42px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:42px}
 .fact{background:var(--alt);border-radius:20px;padding:16px 18px;position:relative;overflow:hidden}
 .fact small{display:block;color:var(--muted);font-weight:700;font-size:13.5px}
 .fact b{display:block;font-size:21px;font-weight:900;line-height:1.35;margin-top:2px}
 .fact i{display:inline-flex;align-items:center;gap:6px;font-style:normal;font-size:12.5px;font-weight:700;color:var(--fc);margin-top:6px}
-.fact i::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.fact h4{font-size:16px;font-weight:900;color:var(--seat);margin-bottom:8px}
+.fact .rs{display:flex;gap:12px 0}.fact .fr{flex:1 1 0}.fact .fr+.fr{border-inline-start:1px solid var(--line);padding-inline-start:14px}.fact .fr:not(:last-child){padding-inline-end:14px}.fact b.en{text-align:right;font-size:17px}
+.fact i::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:currentColor}
 :root[data-theme=dark] .fact i{filter:brightness(1.6)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
 .panel2{background:var(--tile);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,3vw,30px)}
@@ -235,7 +237,8 @@ nav.top .wrap{display:flex;align-items:center;gap:10px;height:84px}
 @media(max-width:760px){.lat{grid-template-columns:minmax(0,1fr)}}
 .dirh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:48px}
 .dirh h3{font-size:24px;font-weight:900}
-@media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.fieldx{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.facts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.two,.fieldx{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.flist{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="sec" id="profile">
@@ -833,8 +836,12 @@ $('pf').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('pf').quer
 drawPr('*');
 
 // المركز في سطور
-const FC=[['الاسم الرسمي','مركز تمكين شباب النعيم','يُطابق مع شهادة التسجيل','#B8862B'],['بالإنجليزية','Al Naim Youth Enabling Center','تُراجع التسمية الرسمية','#B8862B'],['سنة التأسيس','2001م','تحتاج وثيقة الإشهار','#B8862B'],['رقم القيد','20','يُطابق مع سجل الوزارة','#B8862B'],['المحافظة','العاصمة','تؤيده البيانات الحكومية','#1e7a3c'],['المجمع','314','تؤيده البيانات الحكومية','#1e7a3c'],['المبنى','420','يُراجع العنوان التفصيلي','#B8862B'],['الجهة المشرفة','وزارة شؤون الشباب','الاسم الحكومي الحالي','#1e7a3c']];
-$('facts').innerHTML=FC.map(f=>`<div class="fact rv" style="--fc:${f[3]}"><small>${f[0]}</small><b${/[A-Za-z]/.test(f[1])?' dir="ltr" style="text-align:right;font-size:17px"':''}>${f[1]}</b><i>${f[2]}</i></div>`).join('');
+const FC=[
+ ['الاسم الرسمي',[['','مركز تمكين شباب النعيم','يُطابق مع شهادة التسجيل',0],['بالإنجليزية','Al Naim Youth Enabling Center','تُراجع التسمية الرسمية',0]]],
+ ['التأسيس والقيد',[['سنة التأسيس','2001م','تحتاج وثيقة الإشهار',0],['رقم القيد','20','يُطابق مع سجل الوزارة',0]]],
+ ['العنوان',[['المحافظة','العاصمة','تؤيده البيانات الحكومية',1],['المجمع','314','تؤيده البيانات الحكومية',1],['المبنى','420','يُراجع العنوان التفصيلي',0]]],
+ ['الجهة المشرفة',[['','وزارة شؤون الشباب','الاسم الحكومي الحالي',1]]]];
+$('facts').innerHTML=FC.map(f=>`<div class="fact rv"><h4>${f[0]}</h4><div class="rs">${f[1].map(r=>`<div class="fr" style="--fc:${r[3]?'#1e7a3c':'#8a611a'}">${r[0]?`<small>${r[0]}</small>`:''}<b${/[A-Za-z]/.test(r[1])?' dir="ltr" class="en"':''}>${r[1]}</b><i>${r[2]}</i></div>`).join('')}</div></div>`).join('');
 const GOALS=['الإسهام في تنمية النشء والشباب بدنياً ونفسياً وعقلياً وثقافياً واجتماعياً.','اكتشاف المواهب ورعايتها وتشجيع الإبداع والابتكار.','إشراك الشباب في البرامج الاجتماعية والثقافية والترويحية والرياضية.','استثمار أوقات الفراغ في أنشطة نافعة وبناءة.','تعزيز القيم الوطنية وروح المواطنة والانتماء.','تنمية الوعي الثقافي والصحي.','تشجيع مشاركة المرأة في البرامج والأنشطة وفق النظام والضوابط.','بناء المهارات القيادية وتحمل المسؤولية.','تعزيز المشاركة المجتمعية والتطوعية.','تطوير الشراكات مع المؤسسات ذات العلاقة.'];
 $('goals').innerHTML=GOALS.map(g=>`<li>${g}</li>`).join('');
 $('vals').innerHTML=['المواطنة والانتماء','المبادرة والمسؤولية','التعاون والعمل الجماعي','الاحترام وتكافؤ الفرص','التعلم والتطوير المستمر','النزاهة والشفافية','التطوع وخدمة المجتمع','الابتكار والاستدامة'].map(v=>`<span>${v}</span>`).join('');
