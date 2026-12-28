@@ -255,10 +255,10 @@ nav.top .wrap{display:flex;align-items:center;gap:10px;height:84px}
       <div class="panel2 rv" style="background:var(--alt);border:0"><h3>القيم المؤسسية</h3><div class="chips" id="vals"></div><h3 style="margin-top:26px">من نخدم</h3><p style="color:var(--muted)">النشء والشباب أولاً، ومعهم الأسرة والمرأة وكبار السن والمتقاعدون، في مناطق النعيم الخمس: الشرقي والوسطي والجنوبي والغربي والبرهامة.</p></div>
     </div>
     <div id="spaces" data-cms-ui>
-      <div class="dirh rv"><h3>الإعلانات وفعاليات المركز</h3><small style="color:var(--muted);font-weight:700">اضغط على أي إعلان أو فعالية لقراءة التفاصيل ومشاهدة الصور</small></div>
+      <div class="dirh rv"><h3>الإعلانات وفعاليات المركز</h3><small style="color:var(--muted);font-weight:700">اختر التصنيف، ثم اضغط على البطاقة لقراءة التفاصيل ومشاهدة الصور</small></div>
       <div class="nws rv">
-        <div class="nw" role="region" aria-label="إعلانات"><header><h4>إعلانات</h4><em id="nwAc"></em><button type="button" data-admin-only data-new="إعلان">＋ إضافة إعلان</button></header><div class="nl" id="nwA"></div></div>
-        <div class="nw nwe" role="region" aria-label="فعاليات"><header><h4>فعاليات</h4><em id="nwEc"></em><button type="button" data-admin-only data-new="فعالية">＋ إضافة فعالية</button></header><div class="nl" id="nwE"></div></div>
+        <div class="nw" role="region" aria-label="إعلانات"><header><h4>إعلانات</h4><em id="nwAc"></em><button type="button" data-admin-only data-new="إعلان">＋ إضافة إعلان</button></header><div class="nhost"></div><div class="nl" id="nwA"></div></div>
+        <div class="nw nwe" role="region" aria-label="فعاليات"><header><h4>فعاليات</h4><em id="nwEc"></em><button type="button" data-admin-only data-new="فعالية">＋ إضافة فعالية</button></header><div class="nhost"></div><div class="nl" id="nwE"></div></div>
       </div>
     </div>
   </div>
@@ -992,7 +992,7 @@ if(taps.length>=5){taps=[];location.href='https://ammar2525.github.io/naim-panel
 </script>
 <script src="../shared/qview.js?v=20261224b"></script>
 <script src="../bahar/outputs.js?v=20261228a" data-lib></script>
-<script src="../shared/committees.js?v=20261228i"></script>
+<script src="../shared/committees.js?v=20261228k"></script>
 <script src="../shared/announce.js?v=20261228a"></script>
 <script src="../shared/photos.js?v=20261224a" data-site="tamkeen" data-cards=".tile,.fact,.panel2,.dcard,.prog,.pj,.ev,.evc" data-virtual='{"#regions .rinfo": {"key": "#rT", "names": ["نعيم شرق", "نعيم وسط", "نعيم جنوب", "نعيم غرب", "البرهامة"], "before": "#rT"}}'></script>
 <script src="../panel/cms.js?v=10" data-site="tamkeen"></script>
@@ -1164,11 +1164,19 @@ html{-webkit-text-size-adjust:100%}
 .nw em{font-style:normal;font-weight:800;font-size:13px;background:rgba(255,255,255,.22);border-radius:999px;padding:1px 10px}.nw em:empty{display:none}
 .nw header button{margin-inline-start:auto;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:#fff;color:#0d1b26;font-weight:800;font-size:14px}
 .nl{padding:10px;display:grid;gap:8px}.nl>p{margin:0;padding:20px 12px;text-align:center;color:var(--muted);font-size:15px}
-.ni{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:start;background:var(--alt);border:1px solid transparent;border-radius:14px;padding:8px;color:inherit}.ni.np{grid-template-columns:minmax(0,1fr);padding:12px 14px}.ni:hover{border-color:var(--c)}
-.ni .th{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#0b2c45}.ni .th img{width:100%;height:100%;object-fit:cover;display:block}.ni .th img[hidden]{display:none}.ni .th i{position:absolute;bottom:5px;inset-inline-start:5px;font-style:normal;font-size:12px;font-weight:700;background:rgba(0,0,0,.6);color:#fff;border-radius:999px;padding:0 8px}
-.ni small{display:block;color:var(--muted);font-weight:700;font-size:12.5px}.ni b{display:block;font-size:16.5px;font-weight:900;line-height:1.45;overflow-wrap:anywhere}.ni span.ex{display:block;color:var(--muted);font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.nhost{scroll-margin-top:96px}.nl{gap:12px;padding:12px}
+.nf{display:flex;flex-wrap:wrap;gap:6px}.nf button{min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-weight:700;font-size:14px}.nf button i{font-style:normal;opacity:.75;font-size:12px}.nf button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.ni{--k:#4f6475;border:1px solid var(--line);border-inline-start:5px solid var(--k);border-radius:14px;background:var(--tile);overflow:hidden;scroll-margin-top:100px;box-shadow:0 6px 16px -12px rgba(6,50,79,.45)}.ni.op{border-color:var(--k)}
+.nh{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:start;background:none;border:0;padding:10px;color:inherit}.nh.np{grid-template-columns:minmax(0,1fr);padding:12px 14px}.nh:hover{background:var(--alt)}
+.ni .th{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#0b2c45}.ni .th img{width:100%;height:100%;object-fit:cover;display:block}.ni img[hidden]{display:none}.ni .th i{position:absolute;bottom:5px;inset-inline-start:5px;font-style:normal;font-size:12px;font-weight:700;background:rgba(0,0,0,.65);color:#fff;border-radius:999px;padding:0 8px}
+.ni .ct{display:inline-block;background:var(--k);color:#fff;border-radius:999px;font-size:12px;font-weight:800;padding:1px 10px;margin-inline-end:8px}.ni small{color:var(--muted);font-weight:700;font-size:12.5px}.ni b{font-weight:900}.nt2>b{display:block;font-size:16.5px;line-height:1.45;overflow-wrap:anywhere;margin-top:3px}.ni.op .nt2>b{font-size:20px}
+.ni .ex{display:block;color:var(--muted);font-size:14px;line-height:1.6;overflow-wrap:anywhere}.ni .md{display:block;color:var(--seat);font-weight:800;font-size:13px;margin-top:3px}
+.nb{padding:0 14px 14px}.ng{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-bottom:12px}.ng button{position:relative;padding:0;border:0;border-radius:12px;overflow:hidden;background:#0b2c45;aspect-ratio:4/3;cursor:zoom-in}.ng img{width:100%;height:100%;object-fit:cover;display:block}.ng.one{grid-template-columns:1fr}.ng.one button{aspect-ratio:auto;min-height:160px}.ng.one img{height:auto;max-height:440px;object-fit:contain}
+.ng span{position:absolute;inset:auto 0 0 0;padding:14px 8px 5px;color:#fff;font-size:12px;text-align:start;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.nx{font-size:16px;line-height:1.9;overflow-wrap:anywhere}.nx p{margin:0 0 8px}.nx h2{font-size:21px;margin:10px 0 6px}.nx h3{font-size:18px;margin:8px 0 5px}.nx ul,.nx ol{padding-inline-start:22px;margin:0 0 8px}
+.na{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.na>*{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;text-decoration:none;font-weight:700;font-size:14px}
 .nl .mr{min-height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;font-weight:800;color:var(--seat);font-size:15px}
-@media(max-width:760px){.nws{grid-template-columns:minmax(0,1fr)}.ni{grid-template-columns:100px minmax(0,1fr)}}
+@media(max-width:760px){.nws{grid-template-columns:minmax(0,1fr)}.nh{grid-template-columns:100px minmax(0,1fr)}}
 </style>
 </body>
 </html>
