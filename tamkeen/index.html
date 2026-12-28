@@ -1142,5 +1142,20 @@ html{-webkit-text-size-adjust:100%}
 /* خط فاصل خفيف بين «عن المركز» و«بطاقة المركز»، في الوسط ولا يصل إلى الطرفين */
 #profile::before{content:"";position:absolute;top:0;left:50%;width:min(62%,760px);height:2px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,light-dark(rgba(90,163,155,.75),rgba(127,211,245,.45)) 22%,light-dark(rgba(90,163,155,.75),rgba(127,211,245,.45)) 78%,transparent);pointer-events:none}
 </style>
+<style id="photos-fit">
+/* صور الأقسام والبطاقات داخل التنسيق الجديد: صورة القسم تحت العنوان وبجانب البطاقات */
+#profile>.qp-band,#about>.qp-band{display:block!important}
+#profile .qp-band q-gal,#about .qp-band q-gal{margin:12px 0 0;border-radius:18px;box-shadow:0 12px 28px -14px rgba(0,0,0,.35)}
+@media(min-width:861px){
+#profile>.qp-band,#about>.qp-band{grid-column:1;grid-row:2;align-self:stretch;display:flex!important}
+#profile .qp-band q-gal,#about .qp-band q-gal{aspect-ratio:auto;height:auto;min-height:170px;max-height:none;margin:0}
+#profile>.qp-band~.wrap .facts,#about>.qp-band~.wrap{grid-column:2;grid-row:1/3;align-self:stretch}
+#profile:has(>.qp-band),#about:has(>.qp-band){grid-template-rows:auto minmax(170px,1fr);row-gap:12px}
+#profile:has(>.qp-band)>.wrap.center,#about:has(>.qp-band)>.wrap.center{grid-column:1;grid-row:1}
+#profile .two{grid-row:auto}}
+#about .tile.has-qg q-gal{grid-row:1;aspect-ratio:auto;height:120px;margin:0 0 4px;border-radius:12px}
+#about .tile.has-qg .ic,#about .tile.has-qg h3,#about .tile.has-qg .more{grid-row:2}#about .tile.has-qg p{grid-row:3}
+@media(max-width:480px){#about .tile.has-qg .more{grid-row:4}}
+</style>
 </body>
 </html>
