@@ -1194,14 +1194,14 @@ html{-webkit-text-size-adjust:100%}
 </style>
 <style id="footer-ornament">
 /* نهاية الصفحة: الزخرفة مقلوبة، والشريط الملوّن آخر شيء */
-#contact~footer{--fw:300px;--ov:rgba(251,249,243,.25);--tp:246,245,241;background:linear-gradient(var(--ov),var(--ov)),url(img/orn-border.webp) center bottom/var(--fw) auto repeat-x,url(img/orn-tile.webp) center bottom calc(var(--fw)*1.9714)/var(--fw) auto repeat!important;color:#0b2c45;padding:70px 0 calc(var(--fw)*.98 + 26px)}
+#contact~footer{--fw:300px;--ov:rgba(251,249,243,.25);--tp:246,245,241;background:linear-gradient(var(--ov),var(--ov)),url(img/orn-border.webp) center bottom/var(--fw) auto repeat-x,url(img/orn-tile.webp) center bottom calc(var(--fw)*1.9714)/var(--fw) auto repeat!important;color:#0b2c45;min-height:calc(var(--fw)*1.2);padding:calc(var(--fw)*.5) 0 calc(var(--fw)*.25);display:flex;align-items:center;justify-content:center}
 #contact~footer::before{content:"";position:absolute;inset:0 0 auto;height:70px;background:linear-gradient(rgb(var(--tp)),rgba(var(--tp),0))}
-#contact~footer .wrap{position:relative;width:fit-content;max-width:calc(100% - 32px);margin-inline:auto;padding:18px 30px;background:rgba(255,255,255,.9);border:1px solid rgba(90,163,155,.55);border-radius:26px}
+#contact~footer .wrap{position:relative;width:fit-content;max-width:calc(100% - 32px);margin-inline:auto;padding:18px 30px;background:rgba(255,255,255,.96);box-shadow:0 14px 34px rgba(6,50,79,.18);border:1px solid rgba(90,163,155,.55);border-radius:26px}
 #contact~footer b{color:#06324f}#contact~footer .t .b2{color:#8a5a12}#contact~footer .flogos i{background:rgba(6,50,79,.2)}
 #contact~footer .fn,:root[data-theme=dark] #contact~footer .fd{display:none}:root[data-theme=dark] #contact~footer .fn{display:block}
 :root[data-theme=dark] #contact~footer{--ov:rgba(8,24,38,.8);--tp:8,24,38;color:#cfe3f0}
 :root[data-theme=dark] #contact~footer .wrap{background:rgba(12,32,48,.92)}:root[data-theme=dark] #contact~footer b{color:#fff}:root[data-theme=dark] #contact~footer .t .b2{color:#e9cf93}:root[data-theme=dark] #contact~footer .flogos i{background:rgba(255,255,255,.25)}
-@media(max-width:640px){#contact~footer{--fw:200px}}
+@media(max-width:640px){#contact~footer{--fw:260px;padding:calc(var(--fw)*.42) 0 calc(var(--fw)*.2)}#contact~footer .wrap{padding:14px 22px;gap:10px}}
 </style>
 </body>
 </html>
