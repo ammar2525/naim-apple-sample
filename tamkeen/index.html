@@ -1103,5 +1103,10 @@ html{-webkit-text-size-adjust:100%}
 .chap .no{font-size:30px!important}.chap small{font-size:12px!important}.chap b{font-size:14px!important;line-height:1.5}
 }
 </style>
+<style id="about-compact">
+/* قسم «عن المركز»: مساحة مدمجة (العينة 3) */
+#about{padding-block:clamp(18px,2.6vw,30px)!important}#about .big{margin-top:2px;margin-bottom:4px}#about .sub{margin-top:4px}#about .bento{margin-top:16px;gap:12px}#about .tile{padding:16px 16px 14px;gap:6px;min-height:0}#about .tile .ic{width:44px;height:44px;border-radius:14px}#about .tile svg{width:24px;height:24px}
+@media(max-width:860px){#about .bento{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#about .tile{padding:12px;border-radius:20px}}#about{padding-block:clamp(14px,1.7vw,20px)!important}#about .big{font-size:clamp(24px,3vw,34px)!important}#about .sub{font-size:16px;max-width:none}#about .sub .tag{margin-inline-start:6px}#about .bento{margin-top:12px;gap:10px}#about .tile{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:4px;align-items:center;padding:12px 14px;border-radius:18px}#about .tile .ic{width:36px;height:36px;border-radius:11px}#about .tile svg{width:20px;height:20px}#about .tile p,#about .tile .more{grid-column:1/-1}#about .tile p{align-self:start}
+</style>
 </body>
 </html>
