@@ -634,7 +634,9 @@ input:focus,select:focus{outline:none;border-color:var(--sea);box-shadow:0 0 0 4
           </div>
         </div>
         <label>مهارة أو هواية تحب أن تقدمها<input id="jSkill" placeholder="مثال: التصوير، النجارة، التدريس"></label>
-        <p class="tag" style="font-weight:500;font-size:13px;line-height:1.6;padding:8px 12px;border-radius:12px">نموذج تجريبي: لا تُرسل البيانات إلى أي جهة حتى يُربط بقناة تواصل المركز.</p>
+        <p id="jErr" role="alert" hidden></p>
+        <button type="button" id="jSend"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg>إرسال الطلب عبر واتساب</button>
+        <p id="jNote" role="status">يفتح الواتساب برسالة جاهزة إلى أمانة السر. راجعها ثم اضغط «إرسال». لا يحفظ الموقع بياناتك.</p>
       </form>
       <div class="card" id="card" aria-live="polite">
         <div class="hd"><span class="lg"><img src="../shared/img/logo-full.webp" alt="شعار مركز تمكين شباب النعيم"><i></i><img src="../shared/img/symbol-color.webp" alt="شعار مركز النعيم الثقافي والتراثي"></span><span>بطاقة عضو</span></div>
@@ -861,6 +863,22 @@ const CATG={m:['شاب','طالب','متقاعد','ولي أمر','باحث أو
 $('jSex').addEventListener('change',()=>{const a=$('jAge'),g=$('jSex').value,i=a.disabled?0:a.selectedIndex;a.disabled=!g;a.innerHTML=g?'<option value="">اختر الفئة</option>'+CATG[g].map(x=>`<option>${x}</option>`).join(''):'<option value="">اختر الجنس أولاً</option>';a.selectedIndex=g?i:0;upd()});
 const upd=()=>{$('cName').textContent=$('jName').value.trim()||'اكتب اسمك';$('cReg').textContent=$('jReg').value+($('jAge').value?' · '+$('jAge').value:'');$('cCom').replaceChildren(...[...document.querySelectorAll('#jCom input:checked')].map(i=>{const s=document.createElement('span');s.textContent=i.value;return s}));$('cSkill').textContent=$('jSkill').value.trim()?'أقدّم: '+$('jSkill').value.trim():''};
 $('jf').addEventListener('input',upd);upd();
+// إرسال الطلب: رسالة جاهزة إلى رقم أمانة السر نفسه المستخدم في زر التواصل
+const jBad=(id,t)=>{$('jErr').textContent=t;$('jErr').hidden=false;const e=$(id);e.setAttribute('aria-invalid','true');e.focus()};
+$('jf').addEventListener('input',e=>{$('jErr').hidden=true;e.target.removeAttribute('aria-invalid')});
+$('jSend').addEventListener('click',()=>{
+  const n=$('jName').value.trim().replace(/\s+/g,' '),k=$('jSkill').value.trim(),c=[...document.querySelectorAll('#jCom input:checked')].map(i=>i.value);
+  if(!n)return jBad('jName','اكتب اسمك أولاً.');
+  if(!$('jSex').value)return jBad('jSex','اختر الجنس.');
+  if(!$('jAge').value)return jBad('jAge','اختر الفئة.');
+  const w=$('ctWa'),num=w&&!w.hidden&&(w.href.match(/wa\.me\/(\d+)/)||[])[1];
+  if(!num){$('jErr').textContent='الإرسال عبر واتساب غير متاح حالياً. حاول لاحقاً.';$('jErr').hidden=false;return}
+  const m=['طلب انضمام إلى مركز تمكين شباب النعيم','','الاسم: '+n,'الجنس: '+$('jSex').selectedOptions[0].text,'الفئة: '+$('jAge').value,'المنطقة: '+$('jReg').value];
+  if(c.length)m.push('أرغب في المشاركة مع: '+c.join('، '));
+  if(k)m.push('مهارة أو هواية أقدمها: '+k);
+  window.open('https://wa.me/'+num+'?text='+encodeURIComponent(m.join('\n')),'_blank','noopener');
+  $('jNote').textContent='فتحنا لك الواتساب. لا يصل الطلب إلا بعد أن تضغط «إرسال» هناك، ثم تراجعه أمانة السر وترد عليك.';$('jNote').classList.add('ok');
+});
 const card=$('card');
 if(!RM&&matchMedia('(hover:hover)').matches){card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();card.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*14+'deg');card.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*14+'deg')});card.addEventListener('pointerleave',()=>{card.style.setProperty('--ry','0deg');card.style.setProperty('--rx','0deg')})}
 
@@ -1151,7 +1169,12 @@ html{-webkit-text-size-adjust:100%}
 @media(max-width:560px){#story{--dw:68px;--dh:92px;--df:68px}#story .od{gap:7px}#story .od span{border-radius:15px}#story .obr button{width:52px;font-size:14px}#story .obr::before,#story .obr::after{inset-inline-start:26px;width:calc(100% - 52px)}#story .obr::after{width:calc((100% - 52px)*var(--f))}#story .pcs>div{min-height:190px}}
 @media(prefers-reduced-motion:reduce){#story *{animation:none!important;transition:none!important}}
 </style>
-<style>#join select:disabled{opacity:.6;cursor:not-allowed}</style>
+<style>#join select:disabled{opacity:.6;cursor:not-allowed}
+#jSend{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border:0;border-radius:16px;background:#157f45;color:#fff;font:inherit;font-weight:700;font-size:18px;cursor:pointer;transition:background .2s}
+#jSend:hover{background:#0f6a38}#jSend:focus-visible{outline:3px solid #0b9ad8;outline-offset:3px}
+#jErr{margin:0;padding:10px 14px;border-radius:12px;background:#fdecea;color:#9b1c12;font-size:15px;font-weight:700}#jErr[hidden]{display:none}
+#jNote{margin:0;font-size:14px;line-height:1.8;text-align:center;opacity:.8}#jNote.ok{opacity:1;font-weight:700;color:#0f6a38}:root[data-theme=dark] #jNote.ok{color:#7fe0a8}
+#join [aria-invalid=true]{border-color:#c0392b!important;box-shadow:0 0 0 3px rgba(192,57,43,.18)}</style>
 <style id="contact-chat">
 /* أسئلة وتواصل: محادثة وبطاقات تواصل */
 #contact{padding-block:clamp(20px,2.6vw,34px) clamp(30px,4vw,54px)!important}:root:not([data-theme=dark]) #contact{background:linear-gradient(rgba(248,251,254,.5),rgba(248,251,254,.5)),url(img/orn-tile.webp) center/260px auto!important}
