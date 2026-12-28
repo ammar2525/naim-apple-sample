@@ -84,7 +84,7 @@ nav.top .wrap{display:flex;align-items:center;gap:10px;height:84px}
   <div class="wrap">
     <a class="brand" href="#home" aria-label="مركز تمكين شباب النعيم ولجانه: البداية"><img class="day" src="../shared/img/logo-full.webp" alt="شعار مركز تمكين شباب النعيم"><img class="night" src="../shared/img/logo-full-night.webp" alt=""></a>
     <span class="hbrand" title="مركز النعيم الثقافي والتراثي"><img src="../shared/img/symbol-color.webp" alt="شعار مركز النعيم الثقافي والتراثي"><span>مركز النعيم<small>الثقافي والتراثي</small></span></span>
-    <div class="ln" id="links"><a href="#about">عن المركز</a><a class="xs" href="#profile">بطاقة المركز</a><a class="xs" href="#board">مجلس الإدارة</a><a href="#committees">اللجان</a><a href="#sea">النعيم الغوص والبحر</a><a href="#events">الفعاليات</a><a href="#programs">البرامج</a><a href="#projects">المشاريع</a><a class="xs" href="#story">المسيرة</a><a href="#regions">المناطق</a><a href="#gov">الحوكمة</a><a href="#join">انضم إلينا</a><a class="xs" href="#contact">أسئلة وتواصل</a></div>
+    <div class="ln" id="links"><a href="#about">عن المركز</a><a class="xs" href="#profile">بطاقة المركز</a><a href="#committees">اللجان</a><a href="#sea">النعيم الغوص والبحر</a><a href="#events">الفعاليات</a><a href="#programs">البرامج</a><a href="#projects">المشاريع</a><a class="xs" href="#story">المسيرة</a><a href="#regions">المناطق</a><a href="#gov">الحوكمة</a><a href="#join">انضم إلينا</a><a class="xs" href="#contact">أسئلة وتواصل</a></div>
   </div>
 </nav>
 
@@ -287,18 +287,7 @@ nav.top .wrap{display:flex;align-items:center;gap:10px;height:84px}
 @media(max-width:860px){.crew{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.helm{grid-template-columns:minmax(0,1fr)}.helm .hp{min-height:0;aspect-ratio:16/10}}
 @media(max-width:560px){.mate.cap{grid-template-columns:minmax(0,1fr)}.mate b{font-size:17px}}
 </style>
-<section class="sec bridge" id="board" data-cms-ui>
-  <div class="wrap">
-    <div class="center rv">
-      <div class="eyebrow">مجلس الإدارة · دورة 2025–2029</div>
-      <h2 class="big">من يقود الدفّة.</h2>
-      <p class="sub">تعرّف على أعضاء مجلس الإدارة، واقرأ جديد إعلاناتهم من هنا مباشرة.</p>
-      <button type="button" class="adm-b" data-admin-only data-manage="board">⚙ إدارة الأعضاء والصور</button> <button type="button" class="adm-b" data-admin-only data-open="office">✎ إعلانات الإدارة</button>
-    </div>
-    <div class="helm" id="helm" hidden aria-live="polite"></div>
-    <div class="crew" id="crew"></div>
-  </div>
-</section>
+
 
 <style>
 .coms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:44px;perspective:1200px}
@@ -624,7 +613,7 @@ input:focus,select:focus{outline:none;border-color:var(--sea);box-shadow:0 0 0 4
   </div>
   <div class="wrap">
     <div class="two" style="margin-top:40px">
-      <div class="panel2 rv"><h3>مجلس الإدارة</h3><p><span class="tag">الدورة الحالية 2025–2029</span></p><div class="term" id="term"><b>2025</b><div class="bar"><i></i></div><b>2029</b></div><p style="margin-top:10px"><a class="link" href="#board">أعضاء المجلس وإعلاناتهم ‹</a></p><ul style="color:var(--muted);margin-top:12px;padding-inline-start:20px"><li>الاختصاصات والمسؤوليات.</li><li>قرارات المجلس المنشورة أو ملخصاتها المصرح بها.</li><li>التقارير السنوية.</li></ul></div>
+      <div class="panel2 rv"><h3>مجلس الإدارة</h3><p><span class="tag">الدورة الحالية 2025–2029</span></p><div class="term" id="term"><b>2025</b><div class="bar"><i></i></div><b>2029</b></div><p style="margin-top:10px"><button type="button" data-read="board" class="link"  style="border:0;background:none;padding:6px 0;font:inherit;font-weight:800;color:var(--seat);cursor:pointer">أعضاء المجلس ‹</button></p><ul style="color:var(--muted);margin-top:12px;padding-inline-start:20px"><li>الاختصاصات والمسؤوليات.</li><li>قرارات المجلس المنشورة أو ملخصاتها المصرح بها.</li><li>التقارير السنوية.</li></ul></div>
       <div class="panel2 rv"><h3>مبادئ الحوكمة</h3><ol class="nums" id="govp"></ol></div>
     </div>
     <div class="two">
