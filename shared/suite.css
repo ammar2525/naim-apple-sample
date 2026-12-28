@@ -85,3 +85,21 @@ body.suite-lock{overflow:hidden}
 
 /* تصغير خفيف لصفحات اللجان على شاشات الحاسوب لتتناسق مع صفحة المركز */
 @media(min-width:861px){body[data-app]:not([data-app=hub]){zoom:.92}}
+
+/* ===== النقشة خلفية موحّدة لموقع المركز ولجانه (الوضع الفاتح) ===== */
+:root{--orn:url(../tamkeen/img/orn-tile.webp)}
+:root:not([data-theme=dark]) body[data-app]{background:linear-gradient(rgba(248,251,254,.5),rgba(248,251,254,.5)),var(--orn) center top/260px auto!important}
+/* الأقسام الفاتحة شفافة فتظهر النقشة متصلة بلا فواصل */
+:root:not([data-theme=dark]) body[data-app=hub] section.sec[id],
+:root:not([data-theme=dark]) body[data-app=qalafa] section:is(.builder,.ships),
+:root:not([data-theme=dark]) body[data-app=zeraa] section:is(.gardens,.water),
+:root:not([data-theme=dark]) body[data-app=retirees] section.sec:not(.bank),
+:root:not([data-theme=dark]) body[data-app=bahar] section.alt{background:transparent!important}
+:root:not([data-theme=dark]) body[data-app=zeraa] header.hero{background:linear-gradient(#f7e7c4 0%,#f3dcae 38%,#e9cf98 60%,rgba(251,248,239,0) 100%)!important}
+/* الأشرطة الداكنة: النقشة نفسها خافتة تحت لون الشريط */
+:root:not([data-theme=dark]) body[data-app] :is(section.msg,section.tools,section.life,section.stats,section.bank,section.quote,footer){background:linear-gradient(var(--band),var(--band)),var(--orn) center/260px auto!important}
+body[data-app=hub]{--band:rgba(6,50,79,.93)}body[data-app=hub] section.msg{--band:rgba(4,119,171,.92)}
+body[data-app=qalafa]{--band:rgba(8,28,43,.93)}body[data-app=qalafa] section.tools{--band:rgba(13,42,63,.93)}
+body[data-app=zeraa]{--band:rgba(22,51,26,.93)}
+body[data-app=retirees]{--band:rgba(11,58,61,.93)}body[data-app=retirees] section.quote{--band:rgba(14,94,99,.93)}
+body[data-app=bahar]{--band:rgba(8,28,43,.93)}
