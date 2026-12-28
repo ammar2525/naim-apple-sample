@@ -174,5 +174,5 @@ function route(){var m=location.hash.match(/^#com=([\w-]+)(?:&p=([\w-]+))?/);if(
 addEventListener('hashchange',route);
 list();
 fetch(API).then(function(r){return r.ok?r.json():null}).then(function(d){var s=d&&d.fields&&d.fields.data&&d.fields.data.stringValue;if(s)set(JSON.parse(s))}).catch(function(){}).then(function(){
-  route();var a=location.search.match(/[?&]admin=(committees|board)\b/);if(a)manage(a[1]==='board'?'board':'coms')});
+  route();var a=location.search.match(/[?&]admin=(committees|board)\b/);if(a)manage(a[1]==='board'?'board':'coms');document.dispatchEvent(new Event('coms:ready'))});
 })();
