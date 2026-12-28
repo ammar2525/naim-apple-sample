@@ -86,8 +86,15 @@ function latest(){
 }
 
 /* ---------- ركن مجلس الإدارة ---------- */
+/* أعضاء المجلس داخل نافذة «من نحن»: من القائمة نفسها */
+function mates(){
+  var B=DATA.board||[],el=$('rsMates');if(!el)return;
+  el.className=B.length?'rsm':'';
+  el.innerHTML=B.length?B.map(function(m){return '<figure><div class="pc"><span aria-hidden="true">'+E((m.n||'').trim().charAt(0))+'</span>'+(m.img?'<img data-i="'+E(m.img)+'" alt="'+E(m.n)+'" hidden>':'')+'</div><figcaption><b>'+E(m.n)+'</b><small>'+E(m.r)+'</small></figcaption></figure>'}).join(''):'<p class="rse">تُنشر هنا أسماء أعضاء المجلس وصورهم ومناصبهم بعد اعتماد التشكيل.</p>';
+  imgs(el);
+}
 function board(){
-  var B=DATA.board||[],P=posts('office').slice(0,6),el=$('crew'),nw=$('helm');if(!el)return;
+  mates();var B=DATA.board||[],P=posts('office').slice(0,6),el=$('crew'),nw=$('helm');if(!el)return;
   el.className='crew'+(B.length?'':' none');
   el.innerHTML=B.length?B.map(function(m,i){var tel=wa(m.tel),cs=(m.cs||[]).map(com).filter(Boolean);return '<figure class="mate'+(!i&&rank(m.r)===0?' cap':'')+'"><div class="pic"><span aria-hidden="true">'+E((m.n||'').trim().charAt(0))+'</span>'+(m.img?'<img data-i="'+E(m.img)+'" alt="'+E(m.n)+'" hidden>':'')+'</div><figcaption><small>'+E(m.r)+'</small><b>'+E(m.n)+'</b>'+(m.m?'<q>'+E(m.m)+'</q>':'')+(cs.length||tel?'<div class="mc">'+cs.map(function(c){return '<button type="button" data-open="'+E(c.id)+'">'+E(c.t)+'</button>'}).join('')+(tel?'<a href="tel:+'+tel+'" dir="ltr" aria-label="اتصال بـ '+E(m.n)+'">'+E(tel.replace(/^973(\d{4})(\d{4})$/,'$1 $2'))+'</a>':'')+'</div>':'')+'</figcaption></figure>'}).join(''):
     '<p>تُنشر هنا أسماء أعضاء المجلس وصورهم ومناصبهم بعد اعتماد التشكيل.</p>';

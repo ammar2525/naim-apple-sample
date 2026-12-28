@@ -185,6 +185,7 @@ nav.top .wrap{display:flex;align-items:center;gap:10px;height:84px}
   <div class="wrap">
     <div class="bento">
       <button class="tile rv" type="button" data-read="who"><span class="ic"><svg viewBox="0 0 48 48"><circle cx="17" cy="16" r="6"/><circle cx="33" cy="18" r="5"/><path d="M5 40c1-8 6-12 12-12s11 4 12 12M28 40c.5-6 3-9 7-9s7 3 8 9"/></svg></span><h3>من نحن</h3><p>مركز شبابي بحريني لتنمية النشء والشباب، امتداد لنادي النعيم.</p><div class="more">اقرأ المزيد ‹</div></button>
+      <button class="tile rv" type="button" data-read="board"><span class="ic"><svg viewBox="0 0 48 48"><circle cx="24" cy="13" r="6"/><path d="M13 32c1-7 5-10 11-10s10 3 11 10"/><path d="M5 32h38M10 32v9M38 32v9"/></svg></span><h3>مجلس الإدارة</h3><p>أعضاء المجلس وصورهم ومناصبهم، دورة 2025–2029.</p><div class="more">تعرّف عليهم ‹</div></button>
       <button class="tile rv" type="button" data-read="vision"><span class="ic"><svg viewBox="0 0 48 48"><path d="M3 24s8-13 21-13 21 13 21 13-8 13-21 13S3 24 3 24z"/><circle cx="24" cy="24" r="6"/></svg></span><h3>الرؤية</h3><p>بيئة شبابية فاعلة تحتضن الطاقات والمواهب وتدعم المبادرات.</p><div class="more">اقرأ المزيد ‹</div></button>
       <button class="tile rv" type="button" data-read="mission"><span class="ic"><svg viewBox="0 0 48 48"><path d="M6 40 40 6M40 6H26M40 6v14"/><circle cx="14" cy="34" r="6"/></svg></span><h3>الرسالة</h3><p>تمكين النشء والشباب وتنمية قدراتهم ومهاراتهم.</p><div class="more">اقرأ المزيد ‹</div></button>
       <button class="tile rv" type="button" data-read="values"><span class="ic"><svg viewBox="0 0 48 48"><path d="M24 42S6 31 6 18a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 13-18 24-18 24z"/></svg></span><h3>القيم</h3><p>ثماني قيم، من المواطنة والانتماء إلى الابتكار والاستدامة.</p><div class="more">اقرأ المزيد ‹</div></button>
@@ -780,8 +781,14 @@ footer a{color:#7fd3f5}
 .rsheet .body{display:grid;gap:12px;font-size:17.5px;line-height:1.85}
 .rsheet ul{padding-inline-start:22px;margin:0}
 body.lock{overflow:hidden}
+.rsbd{margin-top:0}.rsbd[hidden]{display:none}
+.rsh{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}.rsh small{color:var(--muted);font-weight:700}
+.rsm{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}.rsm figure{margin:0;text-align:center}
+.rsm .pc{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,#0b6ba5,#0b2c45);display:grid;place-items:center;margin-bottom:8px}.rsm .pc span{font-size:46px;font-weight:900;color:rgba(255,255,255,.35)}.rsm .pc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.rsm b{display:block;font-size:16px;font-weight:900;line-height:1.4}.rsm small{display:block;color:var(--seat);font-weight:700;font-size:13.5px}
+.rse{color:var(--muted);font-size:15.5px;margin:0}
 </style>
-<div class="rsheet" id="rs" role="dialog" aria-modal="true" aria-label="قراءة"><div class="panel"><div class="bar"><small id="rsK">عن المركز</small><button type="button" class="x" id="rsX" aria-label="إغلاق">✕</button></div><h2 id="rsT"></h2><div class="body" id="rsB"></div></div></div>
+<div class="rsheet" id="rs" role="dialog" aria-modal="true" aria-label="قراءة"><div class="panel"><div class="bar"><small id="rsK">عن المركز</small><button type="button" class="x" id="rsX" aria-label="إغلاق">✕</button></div><h2 id="rsT"></h2><div class="body" id="rsB"></div><div class="rsbd" id="rsBoard" data-cms-ui hidden><div class="rsh"><small>دورة 2025–2029</small></div><div id="rsMates"></div><button type="button" class="adm-b" data-admin-only data-manage="board">＋ إضافة الأسماء والصور وتعديلها</button></div></div></div>
 
 <script src="../shared/suite.js?v=20261226a" data-root="../" data-app="hub" data-nav="nav.top .wrap" data-links="#links"></script>
 <script>
@@ -790,6 +797,7 @@ const $=id=>document.getElementById(id);
 const AR=n=>String(n); /* الأرقام بالإنجليزية */
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const READ={
+ board:['مجلس الإدارة',''],
  who:['من نحن',`<p>مركز تمكين شباب النعيم مركز شبابي بحريني يعمل ضمن منظومة المراكز الشبابية الخاضعة لإشراف الجهة الحكومية المختصة بشؤون الشباب في مملكة البحرين. ويهدف إلى الإسهام في تنمية النشء والشباب، واكتشاف المواهب وصقلها، وإتاحة الفرص للمشاركة في البرامج والأنشطة الثقافية والاجتماعية والرياضية والشبابية، وتعزيز روح المبادرة والمسؤولية والمشاركة المجتمعية.</p><p>ويشكل المركز مساحة منظمة لاحتضان طاقات الشباب وتطوير قدراتهم، وتوفير بيئة تتيح التعلم والمشاركة والعمل الجماعي، بالتعاون مع الجهات والمؤسسات والأفراد ذوي العلاقة.</p><p>يمتد تاريخه إلى نادي النعيم الثقافي والرياضي (1953)، ويخدم مناطق النعيم الشرقي والوسطي والجنوبي والغربي والبرهامة، ومن مشاريعه مركز النعيم الثقافي والتراثي وملتقى متقاعدي النعيم ولجنتا القلافة والزراعة.</p><p><span class="tag dr">من الملف التعريفي · يُراجع قبل الاعتماد</span></p>`],
  vision:['الرؤية',`<p>أن يكون مركز تمكين شباب النعيم بيئة شبابية فاعلة تحتضن الطاقات والمواهب، وتدعم المبادرات، وتسهم في تنمية المجتمع من خلال برامج مستدامة وشراكات مثمرة.</p><p><span class="tag dr">رؤية مقترحة في الملف التعريفي</span></p>`],
  mission:['الرسالة',`<p>تمكين النشء والشباب وتنمية قدراتهم ومهاراتهم، من خلال برامج تربوية وثقافية واجتماعية ورياضية وتطوعية، وتوفير فرص المشاركة والتعلم والابتكار، وتعزيز الشراكة المجتمعية في إطار الأنظمة المعتمدة.</p><p><span class="tag dr">رسالة مقترحة في الملف التعريفي</span></p>`],
@@ -798,7 +806,7 @@ const READ={
 const rs=$('rs');let rf=null;
 const closeRS=()=>{rs.classList.remove('open');document.body.classList.remove('lock');rf&&rf.focus({preventScroll:true})};
 $('rsX').onclick=closeRS;rs.addEventListener('click',e=>{if(e.target===rs)closeRS()});addEventListener('keydown',e=>{if(e.key==='Escape')closeRS()});
-document.querySelectorAll('[data-read]').forEach(b=>b.addEventListener('click',()=>{const r=READ[b.dataset.read];rf=b;$('rsT').textContent=r[0];$('rsB').innerHTML=r[1];rs.querySelector('.panel').scrollTop=0;rs.classList.add('open');document.body.classList.add('lock');setTimeout(()=>$('rsX').focus(),300)}));
+document.querySelectorAll('[data-read]').forEach(b=>b.addEventListener('click',()=>{const r=READ[b.dataset.read];rf=b;$('rsT').textContent=r[0];$('rsB').innerHTML=r[1];$('rsBoard').hidden=b.dataset.read!=='board';rs.querySelector('.panel').scrollTop=0;rs.classList.add('open');document.body.classList.add('lock');setTimeout(()=>$('rsX').focus(),300)}));
 
 // عبارة تضيء كلمة كلمة
 const lit=$('lit');
@@ -985,7 +993,7 @@ if(taps.length>=5){taps=[];location.href='https://ammar2525.github.io/naim-panel
 </script>
 <script src="../shared/qview.js?v=20261224b"></script>
 <script src="../bahar/outputs.js?v=20261228a" data-lib></script>
-<script src="../shared/committees.js?v=20261228f"></script>
+<script src="../shared/committees.js?v=20261228g"></script>
 <script src="../shared/announce.js?v=20261228a"></script>
 <script src="../shared/photos.js?v=20261224a" data-site="tamkeen" data-cards=".tile,.fact,.panel2,.dcard,.prog,.pj,.ev,.evc" data-virtual='{"#regions .rinfo": {"key": "#rT", "names": ["نعيم شرق", "نعيم وسط", "نعيم جنوب", "نعيم غرب", "البرهامة"], "before": "#rT"}}'></script>
 <script src="../panel/cms.js?v=10" data-site="tamkeen"></script>
@@ -1109,6 +1117,8 @@ html{-webkit-text-size-adjust:100%}
 #about{padding-block:clamp(18px,2.2vw,28px)!important}#about .big{margin-top:2px;font-size:clamp(26px,3.2vw,38px)!important}#about .sub{margin-top:4px;font-size:16px}#about .bento{margin-top:14px;gap:12px}#about .tile .ic{width:40px;height:40px;border-radius:12px}#about .tile svg{width:22px;height:22px}@media(min-width:861px){#about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);align-items:center;column-gap:28px;max-width:none;padding-inline:max(22px,calc(50% - 560px))!important}#about>.wrap{padding:0;margin:0;max-width:none;width:100%}#about>.wrap.center{text-align:start}#about .bento{margin:0;grid-template-columns:1fr 1fr}#about .sub .tag{margin-inline:0;display:inline-block}#about .tile{padding:14px 16px}}@media(max-width:860px){#about .bento{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#about .tile{padding:12px}}
 /* بطاقات أصغر (المقاس 3) */
 #about .bento{gap:8px}#about .tile{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:3px;align-items:center;align-content:center;padding:11px 14px;border-radius:16px}#about .tile .ic{width:34px;height:34px;border-radius:10px}#about .tile svg{width:19px;height:19px}#about .tile h3{font-size:18px}#about .tile p,#about .tile .more{grid-column:1/-1;margin:0}#about .tile{grid-template-columns:auto minmax(0,1fr) auto}#about .tile .more{grid-column:3;grid-row:1;font-size:13px}#about .tile p{grid-row:2}@media(max-width:480px){#about .tile{grid-template-columns:auto minmax(0,1fr);padding:10px}#about .tile .more{grid-column:1/-1;grid-row:3}}@media(min-width:861px){#about{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)!important}#about .tile{padding:9px 12px}#about .tile p{font-size:13.5px;line-height:1.5}}@media(max-width:480px){#about .tile p{font-size:13px;line-height:1.5}#about .tile{padding:8px 10px}#about .tile .ic{width:30px;height:30px}#about .tile h3{font-size:17px}}
+/* خمس بطاقات: الأخيرة بعرض السطر */
+#about .tile:nth-child(5){grid-column:1/-1}
 </style>
 <style id="profile-split">
 /* قسم «بطاقة المركز»: بتنسيق قسم «عن المركز» وخلفية الزخرفة نفسها */
