@@ -255,13 +255,11 @@ nav.top .wrap{display:flex;align-items:center;gap:10px;height:84px}
       <div class="panel2 rv" style="background:var(--alt);border:0"><h3>القيم المؤسسية</h3><div class="chips" id="vals"></div><h3 style="margin-top:26px">من نخدم</h3><p style="color:var(--muted)">النشء والشباب أولاً، ومعهم الأسرة والمرأة وكبار السن والمتقاعدون، في مناطق النعيم الخمس: الشرقي والوسطي والجنوبي والغربي والبرهامة.</p></div>
     </div>
     <div id="spaces" data-cms-ui>
-      <div class="dirh rv"><h3>الإعلانات وفعاليات المركز</h3><small style="color:var(--muted);font-weight:700">اختر لجنة لتقرأ إعلاناتها وتتواصل معها</small></div>
-      <div class="fieldx rv">
-        <div class="flist" id="flist" role="group" aria-label="اللجان ومجالات العمل"></div>
-        <div class="fshow" id="fshow"></div>
+      <div class="dirh rv"><h3>الإعلانات وفعاليات المركز</h3><small style="color:var(--muted);font-weight:700">اضغط على أي إعلان أو فعالية لقراءة التفاصيل ومشاهدة الصور</small></div>
+      <div class="nws rv">
+        <div class="nw" role="region" aria-label="إعلانات"><header><h4>إعلانات</h4><em id="nwAc"></em><button type="button" data-admin-only data-new="إعلان">＋ إضافة إعلان</button></header><div class="nl" id="nwA"></div></div>
+        <div class="nw nwe" role="region" aria-label="فعاليات"><header><h4>فعاليات</h4><em id="nwEc"></em><button type="button" data-admin-only data-new="فعالية">＋ إضافة فعالية</button></header><div class="nl" id="nwE"></div></div>
       </div>
-      <button type="button" class="adm-b" data-admin-only data-manage="coms">⚙ إدارة اللجان</button>
-      <div id="latest"></div>
     </div>
   </div>
 </section>
@@ -401,6 +399,7 @@ a.dcard:hover{border-color:var(--sea);transform:translateY(-3px)}
       </a>
     </div>
     <div class="dirh rv"><h3>دليل اللجان والفرق</h3><div class="dfl" id="dfl" role="group" aria-label="تصفية حسب الحالة"></div></div>
+    <button type="button" class="adm-b" data-admin-only data-manage="coms" data-cms-ui>⚙ إدارة اللجان</button>
     <p class="fnote">يعرض الدليل حالة كل لجنة بوضوح. إدراج اسم لجنة هنا لا يعني أنها قائمة أو معتمدة، وتُنشر بصفتها الرسمية بعد قرار تشكيلها واختصاصاتها.</p>
     <div class="dir" id="dir"></div>
     <details class="rules"><summary>قواعد عمل اللجان</summary><ul>
@@ -857,7 +856,7 @@ $('vals').innerHTML=['المواطنة والانتماء','المبادرة و�
 const ST={act:['فاعلة','ok'],app:['لها تطبيق','ok'],pend:['قيد الاعتماد',''],prop:['تصنيف مقترح','dr']};
 const DIRL=[
  ['مكتب الإدارة','إعلانات المركز وتعاميم الإدارة للأعضاء والأهالي.','act','#com=office'],
- ['أمانة السر والاشتراكات','الاشتراكات السنوية والتواصل مع الأعضاء.','act','#com=secretary'],
+ ['أمانة السر','التواصل مع الأعضاء والرد على استفساراتهم.','act','#com=secretary'],
  ['لجنة العلاقات العامة','التواصل مع الجهات والأهالي والتعريف بأنشطة المركز.','act','#com=pr'],
  ['مركز النعيم الثقافي والتراثي','دعم مشروع توثيق تاريخ النعيم وتراثها، وفق قرار الاعتماد والارتباط.','app'],
  ['لجنة القلافة وصناعة السفن','حفظ حرفة القلافة وعماراتها وأدواتها ونقلها إلى الشباب.','app','../qalafa/index.html'],
@@ -993,7 +992,7 @@ if(taps.length>=5){taps=[];location.href='https://ammar2525.github.io/naim-panel
 </script>
 <script src="../shared/qview.js?v=20261224b"></script>
 <script src="../bahar/outputs.js?v=20261228a" data-lib></script>
-<script src="../shared/committees.js?v=20261228g"></script>
+<script src="../shared/committees.js?v=20261228i"></script>
 <script src="../shared/announce.js?v=20261228a"></script>
 <script src="../shared/photos.js?v=20261224a" data-site="tamkeen" data-cards=".tile,.fact,.panel2,.dcard,.prog,.pj,.ev,.evc" data-virtual='{"#regions .rinfo": {"key": "#rT", "names": ["نعيم شرق", "نعيم وسط", "نعيم جنوب", "نعيم غرب", "البرهامة"], "before": "#rT"}}'></script>
 <script src="../panel/cms.js?v=10" data-site="tamkeen"></script>
@@ -1156,6 +1155,20 @@ html{-webkit-text-size-adjust:100%}
 #about .tile.has-qg q-gal{grid-row:1;aspect-ratio:auto;height:120px;margin:0 0 4px;border-radius:12px}
 #about .tile.has-qg .ic,#about .tile.has-qg h3,#about .tile.has-qg .more{grid-row:2}#about .tile.has-qg p{grid-row:3}
 @media(max-width:480px){#about .tile.has-qg .more{grid-row:4}}
+</style>
+<style id="news-boxes">
+/* حقلا «إعلانات» و«فعاليات» */
+.nws{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.nw{--c:#0476aa;background:var(--tile);border:1px solid var(--line);border-radius:18px;overflow:hidden}.nw.nwe{--c:#2b7a73}
+.nw header{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--c);color:#fff;min-height:56px}.nw h4{font-size:20px;font-weight:900;margin:0}
+.nw em{font-style:normal;font-weight:800;font-size:13px;background:rgba(255,255,255,.22);border-radius:999px;padding:1px 10px}.nw em:empty{display:none}
+.nw header button{margin-inline-start:auto;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:#fff;color:#0d1b26;font-weight:800;font-size:14px}
+.nl{padding:10px;display:grid;gap:8px}.nl>p{margin:0;padding:20px 12px;text-align:center;color:var(--muted);font-size:15px}
+.ni{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:start;background:var(--alt);border:1px solid transparent;border-radius:14px;padding:8px;color:inherit}.ni.np{grid-template-columns:minmax(0,1fr);padding:12px 14px}.ni:hover{border-color:var(--c)}
+.ni .th{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#0b2c45}.ni .th img{width:100%;height:100%;object-fit:cover;display:block}.ni .th img[hidden]{display:none}.ni .th i{position:absolute;bottom:5px;inset-inline-start:5px;font-style:normal;font-size:12px;font-weight:700;background:rgba(0,0,0,.6);color:#fff;border-radius:999px;padding:0 8px}
+.ni small{display:block;color:var(--muted);font-weight:700;font-size:12.5px}.ni b{display:block;font-size:16.5px;font-weight:900;line-height:1.45;overflow-wrap:anywhere}.ni span.ex{display:block;color:var(--muted);font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.nl .mr{min-height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;font-weight:800;color:var(--seat);font-size:15px}
+@media(max-width:760px){.nws{grid-template-columns:minmax(0,1fr)}.ni{grid-template-columns:100px minmax(0,1fr)}}
 </style>
 </body>
 </html>

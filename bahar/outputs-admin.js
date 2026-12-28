@@ -141,9 +141,9 @@
 
   /* ---------- المحرر ---------- */
   function urlOf(id){return urls[id]?Promise.resolve(urls[id]):O.imgURL(id).then(function(u){urls[id]=u;return u})}
-  function edit(k,id){ready(function(){
+  function edit(k,id,kind){ready(function(){
     key=k;var list=(O.get().topics[k]||[]),a=id?list.filter(function(x){return x.id===id})[0]:null;
-    draft=a?clone(a):{id:'t'+Date.now().toString(36),t:'',x:'',src:'',lv:'',ph:[]};if(!draft.ph)draft.ph=[];if(C.kinds&&!draft.kind)draft.kind=C.kinds[0];orig=clone(draft);draw();
+    draft=a?clone(a):{id:'t'+Date.now().toString(36),t:'',x:'',src:'',lv:'',ph:[]};if(!draft.ph)draft.ph=[];if(C.kinds&&!draft.kind)draft.kind=kind||C.kinds[0];orig=clone(draft);draw();
   })}
   function draw(){
     var L=O.label(),LV=O.LV;
