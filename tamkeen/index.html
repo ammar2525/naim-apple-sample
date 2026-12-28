@@ -619,9 +619,10 @@ input:focus,select:focus{outline:none;border-color:var(--sea);box-shadow:0 0 0 4
       <form class="form" id="jf" onsubmit="return false">
         <label>الاسم<input id="jName" autocomplete="name" placeholder="اسمك الكريم"></label>
         <div class="row">
-          <label>المنطقة<select id="jReg"><option>النعيم الشرقي</option><option>النعيم الوسطي</option><option>النعيم الجنوبي</option><option>النعيم الغربي</option><option>البرهامة</option></select></label>
-          <label>الفئة<select id="jAge"><option>شاب أو شابة</option><option>طالب أو طالبة</option><option>متقاعد أو متقاعدة</option><option>ولي أمر</option><option>باحث أو صاحب خبرة</option></select></label>
+          <label>الجنس<select id="jSex"><option value="">اختر الجنس</option><option value="m">ذكر</option><option value="f">أنثى</option></select></label>
+          <label>الفئة<select id="jAge" disabled><option value="">اختر الجنس أولاً</option></select></label>
         </div>
+        <label>المنطقة<select id="jReg"><option>النعيم الشرقي</option><option>النعيم الوسطي</option><option>النعيم الجنوبي</option><option>النعيم الغربي</option><option>البرهامة</option></select></label>
         <div><b style="font-size:15px">أرغب في المشاركة مع</b>
           <div class="chk" id="jCom" style="margin-top:8px">
             <label><input type="checkbox" value="القلافة">القلافة</label>
@@ -638,7 +639,7 @@ input:focus,select:focus{outline:none;border-color:var(--sea);box-shadow:0 0 0 4
       <div class="card" id="card" aria-live="polite">
         <div class="hd"><span class="lg"><img src="../shared/img/logo-full.webp" alt="شعار مركز تمكين شباب النعيم"><i></i><img src="../shared/img/symbol-color.webp" alt="شعار مركز النعيم الثقافي والتراثي"></span><span>بطاقة عضو</span></div>
         <div class="nm" id="cName">اكتب اسمك</div>
-        <div class="rg" id="cReg">النعيم الشرقي · شاب أو شابة</div>
+        <div class="rg" id="cReg">النعيم الشرقي</div>
         <div class="cs" id="cCom"></div>
         <div id="cSkill" style="opacity:.9;font-size:14px"></div>
         <div class="ft">معاينة شكل البطاقة، وليست بطاقة عضوية</div>
@@ -708,7 +709,7 @@ footer a{color:#7fd3f5}
         </div>
       </div>
     </div>
-    <a class="wab" id="ctWa" target="_blank" rel="noopener" data-cms-ui hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.8-2.300-1.2-1 1c-1.1-.5-1.700-1.100-2.2-2.2l1-1L10.800 7.500z"/></svg><span><b>تواصل معنا عبر واتساب</b><small>أمانة السر</small></span></a>
+    <a class="wab" id="ctWa" target="_blank" rel="noopener" data-cms-ui hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.8-2.300-1.2-1 1c-1.1-.5-1.700-1.100-2.2-2.2l1-1L10.800 7.500z"/></svg><span><b>تواصل معنا عبر واتساب</b><small>أمانة السر</small></span></a><div class="center" data-cms-ui><button type="button" class="adm-b" data-admin-only data-manage="phone">✎ تغيير رقم الواتساب</button></div>
   </div>
 </section>
 
@@ -855,7 +856,10 @@ orb.addEventListener('focusin',e=>{const n=e.target.closest('.onode');if(n)showR
 showR(0);
 
 // بطاقة العضو
-const upd=()=>{$('cName').textContent=$('jName').value.trim()||'اكتب اسمك';$('cReg').textContent=$('jReg').value+' · '+$('jAge').value;$('cCom').replaceChildren(...[...document.querySelectorAll('#jCom input:checked')].map(i=>{const s=document.createElement('span');s.textContent=i.value;return s}));$('cSkill').textContent=$('jSkill').value.trim()?'أقدّم: '+$('jSkill').value.trim():''};
+// الفئات تتبع الجنس المختار، وتبقى الفئة نفسها عند التبديل بينهما
+const CATG={m:['شاب','طالب','متقاعد','ولي أمر','باحث أو صاحب خبرة'],f:['شابة','طالبة','متقاعدة','ولية أمر','باحثة أو صاحبة خبرة']};
+$('jSex').addEventListener('change',()=>{const a=$('jAge'),g=$('jSex').value,i=a.disabled?0:a.selectedIndex;a.disabled=!g;a.innerHTML=g?'<option value="">اختر الفئة</option>'+CATG[g].map(x=>`<option>${x}</option>`).join(''):'<option value="">اختر الجنس أولاً</option>';a.selectedIndex=g?i:0;upd()});
+const upd=()=>{$('cName').textContent=$('jName').value.trim()||'اكتب اسمك';$('cReg').textContent=$('jReg').value+($('jAge').value?' · '+$('jAge').value:'');$('cCom').replaceChildren(...[...document.querySelectorAll('#jCom input:checked')].map(i=>{const s=document.createElement('span');s.textContent=i.value;return s}));$('cSkill').textContent=$('jSkill').value.trim()?'أقدّم: '+$('jSkill').value.trim():''};
 $('jf').addEventListener('input',upd);upd();
 const card=$('card');
 if(!RM&&matchMedia('(hover:hover)').matches){card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();card.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*14+'deg');card.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*14+'deg')});card.addEventListener('pointerleave',()=>{card.style.setProperty('--ry','0deg');card.style.setProperty('--rx','0deg')})}
@@ -1147,6 +1151,7 @@ html{-webkit-text-size-adjust:100%}
 @media(max-width:560px){#story{--dw:68px;--dh:92px;--df:68px}#story .od{gap:7px}#story .od span{border-radius:15px}#story .obr button{width:52px;font-size:14px}#story .obr::before,#story .obr::after{inset-inline-start:26px;width:calc(100% - 52px)}#story .obr::after{width:calc((100% - 52px)*var(--f))}#story .pcs>div{min-height:190px}}
 @media(prefers-reduced-motion:reduce){#story *{animation:none!important;transition:none!important}}
 </style>
+<style>#join select:disabled{opacity:.6;cursor:not-allowed}</style>
 <style id="contact-chat">
 /* أسئلة وتواصل: محادثة وبطاقات تواصل */
 #contact{padding-block:clamp(20px,2.6vw,34px) clamp(30px,4vw,54px)!important}:root:not([data-theme=dark]) #contact{background:linear-gradient(rgba(248,251,254,.5),rgba(248,251,254,.5)),url(img/orn-tile.webp) center/260px auto!important}

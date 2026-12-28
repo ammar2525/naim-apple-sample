@@ -67,5 +67,22 @@ function form(k,id,only,role){
     }).catch(function(e){A.say('تعذّر رفع الصورة: '+(e&&e.message||''),true)}).then(function(){b.disabled=false});
   };
 }
-window.__comAdmin=function(what,id){A.ready(function(){if(what==='com')form('coms',id,true);else list(what)})};
+/* نموذج قصير: رقم الواتساب وهاتف الاستفسار لأمانة السر فقط */
+function phone(){
+  var c=K.coms().filter(function(x){return x.id==='secretary'})[0];if(!c){list('coms');return}
+  var f=function(i,l,v,n){return '<label class="l" for="'+i+'">'+l+'</label><input type="text" id="'+i+'" value="'+E(v)+'" inputmode="tel" dir="ltr" style="font-size:20px"><p class="nt" style="margin:4px 0 0">'+n+'</p>'};
+  A.shell('تغيير أرقام التواصل',f('pW','رقم الواتساب',c.wa,'يظهر في زر «تواصل معنا عبر واتساب» وفي صفحات اللجان. اكتب 8 أرقام بدون 973. إذا تركته فارغاً يختفي الزر.')+f('pT','هاتف الاستفسار (اختياري)',c.tel,'يظهر في صفحة «أمانة السر» فقط.')+
+    '<p class="nt" style="margin-top:12px;color:#b42318">الرقم يظهر لكل زوار الموقع بعد الحفظ. انشره بموافقة صاحبه.</p>','<button type="button" class="pri" id="pGo">حفظ ونشر</button><button type="button" class="sec" id="pNo">إلغاء</button><span class="smsg"></span>');
+  q('#pNo').onclick=function(){A.close()};
+  q('#pGo').onclick=function(){
+    var w=q('#pW').value.trim(),t=q('#pT').value.trim();
+    if(w&&!K.wa(w)){A.say('رقم الواتساب ناقص أو غير صحيح. الرقم البحريني 8 أرقام.',true);q('#pW').focus();return}
+    if(t&&!K.wa(t)){A.say('رقم الهاتف ناقص أو غير صحيح. الرقم البحريني 8 أرقام.',true);q('#pT').focus();return}
+    if(w===(c.wa||'')&&t===(c.tel||'')){A.say('ما غيّرت أي رقم.');return}
+    A.dlg('<p style="margin:0 0 6px;font-weight:700">تأكيد قبل النشر</p><p style="margin:0;line-height:2">الواتساب: <b dir="ltr">'+E(w||'بدون رقم')+'</b><br>هاتف الاستفسار: <b dir="ltr">'+E(t||'بدون رقم')+'</b></p>','نعم، انشر',function(){
+      var b=q('#pGo');b.disabled=true;
+      save('coms',function(a){var i=idx(a,'secretary');if(i>=0){a[i].wa=w;a[i].tel=t}},'تغيير أرقام أمانة السر',function(){A.close()}).then(function(){b.disabled=false})});
+  };
+}
+window.__comAdmin=function(what,id){A.ready(function(){if(what==='phone')phone();else if(what==='com')form('coms',id,true);else list(what)})};
 })();
