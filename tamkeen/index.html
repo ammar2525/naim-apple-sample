@@ -1021,6 +1021,14 @@ nav.top .wrap{height:80px}
 @media(min-width:861px){.hero .txt{align-self:stretch;display:flex;flex-direction:column;justify-content:center}.boat{min-height:340px}}
 @media(max-width:860px){.hero .below{order:3;flex-direction:column;justify-content:center;padding:20px 16px;border-radius:22px}.hero .below .stats{flex:none;width:100%;margin-inline:auto}}
 </style>
+<style id="hero-ornament">
+/* الزخرفة خلفية للواجهة: شريط ملوّن فوق الموج، والنقش الهادئ يتكرر فوقه إلى الأعلى */
+.hero{--ow:300px;--ob:24px}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;background:url(img/orn-border.webp) center bottom var(--ob)/var(--ow) auto repeat-x,url(img/orn-tile.webp) center bottom calc(var(--ob) + var(--ow)*1.9714)/var(--ow) auto repeat;opacity:.82}
+.hero .txt,.boat,.hero .below{background:light-dark(rgba(255,255,255,.9),rgba(12,32,48,.88))!important}
+:root[data-theme=dark] .hero::before{mix-blend-mode:screen;filter:invert(1) hue-rotate(180deg);opacity:.3}
+@media(max-width:860px){.hero{--ow:200px;--ob:22px}.hero .stick{padding-bottom:150px!important}}
+</style>
 <style id="fit-screen">
 /* لا روابط إلى موقع مركز النعيم الثقافي والتراثي في هذه الصفحة */
 .suite-main{display:none!important}
