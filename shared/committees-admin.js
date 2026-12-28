@@ -35,6 +35,7 @@ function form(k,id,only,role){
   var inp=function(i,l,v,h){return '<label class="l" for="'+i+'">'+l+'</label><input type="text" id="'+i+'" value="'+E(v)+'"'+(h||'')+'>'},ta=function(i,l,v,h){return '<label class="l" for="'+i+'">'+l+'</label><textarea id="'+i+'" style="min-height:'+(h||90)+'px">'+E(v)+'</textarea>'};
   var body=k==='coms'?inp('kT','اسم اللجنة *',x.t)+ta('kX','نبذة قصيرة',x.x,60)+ta('kA','المهام (كل مهمة في سطر)',(x.tasks||[]).join('\n'))+ta('kH','الإنجازات (كل إنجاز في سطر)',(x.ach||[]).join('\n'))+
       inp('kW','رقم الواتساب (8 أرقام). إذا تركته فارغاً يُستعمل رقم أمانة السر',x.wa,' inputmode="tel" dir="ltr"')+
+      inp('kQ','هاتف الاستفسار (اختياري، يظهر لكل الزوار)',x.tel,' inputmode="tel" dir="ltr"')+inp('kG','رسوم الاشتراك كما تظهر في النموذج',x.fee)+
       inp('kI','الحساب البنكي للاشتراكات IBAN (22 خانة تبدأ بـ BH)، يظهر في نموذج الاشتراك',x.iban,' dir="ltr"')+inp('kB','اسم صاحب الحساب (اختياري)',x.ben)+
       '<label class="ck" style="margin-top:12px;font-size:14px"><input type="checkbox" id="kF"'+(x.act?' checked':'')+'> لجنة فاعلة (تظهر في أول القائمة)</label><label class="ck" style="margin-top:8px;font-size:14px"><input type="checkbox" id="kS"'+(x.sub?' checked':'')+'> تستلم الاشتراكات (يظهر نموذج الاشتراك)</label><label class="l" for="kC">لون اللجنة</label><input type="color" id="kC" value="'+E(x.c)+'">':
     inp('kT','الاسم *',x.n)+inp('kR','المنصب',x.r,' list="kRL" placeholder="مثال: عضو مجلس الإدارة"')+'<datalist id="kRL">'+ROLES.concat('أمين الصندوق','عضو مجلس الإدارة').map(function(r){return '<option value="'+E(r)+'">'}).join('')+'</datalist>'+
@@ -54,6 +55,8 @@ function form(k,id,only,role){
     var n=q('#kT').value.trim();if(!n){A.say('اكتب الاسم أول.',true);q('#kT').focus();return}
     if(k==='coms'){
       var w=q('#kW').value.trim();if(w&&!K.wa(w)){A.say('رقم الواتساب ناقص أو غير صحيح. الرقم البحريني 8 أرقام.',true);q('#kW').focus();return}
+      var tq=q('#kQ').value.trim();if(tq&&!K.wa(tq)){A.say('رقم الهاتف ناقص أو غير صحيح. الرقم البحريني 8 أرقام.',true);q('#kQ').focus();return}
+      x.tel=tq;x.fee=q('#kG').value.trim();
       var ib=q('#kI').value.trim();if(ib&&!K.iban(ib)){A.say('رقم الحساب غير صحيح. راجع خاناته الـ22 كما هي في كشف البنك.',true);q('#kI').focus();return}ib=K.iban(ib);
       x.t=n;x.x=q('#kX').value.trim();x.tasks=lines(q('#kA').value);x.ach=lines(q('#kH').value);x.wa=w;x.iban=ib;x.ben=q('#kB').value.trim();x.act=q('#kF').checked?1:0;x.sub=q('#kS').checked?1:0;x.c=q('#kC').value;
     }else{var tl=q('#kN').value.trim();if(tl&&!K.wa(tl)){A.say('رقم الهاتف ناقص أو غير صحيح. الرقم البحريني 8 أرقام.',true);q('#kN').focus();return}

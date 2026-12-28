@@ -1,6 +1,6 @@
 /* صفحات لجان المركز + ركن مجلس الإدارة (صفحة المركز /tamkeen/)
    الحفظ: قاعدة بيانات اللوحة pages/tamkeen-committees
-     {coms:[{id,t,x,c,act,app,sub,wa,iban,ben,tasks:[],ach:[]}], board:[{id,n,r,m,img,cs:[رمز لجنة],tel}], topics:{"<رمز اللجنة>":[{id,t,h,kind,pin,ph:[{img,cap,fit}],at,by}]}}
+     {coms:[{id,t,x,c,act,app,sub,wa,tel,iban,ben,fee,tasks:[],ach:[]}], board:[{id,n,r,m,img,cs:[رمز لجنة],tel}], topics:{"<رمز اللجنة>":[{id,t,h,kind,pin,ph:[{img,cap,fit}],at,by}]}}
    coms غير موجودة حتى يعدّل المدير اللجان أول مرة، وتُستعمل القائمة الافتراضية أدناه.
    إعلانات مجلس الإدارة هي نفسها إعلانات «مكتب الإدارة» (office) فلا تُكتب مرتين.
    النوافذ والمقالات من bahar/outputs.js، والمحرر من bahar/outputs-admin.js، وإدارة اللجان والأعضاء من committees-admin.js
@@ -13,7 +13,7 @@ var API='https://firestore.googleapis.com/v1/projects/naim-panel/databases/(defa
 var KINDS=['إعلان','رسالة','خبر','فعالية','إنجاز'];
 var DEF=[
  {id:'office',act:1,c:'#06324f',t:'مكتب الإدارة',x:'إعلانات المركز وتعاميم الإدارة للأعضاء والأهالي.',tasks:['نشر إعلانات الإدارة وتعاميمها.','متابعة عمل اللجان والتنسيق بينها.'],ach:[]},
- {id:'secretary',act:1,sub:1,wa:'',c:'#0476aa',t:'أمانة السر والاشتراكات',x:'الاشتراكات الشهرية والسنوية والتواصل مع الأعضاء.',tasks:['استلام الاشتراكات الشهرية والسنوية.','التواصل مع الأعضاء والرد على استفساراتهم.'],ach:[]},
+ {id:'secretary',act:1,sub:1,wa:'32284000',tel:'33887786',iban:'BH10NBOB00000087107236',fee:'الاشتراك السنوي لعام 2026: 5 دنانير',c:'#0476aa',t:'أمانة السر والاشتراكات',x:'الاشتراكات الشهرية والسنوية والتواصل مع الأعضاء.',tasks:['استلام الاشتراكات الشهرية والسنوية.','التواصل مع الأعضاء والرد على استفساراتهم.'],ach:[]},
  {id:'pr',act:1,c:'#8a5a16',t:'لجنة العلاقات العامة',x:'التواصل مع الجهات والأهالي والتعريف بأنشطة المركز.',tasks:['التعريف بأنشطة المركز وفعالياته.','التواصل مع الجهات والأهالي.'],ach:[]},
  {id:'youth',c:'#14858b',t:'الشباب والناشئة',x:'اكتشاف المواهب، القيادة، المهارات الحياتية، المعسكرات.'},
  {id:'culture',c:'#6D4C9F',t:'الثقافة والمعرفة',x:'محاضرات، ندوات، مسابقات، قراءة وكتابة ومعارض.'},
@@ -52,9 +52,10 @@ function isAdmin(){return document.documentElement.classList.contains('naim-admi
 var css=document.createElement('style');
 css.textContent='#outW .lead{font-size:17px;line-height:1.8;margin:0 0 14px}#outW .tw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-bottom:18px}'+
 '#outW .tw>div,#outW .subf{background:var(--alt);border-radius:18px;padding:16px 18px}#outW h3.h{font-size:18px;font-weight:900;margin:0 0 8px}#outW .tw ul{margin:0;padding-inline-start:20px;line-height:1.9}'+
-'#outW .subf{margin-bottom:18px}#outW .subf .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:10px 0 12px}#outW .subf label{display:block;font-size:14px;font-weight:700}'+
+'#outW .subf{margin-bottom:18px}#outW .subf .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:10px 0 12px}#outW .subf label{display:block;font-size:14px;font-weight:700}#outW .subf label[hidden]{display:none}'+
 '#outW .subf input,#outW .subf select{display:block;width:100%;min-height:46px;margin-top:4px;font:inherit;font-size:16px;color:var(--ink);background:var(--tile);border:1px solid var(--line);border-radius:12px;padding:6px 12px}'+
 '#outW .btn{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-weight:700}#outW .btn.wa{background:#137a43;border-color:#137a43;color:#fff}#outW .btn[aria-disabled=true]{background:var(--line);border-color:var(--line);color:var(--muted);cursor:default}'+
+'#outW .fee{margin:0 0 10px;font-size:20px;font-weight:900;color:var(--seat)}'+
 '#outW .ib{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--tile);font-size:14px}#outW .ib b{display:block;font-size:17px;letter-spacing:.03em;text-align:right}'+
 '#outW .nt{font-size:14px;color:var(--muted);margin:8px 0 0}#outW .pa{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#outW article.hit{outline:3px solid var(--sea)}#outW article{overflow-wrap:anywhere}#outW header h2,#outW header small{padding-inline-end:84px;display:block}'+
 '.adm-b{margin-top:14px;min-height:44px;padding:8px 18px;border-radius:999px;background:#0f4c4a;color:#fff;font-weight:700;font-size:14px;border:0}';
@@ -123,9 +124,9 @@ addEventListener('popstate',function(){var s=history.state;if(s&&(s.ow||s.qv))re
 var MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 function subForm(n,c){
   var d=new Date(),y=d.getFullYear(),ib=iban(c.iban);
-  return '<form class="subf" id="subF"><h3 class="h">سداد الاشتراك</h3><p class="nt" style="margin:0">عبّئ البيانات وتُفتح لك رسالة واتساب جاهزة لأمانة السر، وأرفق فيها إيصال السداد. لا تُحفظ بياناتك في الموقع.</p>'+(ib?'<div class="ib"><span>التحويل إلى الحساب البنكي (IBAN)'+(c.ben?' · '+E(c.ben):'')+'<b dir="ltr">'+ib.replace(/(.{4})(?=.)/g,'$1 ')+'</b></span><button type="button" class="btn" data-ib="'+ib+'">انسخ الحساب</button></div>':'')+'<div class="f">'+
-    '<label>الاسم الكامل<input name="n" required autocomplete="name"></label><label>نوع الاشتراك<select name="k"><option>شهري</option><option>سنوي</option></select></label>'+
-    '<label data-m>الشهر<select name="m">'+MON.map(function(m,i){return '<option'+(i===d.getMonth()?' selected':'')+'>'+m+'</option>'}).join('')+'</select></label><label>السنة<select name="y">'+[y-1,y,y+1].map(function(v){return '<option'+(v===y?' selected':'')+'>'+v+'</option>'}).join('')+'</select></label>'+
+  return '<form class="subf" id="subF"><h3 class="h">سداد الاشتراك</h3><p style="margin:0 0 8px">لأنكم شركاء في مسيرة العطاء، نرحّب بتجديد اشتراكاتكم.</p>'+(c.fee?'<p class="fee">'+E(c.fee)+'</p>':'')+'<p class="nt" style="margin:0">عبّئ البيانات وتُفتح لك رسالة واتساب جاهزة لأمانة السر، وأرفق فيها إيصال السداد. لا تُحفظ بياناتك في الموقع.</p>'+(ib?'<div class="ib"><span>التحويل إلى الحساب البنكي (IBAN)'+(c.ben?' · '+E(c.ben):'')+'<b dir="ltr">'+ib.replace(/(.{4})(?=.)/g,'$1 ')+'</b></span><button type="button" class="btn" data-ib="'+ib+'">انسخ الحساب</button></div>':'')+'<div class="f">'+
+    '<label>الاسم الكامل<input name="n" required autocomplete="name"></label><label>نوع الاشتراك<select name="k"><option>سنوي</option><option>شهري</option></select></label>'+
+    '<label data-m hidden>الشهر<select name="m">'+MON.map(function(m,i){return '<option'+(i===d.getMonth()?' selected':'')+'>'+m+'</option>'}).join('')+'</select></label><label>السنة<select name="y">'+[y-1,y,y+1].map(function(v){return '<option'+(v===y?' selected':'')+'>'+v+'</option>'}).join('')+'</select></label>'+
     '<label>ملاحظة (اختياري)<input name="o"></label></div>'+(n?'<button class="btn wa">أرسل عبر واتساب</button>':'<button class="btn" type="button" aria-disabled="true">الإرسال عبر واتساب قريباً</button>')+'</form>';
 }
 function draw(){
@@ -134,7 +135,7 @@ function draw(){
   box.setAttribute('aria-label',c.t);
   box.innerHTML='<div class="pn"><header style="--c1:'+col(c)+';--c2:color-mix(in srgb,'+col(c)+' 60%,#000)"><small>'+(c.act?'لجنة فاعلة':'لجنة ومجال عمل')+'</small><h2>'+E(c.t)+'</h2><button type="button" class="x" data-x>→ رجوع</button></header><div class="bd">'+
     '<p class="lead">'+E(c.x)+'</p><div class="tools">'+(adm?'<button type="button" class="btn pri" data-add>＋ إضافة إعلان أو رسالة</button><button type="button" class="btn" data-set>⚙ تعديل بيانات اللجنة</button>':'')+
-    (n?'<a class="btn wa" target="_blank" rel="noopener" href="'+E(waLink(n,'السلام عليكم، رسالة إلى '+c.t+' – مركز تمكين شباب النعيم:\n'))+'">تواصل عبر واتساب</a>':'')+(c.app?'<a class="btn" href="'+E(c.app)+'">تطبيق اللجنة</a>':'')+'</div>'+
+    (n?'<a class="btn wa" target="_blank" rel="noopener" href="'+E(waLink(n,'السلام عليكم، رسالة إلى '+c.t+' – مركز تمكين شباب النعيم:\n'))+'">تواصل عبر واتساب</a>':'')+(wa(c.tel)?'<a class="btn" href="tel:+'+wa(c.tel)+'">اتصل للاستفسار: '+E(c.tel)+'</a>':'')+(c.app?'<a class="btn" href="'+E(c.app)+'">تطبيق اللجنة</a>':'')+'</div>'+
     (c.sub?subForm(n,c):'')+(tw?'<div class="tw">'+tw+'</div>':'')+'<h3 class="h">الإعلانات والرسائل</h3>'+
     (l.length?l.map(function(a){return L.articleHTML(a,null,adm)}).join(''):'<div class="empty">لا توجد إعلانات منشورة بعد.</div>')+'</div></div>';
   box.querySelector('[data-x]').onclick=function(){close()};
