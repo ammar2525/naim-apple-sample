@@ -71,7 +71,7 @@
       if(!(p&&p.active&&p.role==='admin')){shell('إدارة الصور','<p class="err">هذا الحساب ليس حساب المدير العام، فلا يقدر يعدّل الصور.</p>');return}
       me={uid:u.uid,name:p.name||''};
       return db.collection('pages').doc(DOC).get().then(function(x){
-        var s=x.exists&&x.data().data,cfg=s?JSON.parse(s):{};
+        var s=x.exists&&x.data().data,cfg=s?JSON.parse(s):{};if(Q.seed)cfg=Q.seed(cfg);
         draft={sec:cfg.sec||5,sp:{},cp:{}};
         Object.keys(cfg.sp||{}).forEach(function(k){var l=strip(cfg.sp[k]);if(l.length)draft.sp[k]=l});
         Object.keys(cfg.cp||{}).forEach(function(k){var l=strip(cfg.cp[k]);if(l.length)draft.cp[k]=l});

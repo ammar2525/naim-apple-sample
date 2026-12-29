@@ -10,6 +10,8 @@ if(!window.qView&&!document.querySelector('script[src*="qview.js"]')){var qv=doc
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var FS='https://firestore.googleapis.com/v1/projects/naim-panel/databases/(default)/documents/';
 var SEC=5,SP={},CP={},GALS=new Set(),tick=null,cache={};
+/* صور ثابتة في المستودع تُكتب «@img/…»، وبدائل للصور القديمة: window.__photoSeed={"رقم الصورة القديمة":[{img,cap,fit}]} */
+function seed(cfg){var S=window.__photoSeed||{},o={};Object.keys((cfg&&cfg.cp)||{}).forEach(function(k){var l=[];(cfg.cp[k]||[]).forEach(function(p){if(p&&S[p.img])l.push.apply(l,S[p.img].map(function(q){return {img:q.img,cap:q.cap||'',fit:q.fit||''}}));else l.push(p)});o[k]=l});if(cfg)cfg.cp=o;return cfg}
 function E(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 
 var css=document.createElement('style');
@@ -22,13 +24,28 @@ css.textContent='q-gal{display:block;position:relative;overflow:hidden;border-ra
 'q-gal.big{aspect-ratio:16/7;max-height:520px;border-radius:24px;margin:30px 0 0;box-shadow:0 20px 50px rgba(0,0,0,.16)}q-gal.big figcaption{font-size:13px;padding:22px 18px 12px}'+
 '@media(max-width:700px){q-gal.big{aspect-ratio:16/10}}.has-qg{flex-wrap:wrap}'+
 '.qp-admin{margin-top:14px;padding:8px 16px;border-radius:999px;background:#0f4c4a;color:#fff;font-weight:700;font-size:13.5px;border:0;cursor:pointer;font-family:inherit}'+
-'@media(prefers-reduced-motion:reduce){q-gal figure{transition:none}}';
+/* فسيفساء مرتبة: صورة رئيسية ثم بقية الصور مرقّمة حسب الأولوية */
+'q-gal.mos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;aspect-ratio:auto;max-height:none;overflow:visible;background:none;border-radius:0;margin:0 0 18px;counter-reset:q;cursor:default}'+
+'q-gal.mos figure{position:relative;inset:auto;opacity:1;aspect-ratio:16/10;border-radius:14px;overflow:hidden;cursor:pointer;counter-increment:q;background:rgba(0,0,0,.08)}q-gal.mos figure:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;counter-increment:none}'+
+'q-gal.mos .qv-m{position:absolute;inset:0;transition:transform .5s}q-gal.mos figure:hover .qv-m{transform:scale(1.05)}q-gal.mos figure:focus-visible{outline:3px solid #e0b765;outline-offset:2px}'+
+'q-gal.mos figcaption{font-weight:700;font-size:12px;line-height:1.35;padding:26px 9px 7px;background:linear-gradient(transparent,rgba(0,0,0,.82))}q-gal.mos figure:first-child figcaption{font-size:15px;padding:34px 14px 11px}'+
+'q-gal.mos figure:not(:first-child):before{content:counter(q);position:absolute;top:6px;right:6px;z-index:2;width:22px;height:22px;border-radius:50%;background:var(--rc,#0f4c4a);color:#fff;font-size:12px;font-weight:900;display:grid;place-items:center;box-shadow:0 0 0 2px rgba(255,255,255,.85)}'+
+'@media(max-width:560px){q-gal.mos{grid-template-columns:minmax(0,1fr)}q-gal.mos figure:first-child{grid-column:auto;grid-row:auto;aspect-ratio:16/9}q-gal.mos figure:not(:first-child){aspect-ratio:auto;display:grid;grid-template-columns:128px minmax(0,1fr);align-items:center;background:var(--bg,#fff)}'+
+'q-gal.mos figure:not(:first-child) .qv-m{position:relative;height:80px}q-gal.mos figure:not(:first-child) figcaption{position:static;background:none;color:var(--ink,inherit);font-size:14.5px;line-height:1.5;padding:8px 14px}}'+
+'@media(prefers-reduced-motion:reduce){q-gal figure,q-gal.mos .qv-m{transition:none}}';
 document.head.appendChild(css);
 
 function gal(list,cls,k){
   list=(list||[]).filter(function(p){return p&&p.src});if(!list.length)return null;
   var g=document.createElement('q-gal');if(cls)g.className=cls;g.setAttribute('data-k',k);g.setAttribute('data-cms-ui','');g.setAttribute('data-sig',list.map(function(p){return p.img+'~'+(p.cap||'')+'~'+(p.fit||'')}).join('|'));
   var F=window.qView?window.qView.fig:function(p,on){return '<figure class="'+(on?'on':'')+'"><img src="'+E(p.src)+'" alt="'+E(p.cap||'')+'" loading="lazy" decoding="async">'+(p.cap?'<figcaption>'+E(p.cap)+'</figcaption>':'')+'</figure>'};
+  if(cls==='mos'&&list.length>2&&window.qView){
+    g.innerHTML=list.map(function(p){return F({src:p.src,cap:p.cap,fit:'cover'},1)}).join('');
+    [].forEach.call(g.children,function(f,i){f.tabIndex=0;f.setAttribute('role','button');f.setAttribute('aria-label',(list[i].cap||'صورة')+'، تكبير');
+      f.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();window.qView.open(list,i)});
+      f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();window.qView.open(list,i)}})});
+    return g}
+  if(cls==='mos')g.className='';
   g.innerHTML=list.map(function(p,i){return F(p,!i)}).join('')+
     (list.length>1?'<q-dots>'+list.map(function(_,i){return '<i class="'+(i?'':'on')+'"></i>'}).join('')+'</q-dots>':'')+'<span class="qv-zoom" aria-hidden="true">⤢</span>';
   g.__i=0;g.tabIndex=0;g.setAttribute('role','button');g.setAttribute('aria-label',list.length>1?'عرض الصورة مكبّرة، وEnter للصورة التالية':'عرض الصورة مكبّرة');
@@ -87,7 +104,7 @@ function paint(){
       if(!h.querySelector('.qp-admin')){var b=document.createElement('button');b.type='button';b.className='qp-admin';b.setAttribute('data-admin-only','');b.setAttribute('data-cms-ui','');b.textContent='⚙ إدارة صور هذا القسم';b.onclick=function(){openPhotosAdmin(s.id)};h.appendChild(b)}
     });
     cards().forEach(function(c){var g=gal(CP[c.key],'','card:'+c.key);var cur=c.el.querySelector(':scope > q-gal, :scope > .bd > q-gal');if(!g&&!cur)return;place(c.el,g)});
-    Object.keys(VIRT).forEach(function(sel){var el=document.querySelector(sel);if(!el)return;var k=virtKey(sel,VIRT[sel],el);var g=k?gal(CP[k],'','card:'+k):null;var cur=el.querySelector(':scope > q-gal');if(!g&&!cur)return;place(el,g,VIRT[sel].before)});
+    Object.keys(VIRT).forEach(function(sel){var el=document.querySelector(sel);if(!el)return;var k=virtKey(sel,VIRT[sel],el);var g=k?gal(CP[k],VIRT[sel].layout||'','card:'+k):null;var cur=el.querySelector(':scope > q-gal');if(!g&&!cur)return;place(el,g,VIRT[sel].before)});
     restart();
   }finally{setTimeout(function(){busy--},0)}
 }
@@ -105,16 +122,16 @@ document.addEventListener('keydown',function(e){
 });
 
 /* ---------- التحميل ---------- */
-function imgURL(id){return cache[id]||(cache[id]=fetch(FS+'images/'+encodeURIComponent(id)).then(function(r){return r.ok?r.json():null}).then(function(d){return d&&d.fields&&d.fields.data?d.fields.data.stringValue:''}).catch(function(){return ''}))}
+function imgURL(id){if(String(id).charAt(0)==='@')return Promise.resolve(BASE+String(id).slice(1));return cache[id]||(cache[id]=fetch(FS+'images/'+encodeURIComponent(id)).then(function(r){return r.ok?r.json():null}).then(function(d){return d&&d.fields&&d.fields.data?d.fields.data.stringValue:''}).catch(function(){return ''}))}
 function resolve(list){return Promise.all((list||[]).map(function(p){return p.src?Promise.resolve(p):imgURL(p.img).then(function(u){return {img:p.img,cap:p.cap||'',fit:p.fit||'',src:u}})}))}
 function apply(cfg){
-  cfg=cfg||{};if(+cfg.sec>=2)SEC=+cfg.sec;
+  cfg=seed(cfg||{});if(+cfg.sec>=2)SEC=+cfg.sec;
   var sp={},cp={},jobs=[];
   Object.keys(cfg.sp||{}).forEach(function(k){jobs.push(resolve(cfg.sp[k]).then(function(l){sp[k]=l}))});
   Object.keys(cfg.cp||{}).forEach(function(k){jobs.push(resolve(cfg.cp[k]).then(function(l){cp[k]=l}))});
   return Promise.all(jobs).then(function(){SP=sp;CP=cp;paint()});
 }
-window.__pagePhotos={site:SITE,doc:DOC,get:function(){return {sec:SEC,sp:SP,cp:CP}},set:apply,imgURL:imgURL,sections:function(){return sections().map(function(s){return {id:s.id,title:secTitle(s)}})},
+window.__pagePhotos={site:SITE,doc:DOC,get:function(){return {sec:SEC,sp:SP,cp:CP}},set:apply,seed:seed,imgURL:imgURL,sections:function(){return sections().map(function(s){return {id:s.id,title:secTitle(s)}})},
   cards:function(id){var l=cards().filter(function(c){return c.sec===id}).map(function(c){return {key:c.key,label:c.label}});virtList().forEach(function(v){if(v.sec===id)l.push(v)});var seen={};return l.filter(function(c){if(seen[c.key])return false;seen[c.key]=1;return true})}};
 window.openPhotosAdmin=function(id){
   var go=function(){window.__photosAdmin&&window.__photosAdmin(id)};
