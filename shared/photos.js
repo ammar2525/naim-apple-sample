@@ -59,7 +59,7 @@ function gal(list,cls,k){
   if(list.length>1){g.__next=function(){show(g,g.__i+1);g.__hold=1};GALS.add(g)}
   return g;
 }
-/* الضغط على الصورة الرئيسية يعرض بقية الصور مكانها كل MSEC ثوانٍ، والضغط مرة ثانية يعيدها */
+/* الضغط على الصورة الرئيسية يعرض بقية الصور مكانها كل MSEC ثوانٍ، والضغط مرة ثانية يوقفها على الصورة المعروضة، ثم يكمل منها */
 var MSEC=3;
 function slides(g,list){
   var f=g.children[0],n=list.length-1,cap=f.querySelector('figcaption'),t=null,cur=0,imgs=null;
@@ -71,13 +71,13 @@ function slides(g,list){
     var c=list[cur].cap||'';cap.textContent=c;cap.hidden=!c;
     if(imgs)imgs.forEach(function(m,i){m.classList.toggle('on',i+1===cur)});
     [].forEach.call(g.children,function(x,i){x.classList.toggle('now',!!cur&&i===cur)});
-    b.setAttribute('aria-label',cur?'إيقاف عرض الصور':'عرض صور المنطقة بالتتابع');
-    b.innerHTML='<span aria-hidden="true">'+(cur?'<svg viewBox="0 0 10 10"><path d="M1 0h3v10H1zM6 0h3v10H6z"/></svg><bdi dir="ltr">'+cur+' / '+n+'</bdi>':'<svg viewBox="0 0 10 10"><path d="M1 0l9 5-9 5z"/></svg>عرض الصور')+'</span>';
+    b.setAttribute('aria-label',t?'إيقاف عرض الصور':cur?'متابعة عرض الصور':'عرض صور المنطقة بالتتابع');
+    b.innerHTML='<span aria-hidden="true"><svg viewBox="0 0 10 10"><path d="'+(t?'M1 0h3v10H1zM6 0h3v10H6z':'M1 0l9 5-9 5z')+'"/></svg>'+(cur?'<bdi dir="ltr">'+cur+' / '+n+'</bdi>':'عرض الصور')+'</span>';
   }
-  function stop(){clearInterval(t);t=null;if(cur){cur=0;draw()}}
+  function stop(){clearInterval(t);t=null;draw()}
   function play(){
     if(!imgs){imgs=list.slice(1).map(function(p){var m=document.createElement('img');m.className='ms';m.alt='';m.src=p.src;f.insertBefore(m,cap);return m});void f.offsetWidth}
-    cur=1;draw();t=setInterval(function(){if(!g.isConnected){stop();return}cur=cur%n+1;draw()},MSEC*1000);
+    t=setInterval(function(){if(!g.isConnected){stop();return}cur=cur%n+1;draw()},MSEC*1000);cur=cur%n+1;draw();
   }
   g.__stop=stop;
   b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(t)stop();else play()});
@@ -153,7 +153,7 @@ document.addEventListener('keydown',function(e){
 });
 
 /* ---------- التحميل ---------- */
-function imgURL(id){if(String(id).charAt(0)==='@')return Promise.resolve(BASE+String(id).slice(1));return cache[id]||(cache[id]=fetch(FS+'images/'+encodeURIComponent(id)).then(function(r){return r.ok?r.json():null}).then(function(d){return d&&d.fields&&d.fields.data?d.fields.data.stringValue:''}).catch(function(){return ''}))}
+function imgURL(id){if(String(id).charAt(0)==='@')return Promise.resolve(BASE+String(id).slice(1)+'?v=20261229c');return cache[id]||(cache[id]=fetch(FS+'images/'+encodeURIComponent(id)).then(function(r){return r.ok?r.json():null}).then(function(d){return d&&d.fields&&d.fields.data?d.fields.data.stringValue:''}).catch(function(){return ''}))}
 function resolve(list){return Promise.all((list||[]).map(function(p){return p.src?Promise.resolve(p):imgURL(p.img).then(function(u){return {img:p.img,cap:p.cap||'',fit:p.fit||'',src:u}})}))}
 function apply(cfg){
   cfg=seed(cfg||{});if(+cfg.sec>=2)SEC=+cfg.sec;
